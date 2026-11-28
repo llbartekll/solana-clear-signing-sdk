@@ -1443,7 +1443,42 @@
         "display": {
           "intent": "Authorize a Fixed Spending Allowance",
           "interpolatedIntent": "Allow ${accounts.delegatee} to withdraw up to ${data.amount} in total — revocable anytime",
-          "kind": "instructionDisplayNode"
+          "kind": "instructionDisplayNode",
+          "x-solana-clearsign": {
+            "tokenAmounts": [
+              {
+                "amount": "amount",
+                "decimals": {
+                  "accountLink": {
+                    "kind": "accountLinkNode",
+                    "name": "mint",
+                    "program": {
+                      "kind": "programLinkNode",
+                      "name": "token"
+                    }
+                  },
+                  "owners": [
+                    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+                  ],
+                  "path": "decimals",
+                  "source": "mintAccount"
+                },
+                "mint": {
+                  "account": "subscriptionAuthority",
+                  "accountLink": {
+                    "kind": "accountLinkNode",
+                    "name": "subscriptionAuthority"
+                  },
+                  "path": "tokenMint",
+                  "pda": {
+                    "bump": "bump"
+                  },
+                  "source": "accountField"
+                }
+              }
+            ]
+          }
         },
         "kind": "instructionNode",
         "name": "createFixedDelegation",
@@ -1652,7 +1687,42 @@
         "display": {
           "intent": "Authorize Recurring Spending",
           "interpolatedIntent": "Allow ${accounts.delegatee} to withdraw up to ${data.amountPerPeriod} every ${data.periodLengthS} — revocable anytime",
-          "kind": "instructionDisplayNode"
+          "kind": "instructionDisplayNode",
+          "x-solana-clearsign": {
+            "tokenAmounts": [
+              {
+                "amount": "amountPerPeriod",
+                "decimals": {
+                  "accountLink": {
+                    "kind": "accountLinkNode",
+                    "name": "mint",
+                    "program": {
+                      "kind": "programLinkNode",
+                      "name": "token"
+                    }
+                  },
+                  "owners": [
+                    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+                    "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+                  ],
+                  "path": "decimals",
+                  "source": "mintAccount"
+                },
+                "mint": {
+                  "account": "subscriptionAuthority",
+                  "accountLink": {
+                    "kind": "accountLinkNode",
+                    "name": "subscriptionAuthority"
+                  },
+                  "path": "tokenMint",
+                  "pda": {
+                    "bump": "bump"
+                  },
+                  "source": "accountField"
+                }
+              }
+            ]
+          }
         },
         "kind": "instructionNode",
         "name": "createRecurringDelegation",

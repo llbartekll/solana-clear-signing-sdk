@@ -66,6 +66,12 @@ pub(crate) enum Srf39DiagnosticKind {
     InterpolatedIntentScaleConflict,
     /// A field value contains control, bidi or invisible characters.
     UnsafeDisplayText { label: String },
+    /// An account read for a token binding is owned by an unexpected program.
+    TokenBindingOwnerMismatch { address: String, owner: String },
+    /// An account read for a token binding does not decode with its layout.
+    TokenBindingAccountUndecodable { address: String },
+    /// An account read for a token binding is not the PDA its fields derive.
+    TokenBindingPdaMismatch { address: String },
 }
 
 impl Srf39DiagnosticKind {
@@ -86,6 +92,9 @@ impl Srf39DiagnosticKind {
             Self::TokenRegistryOwnerMismatch { .. } => "token_registry_owner_mismatch",
             Self::UnitLiteralConflictsWithMetadata { .. } => "unit_literal_conflicts_with_metadata",
             Self::InterpolatedIntentUnavailable => "interpolated_intent_unavailable",
+            Self::TokenBindingOwnerMismatch { .. } => "token_binding_owner_mismatch",
+            Self::TokenBindingAccountUndecodable { .. } => "token_binding_account_undecodable",
+            Self::TokenBindingPdaMismatch { .. } => "token_binding_pda_mismatch",
         }
     }
 
@@ -155,6 +164,15 @@ impl Srf39DiagnosticKind {
             Self::InterpolatedIntentUnavailable => {
                 "The IDL summary could not be rendered. Review the individual fields.".to_string()
             }
+            Self::TokenBindingOwnerMismatch { address, owner } => format!(
+                "Account {address}, read to resolve a token amount, is owned by unexpected program {owner}."
+            ),
+            Self::TokenBindingAccountUndecodable { address } => format!(
+                "Account {address}, read to resolve a token amount, does not match its declared layout."
+            ),
+            Self::TokenBindingPdaMismatch { address } => format!(
+                "Account {address}, read to resolve a token amount, is not the address its contents derive."
+            ),
         }
     }
 
@@ -219,6 +237,16 @@ mod tests {
             Srf39DiagnosticKind::UnsafeDisplayText {
                 label: "Memo".into(),
             },
+            Srf39DiagnosticKind::TokenBindingOwnerMismatch {
+                address: "a".into(),
+                owner: "b".into(),
+            },
+            Srf39DiagnosticKind::TokenBindingAccountUndecodable {
+                address: "a".into(),
+            },
+            Srf39DiagnosticKind::TokenBindingPdaMismatch {
+                address: "a".into(),
+            },
         ]
     }
 
@@ -243,6 +271,9 @@ mod tests {
                 "address_label_rejected",
                 "interpolated_intent_scale_conflict",
                 "unsafe_display_text",
+                "token_binding_owner_mismatch",
+                "token_binding_account_undecodable",
+                "token_binding_pda_mismatch",
             ]
         );
         for kind in all_kinds() {

@@ -10,12 +10,14 @@ use super::diagnostics::FormatDiagnostic;
 use super::diagnostics::Srf39DiagnosticKind;
 use super::display::scale_by_decimals;
 use super::hints::{
-    AmountHint, DecimalsSource, InstructionDisplayHints, LinkedAccountStatus, UnitSource,
+    AmountHint, DecimalsSource, InstructionDisplayHints, LinkedAccountRead, LinkedAccountStatus,
+    UnitSource,
 };
 use super::source::Fut;
 use super::text::{
     escape_unsafe, has_unsafe_characters, host_text_is_acceptable, label_is_acceptable,
 };
+use super::token_bindings::BindingOutput;
 use super::InstructionDisplay;
 
 /// Host-curated token metadata for a mint address.
@@ -69,6 +71,9 @@ pub struct PresentationOverlay {
     /// Fields whose canonical value contains control, bidi or invisible
     /// characters, with those characters made visible as `\u{XXXX}`.
     pub escaped_texts: Vec<EscapedText>,
+    /// Accounts read for the IDL's token bindings, after the canonical render
+    /// and beyond what `required_accounts` lists; sorted by address.
+    pub binding_account_reads: Vec<LinkedAccountRead>,
 }
 
 /// The safe form of a canonical field value; show it instead of the value.
@@ -155,6 +160,7 @@ pub fn symbol_is_acceptable(symbol: &str) -> bool {
 pub(crate) async fn enrich(
     display: &InstructionDisplay,
     hints: &InstructionDisplayHints,
+    bindings: &BindingOutput,
     provider: &dyn PresentationMetadataProvider,
 ) -> (PresentationOverlay, Vec<FormatDiagnostic>) {
     let mut diagnostics = Vec::new();
@@ -191,6 +197,7 @@ pub(crate) async fn enrich(
                     amount,
                     token,
                     field_index,
+                    bindings.resolutions.get(&amount.argument),
                     super::token_amounts::TokenAmountContext {
                         hints,
                         provider,
@@ -298,7 +305,9 @@ pub(crate) async fn enrich(
         .iter()
         .chain(&hints.array_amounts)
         .filter_map(|amount| {
-            if let Some(token) = &amount.token {
+            if let Some(resolution) = bindings.resolutions.get(&amount.argument) {
+                resolution.mint.as_deref()
+            } else if let Some(token) = &amount.token {
                 token.mint.as_deref()
             } else {
                 match &amount.decimals {
@@ -400,6 +409,7 @@ pub(crate) async fn enrich(
             annotations,
             token_amounts,
             escaped_texts,
+            binding_account_reads: bindings.reads.clone(),
         },
         diagnostics,
     )
@@ -489,6 +499,20 @@ async fn cached_label(
     cache.get(address).cloned().flatten()
 }
 
+/// The unit the canonical layer rendered next to an amount, if any.
+pub(crate) fn rendered_unit(amount: &AmountHint) -> Option<String> {
+    let unit = match &amount.unit {
+        UnitSource::Literal { value } => Some(value.clone()),
+        UnitSource::AccountField {
+            resolved: Some(value),
+            ..
+        } => Some(value.clone()),
+        _ => None,
+    };
+    // The renderer ignores an empty unit.
+    unit.filter(|unit| !unit.is_empty())
+}
+
 /// Why metadata was not applied to an amount.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Conflict {
@@ -567,16 +591,7 @@ pub(crate) fn metadata_conflict(
             }
         }
     }
-    let rendered_unit = match &amount.unit {
-        UnitSource::Literal { value } => Some(value.clone()),
-        UnitSource::AccountField {
-            resolved: Some(value),
-            ..
-        } => Some(value.clone()),
-        _ => None,
-    };
-    // The renderer ignores an empty unit.
-    if let Some(unit) = rendered_unit.filter(|unit| !unit.is_empty()) {
+    if let Some(unit) = rendered_unit(amount) {
         if unit != metadata.symbol {
             diagnostics.push(
                 Srf39DiagnosticKind::UnitLiteralConflictsWithMetadata {

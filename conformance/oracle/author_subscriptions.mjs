@@ -164,7 +164,8 @@ const provenance = {
         'Transfer amounts resolve decimals from the instruction’s tokenMint account through a cross-program accountLink and providedNode. The additional Token program supplies only the full Mint account layout, with no Token instructions.',
         'Delegation approvals have no mint account; subscribe carries expectedMint as an argument. Their decimals remain unavailable to the pinned Codama display reference, so those amounts render as `<raw> (raw)`.',
         'The SDK additionally presents subscribe.expectedAmount using tokenMetadata(expectedMint).decimals; this extension does not change the pinned reference output.',
-        'No accountLink is declared on subscriptionAuthority: nothing in the display could use its contents.',
+        'The SDK additionally presents the delegation approval amounts by reading subscriptionAuthority.tokenMint and then that Mint account’s decimals. The binding lives in the namespaced extension and does not change the pinned reference output.',
+        'No standard accountLink is declared on subscriptionAuthority: nothing in the standard display could use its contents. The extension names the layout itself.',
     ],
 };
 const provenanceJson = stringify(provenance);
@@ -270,7 +271,12 @@ function decorate(root, displaySpec) {
                     const amount = instruction.arguments.find(arg => arg.name === binding.amount);
                     assert.ok(amount?.type.kind === 'numberTypeNode' && ['u64', 'i64'].includes(amount.type.format)
                         && amount.type.display?.kind === 'amountNumberDisplayNode', 'token binding needs an amount argument');
-                    assert.ok(['argument', 'account'].includes(binding.mint.source), 'unknown token mint source');
+                    assert.ok(['argument', 'account', 'accountField'].includes(binding.mint.source), 'unknown token mint source');
+                    if (binding.mint.source === 'accountField') {
+                        assertAccountFieldBinding(root, instruction, binding);
+                        continue;
+                    }
+                    assert.equal(binding.decimals, undefined, 'only accountField bindings declare a decimals source here');
                     const members = binding.mint.source === 'argument' ? instruction.arguments : instruction.accounts;
                     const mint = members.find(member => member.name === binding.mint.name);
                     assert.ok(mint && (binding.mint.source === 'account' || mint.type.kind === 'publicKeyTypeNode'),
@@ -282,6 +288,40 @@ function decorate(root, displaySpec) {
         }
     }
     return root;
+}
+
+/**
+ * A binding whose mint is a field of another account. The intermediate layout
+ * must be a PDA whose variable seeds are its own fields, and the decimals must
+ * come from the linked Mint layout. The Mint layout is linked after decoration,
+ * so only the link's shape is checked here; the engine resolves it at load.
+ */
+function assertAccountFieldBinding(root, instruction, binding) {
+    const { mint, decimals } = binding;
+    assert.deepEqual(Object.keys(mint).sort(), ['account', 'accountLink', 'path', 'pda', 'source']);
+    assert.ok(instruction.accounts.some(account => account.name === mint.account), 'unknown binding account');
+    assert.equal(mint.accountLink.kind, 'accountLinkNode');
+    assert.equal(mint.accountLink.program, undefined, 'the intermediate account belongs to this program');
+    const layout = root.program.accounts.find(account => account.name === mint.accountLink.name);
+    assert.ok(layout, 'binding accountLink must name an account of this program');
+    const fields = new Map(layout.data.fields.map(field => [field.name, field.type]));
+    assert.equal(fields.get(mint.path)?.kind, 'publicKeyTypeNode', 'binding path must be a public-key field');
+    assert.deepEqual(Object.keys(mint.pda), ['bump']);
+    assert.equal(fields.get(mint.pda.bump)?.format, 'u8', 'PDA bump must be a u8 field');
+    const pda = root.program.pdas.find(candidate => candidate.name === layout.pda?.name);
+    assert.ok(pda, 'binding account must link a PDA');
+    for (const seed of pda.seeds) {
+        if (seed.kind === 'variablePdaSeedNode') {
+            assert.ok(fields.has(seed.name), `PDA seed ${seed.name} must be a field of the account`);
+        }
+    }
+    assert.deepEqual(Object.keys(decimals).sort(), ['accountLink', 'owners', 'path', 'source']);
+    assert.equal(decimals.source, 'mintAccount');
+    assert.deepEqual(decimals.accountLink, {
+        kind: 'accountLinkNode', name: 'mint', program: { kind: 'programLinkNode', name: 'token' },
+    });
+    assert.equal(decimals.path, 'decimals');
+    assert.ok(decimals.owners.length > 0);
 }
 
 function numberDisplay(numberSpec) {

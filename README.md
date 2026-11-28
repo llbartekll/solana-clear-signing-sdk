@@ -102,7 +102,8 @@ result semantics and fallback handling.
 - Verifies program binding and pinned IDL bytes. The host wallet decides
   whether the IDL, account sources and transaction are trustworthy.
 - The `x-solana-clearsign` amount/mint binding is an **SDK extension**.
-  `subscribe` can use callback decimals; delegation amounts currently stay raw.
+  `subscribe` can use callback decimals; delegation approvals read the mint
+  through `subscriptionAuthority` and scale by that Mint account's decimals.
 - Local labels and token symbols are app-supplied metadata, not identity or
   issuer attestations. Missing scale information stays visible as raw units.
 - Renders individual top-level instructions. It does not infer a transaction's

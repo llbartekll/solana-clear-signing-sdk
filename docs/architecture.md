@@ -17,6 +17,7 @@ Host transaction parser
   → Srf39Client: resolve IDL, parse, verify binding, cache
   → Srf39Engine: identify → decode → resolve account links / provide / inject
   → canonical InstructionDisplay + structural hints
+  → SDK token bindings: account reads the pinned model cannot express
   → presentation provider: token metadata and local labels
   → RenderOutcome + diagnostics
   → host preview and signing policy
@@ -48,7 +49,7 @@ failed instruction does not hide the rest of a transaction.
 | --- | --- |
 | Canonical display | Intents, interpolated sentences and ordered fields derived from the IDL, instruction and raw account data. Shared fixtures match the pinned oracle. |
 | Structural hints | Field indexes, decoded addresses, exact time values, scale/unit sources and linked-account reads, derived from the same resolution pass. |
-| Presentation overlay | Address labels, token annotations, numeric values for explicit amount/mint bindings, raw forms of amounts whose scale is contradicted and escaped forms of unsafe text, keyed by canonical field index. |
+| Presentation overlay | Address labels, token annotations, numeric values for explicit amount/mint bindings, raw forms of amounts whose scale is contradicted, escaped forms of unsafe text and the accounts read for token bindings, keyed by canonical field index. |
 | Diagnostics | Machine-readable reasons for unavailable context, metadata conflicts and suppressed sentences. |
 
 Hints never fetch extra accounts or infer meaning from field labels, program
@@ -57,12 +58,24 @@ metadata does not modify canonical fields or sentences. Token metadata is
 cached per mint for one render, shared by amount formatting and annotations.
 
 `instruction.display.x-solana-clearsign.tokenAmounts` explicitly associates
-an amount with a mint argument or account. It is a namespaced SDK extension;
-the pinned Codama renderer ignores it. The SDK can scale the separately
-presented amount using the application's token metadata callback. Without
-such a binding, callback decimals only cross-check the strict scale.
-[Integration](integration.md#token-amount-bindings) describes its schema and
+an amount with a mint: an argument, an instruction account, or a public-key
+field of the account bound to an instruction account. It is a namespaced SDK
+extension; the pinned Codama renderer ignores it. By default the SDK scales the
+separately presented amount using the application's token metadata callback. A
+binding may instead take the decimals from the mint account's own bytes, and
+the callback then only supplies the symbol and cross-checks the scale. Without
+a binding, callback decimals only cross-check the strict scale.
+[Integration](integration.md#token-amount-bindings) describes the schema and
 fallback rules.
+
+Bindings that read accounts run after the strict render, in the high-level
+client only, through the same account provider and per-render cache, so an
+address is requested at most once. The mint behind another account's field is
+known only once that account is decoded, so the two requests are sequential.
+An instruction may declare at most four such bindings, each costing at most
+two requests. The canonical display, the hints and `required_accounts` are
+identical with and without them, and a failed read never fails the render: the
+amount stays raw and a diagnostic says why.
 
 Amount formatting uses integer arithmetic. Date and duration formatting in
 the canonical layer reproduces the pinned reference's numeric behavior,
@@ -134,7 +147,7 @@ metadata; [conformance](../conformance/README.md) records sources and regenerati
 | --- | --- |
 | `transferFixed`, `transferRecurring`, `transferSubscription` | Standard account links read `tokenMint.decimals`. Missing mint data leaves the amount raw. |
 | `subscribe` | Canonical amount stays raw. The explicit `expectedAmount` → `expectedMint` binding enables callback scaling in the overlay. The captured example presents `10000000` as `10`, with a separate USDC annotation. |
-| Fixed/recurring delegation approvals | Stay raw. Resolving the mint requires following `subscriptionAuthority.tokenMint` to another account, which the pinned display API cannot do. |
+| Fixed/recurring delegation approvals | Canonical amount stays raw: the pinned display API cannot follow `subscriptionAuthority.tokenMint` to another account. A token binding reads the authority, then that Mint account's `decimals`, and presents the amount in the overlay: the original capture's `5000000` becomes `5`, with a separate USDC annotation. The IDL sentence stays withheld, because it is canonical. |
 | Zero start/expiry timestamps | Retain the canonical epoch value. Sentinel meanings, where described, appear in the IDL-authored labels; Swift does not infer them. |
 | Hour-based periods | Hours remain in the label; a fractional `ticksPerSecond` is outside the engine's subset. |
 
@@ -182,6 +195,20 @@ The SDK verifies local program/digest binding, not on-chain IDL authority.
 A digest proves which document was used, not whether its author is trustworthy.
 The host must select IDLs, account sources and policies for unknown or
 partially rendered instructions.
+
+Token bindings that read accounts are stricter than the strict engine, because
+nothing in the reference vouches for them. The intermediate account must be
+owned by the program whose layout decodes it and have exactly that layout's
+size. When the binding asks for it, the address must also be the PDA that the
+account's own fields derive (SHA-256 over the declared seeds, the stored bump
+and the program id), so a provider cannot substitute another mint without
+changing the address the user is signing. The check does not test that the
+address is off the curve. The mint account must be owned by a program the
+binding lists; its decimals are still whatever the provider returned, checked
+against host metadata when there is any. A mint with an unexpected size
+(Token-2022 extensions, for example) is used only when host metadata confirms
+its decimals. Accounts are read at render time: an authority created earlier in
+the same transaction does not exist yet, so its delegation stays raw.
 
 The strict engine decodes linked account bytes using the selected layout; it
 does not enforce account-owner policy. Owners are passed through in hints and

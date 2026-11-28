@@ -169,7 +169,7 @@ fn render(client: &Srf39Client, owned: &OwnedInstruction) -> Result<RenderOutcom
 
 /// The derived Subscriptions IDL binds under its program id with the digest
 /// recorded by the authoring script, and renders with exactly the diagnostics
-/// the two-hop mint gap implies.
+/// of a delegation whose mint account was not supplied.
 #[test]
 fn subscriptions_idl_binds_and_pins_digest() {
     const PROGRAM: &str = "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44";
@@ -210,7 +210,13 @@ fn subscriptions_idl_binds_and_pins_digest() {
             .iter()
             .map(|diagnostic| diagnostic.code.as_str())
             .collect::<Vec<_>>(),
-        vec!["amount_scale_unresolved", "interpolated_intent_unavailable"]
+        // The scenario supplies the authority but not the mint it names.
+        vec![
+            "linked_account_unavailable",
+            "token_metadata_not_found",
+            "amount_scale_unresolved",
+            "interpolated_intent_unavailable"
+        ]
     );
     assert!(rendered.hints.linked_account_reads.is_empty());
 }

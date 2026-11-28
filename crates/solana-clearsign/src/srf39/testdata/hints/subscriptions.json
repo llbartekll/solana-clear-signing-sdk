@@ -49,6 +49,93 @@
     "publicKeyArguments": [],
     "times": []
   },
+  "createFixedDelegation-authority-and-mint": {
+    "accounts": [
+      {
+        "address": "DACvfJe1M1iba8iujuRPyQbsqsAFGfYACtoNUioNDpLx",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Delegator",
+        "linkedAccount": null,
+        "name": "delegator"
+      },
+      {
+        "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Subscription authority",
+        "linkedAccount": null,
+        "name": "subscriptionAuthority"
+      },
+      {
+        "address": "5veyarfV2hW5DVLSNoyEcA2tFuamhRVigJR1KRf5UhTS",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Delegation account",
+        "linkedAccount": null,
+        "name": "delegationAccount"
+      },
+      {
+        "address": "H2AKtcQ4V75samMBisdhLEsLbP7djbrxamMTyKpHNzsd",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authorized spender",
+        "linkedAccount": null,
+        "name": "delegatee"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "unsatisfied"
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "createFixedDelegation",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": [
+      {
+        "argument": "expiryTs",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 1,
+        "formatted": true,
+        "member": null,
+        "rawValue": "1767225600",
+        "seconds": 1767225600
+      }
+    ]
+  },
   "createFixedDelegation-devnet": {
     "accounts": [
       {
@@ -102,6 +189,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "500000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "D1wXKxZqLdtFaAYRyGdouRK7MZWwRp5vFtBQX2J72dKp",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -179,6 +276,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -256,6 +363,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -333,6 +450,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -410,6 +537,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -487,6 +624,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -564,6 +711,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -641,6 +798,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -718,6 +885,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -795,6 +972,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "1000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "8VFwuTprW4YYK8cFZJySPi7KcpsRxNR3VuvvYRNNKFPN",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -872,6 +1059,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "25000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -1010,6 +1207,117 @@
     ],
     "times": []
   },
+  "createRecurringDelegation-authority-and-mint": {
+    "accounts": [
+      {
+        "address": "DACvfJe1M1iba8iujuRPyQbsqsAFGfYACtoNUioNDpLx",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Delegator",
+        "linkedAccount": null,
+        "name": "delegator"
+      },
+      {
+        "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Subscription authority",
+        "linkedAccount": null,
+        "name": "subscriptionAuthority"
+      },
+      {
+        "address": "5veyarfV2hW5DVLSNoyEcA2tFuamhRVigJR1KRf5UhTS",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Delegation account",
+        "linkedAccount": null,
+        "name": "delegationAccount"
+      },
+      {
+        "address": "H2AKtcQ4V75samMBisdhLEsLbP7djbrxamMTyKpHNzsd",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authorized spender",
+        "linkedAccount": null,
+        "name": "delegatee"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amountPerPeriod",
+        "decimals": {
+          "kind": "unsatisfied"
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "createRecurringDelegation",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": [
+      {
+        "argument": "periodLengthS",
+        "display": {
+          "kind": "duration",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 1,
+        "formatted": true,
+        "member": null,
+        "rawValue": "1209600",
+        "seconds": 1209600
+      },
+      {
+        "argument": "startTs",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 2,
+        "formatted": true,
+        "member": null,
+        "rawValue": "0",
+        "seconds": 0
+      },
+      {
+        "argument": "expiryTs",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 3,
+        "formatted": true,
+        "member": null,
+        "rawValue": "0",
+        "seconds": 0
+      }
+    ]
+  },
   "createRecurringDelegation-devnet": {
     "accounts": [
       {
@@ -1063,6 +1371,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "100000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "6Dqi4ZA27KHoSMggYYT8wohiBTCLBygMXxhVzEng1r4s",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -1164,6 +1482,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "12500000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -1265,6 +1593,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "5000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -1366,6 +1704,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "12500000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -1467,6 +1815,16 @@
         "fieldIndex": 0,
         "member": null,
         "rawValue": "5000000",
+        "token": {
+          "mint": null,
+          "source": {
+            "account": "subscriptionAuthority",
+            "address": "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h",
+            "kind": "accountField",
+            "linkedAccount": "subscriptionAuthority",
+            "path": "tokenMint"
+          }
+        },
         "unit": {
           "kind": "none"
         }
@@ -1949,7 +2307,11 @@
         "member": null,
         "rawValue": "10000000",
         "token": {
-          "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+          "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+          "source": {
+            "kind": "argument",
+            "name": "expectedMint"
+          }
         },
         "unit": {
           "kind": "none"
@@ -2061,7 +2423,11 @@
         "member": null,
         "rawValue": "9990000",
         "token": {
-          "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+          "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+          "source": {
+            "kind": "argument",
+            "name": "expectedMint"
+          }
         },
         "unit": {
           "kind": "none"
@@ -2173,7 +2539,11 @@
         "member": null,
         "rawValue": "9990000",
         "token": {
-          "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+          "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+          "source": {
+            "kind": "argument",
+            "name": "expectedMint"
+          }
         },
         "unit": {
           "kind": "none"

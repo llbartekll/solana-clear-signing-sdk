@@ -12,10 +12,12 @@ mod diagnostics;
 mod display;
 mod hints;
 mod model;
+mod pda;
 mod presentation;
 mod source;
 mod text;
 mod token_amounts;
+mod token_bindings;
 
 #[cfg(test)]
 mod client_tests;
@@ -27,6 +29,8 @@ mod hints_tests;
 mod presentation_tests;
 #[cfg(test)]
 mod reference_tests;
+#[cfg(test)]
+mod token_bindings_tests;
 #[cfg(test)]
 mod validation_tests;
 
@@ -47,7 +51,8 @@ pub use diagnostics::DiagnosticSeverity;
 pub use diagnostics::FormatDiagnostic;
 pub use hints::{
     AccountHint, AmountHint, DecimalsSource, InstructionDisplayHints, LinkedAccountRead,
-    LinkedAccountStatus, PublicKeyArgumentHint, TimeDisplay, TimeHint, TokenHint, UnitSource,
+    LinkedAccountStatus, PublicKeyArgumentHint, TimeDisplay, TimeHint, TokenHint, TokenMintSource,
+    UnitSource,
 };
 pub use presentation::{
     symbol_is_acceptable, AddressLabel, AnnotationKind, EmptyPresentationProvider, EscapedText,
@@ -181,6 +186,39 @@ impl Srf39Engine {
         get_instruction_display(&self.idl, instruction, provider).await
     }
 
+    /// [`Self::display_instruction_detailed`] followed by the SDK's token
+    /// binding reads. The canonical display and hints are produced first and
+    /// are identical to the strict path; the extra account reads only feed the
+    /// presentation overlay.
+    pub(crate) async fn render_with_bindings(
+        &self,
+        instruction: &InstructionContext<'_>,
+        provider: Option<&dyn Srf39AccountProvider>,
+    ) -> Result<Result<BoundRender, DisplayMiss>, Srf39DisplayError> {
+        let (program, instruction_node, mut output) =
+            match render_instruction(&self.idl, instruction, provider).await? {
+                Ok(rendered) => rendered,
+                Err(miss) => return Ok(Err(miss)),
+            };
+        let bindings = token_bindings::resolve(
+            token_bindings::BindingContext {
+                idl: &self.idl,
+                program,
+                instruction: instruction_node,
+                account_addresses: &output.account_addresses,
+                provider,
+            },
+            &output.hints,
+            &mut output.account_cache,
+        )
+        .await;
+        Ok(Ok(BoundRender {
+            display: output.display,
+            hints: output.hints,
+            bindings,
+        }))
+    }
+
     /// The addresses whose account state the display would read, computed
     /// statically from the IDL and the instruction (parity with the reference
     /// `getRequiredAccountsForDisplay`). `None` when the instruction cannot
@@ -196,30 +234,56 @@ impl Srf39Engine {
     }
 }
 
+/// A strict render plus what the SDK's token bindings read afterwards.
+pub(crate) struct BoundRender {
+    pub(crate) display: InstructionDisplay,
+    pub(crate) hints: InstructionDisplayHints,
+    pub(crate) bindings: token_bindings::BindingOutput,
+}
+
+type Rendered<'a> = (
+    &'a model::ProgramNode,
+    &'a model::InstructionNode,
+    display::RenderOutput,
+);
+
+async fn render_instruction<'a>(
+    idl: &'a LoadedSrf39Idl,
+    instruction: &InstructionContext<'_>,
+    provider: Option<&dyn Srf39AccountProvider>,
+) -> Result<Result<Rendered<'a>, DisplayMiss>, Srf39DisplayError> {
+    let Some(program) = idl.program_by_address(instruction.program_id) else {
+        return Ok(Err(DisplayMiss::ProgramNotInIdl));
+    };
+    let Some(instruction_node) =
+        decode::identify_instruction(program, instruction.instruction_data)
+    else {
+        return Ok(Err(DisplayMiss::InstructionNotIdentified));
+    };
+    let Some(data) = decode::decode_instruction(instruction_node, instruction.instruction_data)
+    else {
+        return Ok(Err(DisplayMiss::InstructionDecodeFailed {
+            instruction: instruction_node.name.clone(),
+        }));
+    };
+
+    let output =
+        display::render(idl, program, instruction_node, &data, instruction, provider).await?;
+    Ok(Ok((program, instruction_node, output)))
+}
+
 pub(crate) async fn get_instruction_display(
     idl: &LoadedSrf39Idl,
     instruction: &InstructionContext<'_>,
     provider: Option<&dyn Srf39AccountProvider>,
 ) -> Result<DisplayResult, Srf39DisplayError> {
-    let Some(program) = idl.program_by_address(instruction.program_id) else {
-        return Ok(DisplayResult::Miss(DisplayMiss::ProgramNotInIdl));
-    };
-    let Some(instruction_node) =
-        decode::identify_instruction(program, instruction.instruction_data)
-    else {
-        return Ok(DisplayResult::Miss(DisplayMiss::InstructionNotIdentified));
-    };
-    let Some(data) = decode::decode_instruction(instruction_node, instruction.instruction_data)
-    else {
-        return Ok(DisplayResult::Miss(DisplayMiss::InstructionDecodeFailed {
-            instruction: instruction_node.name.clone(),
-        }));
-    };
-
-    display::render(idl, program, instruction_node, &data, instruction, provider)
-        .await
-        .map(|output| DisplayResult::Rendered {
-            display: output.display,
-            hints: output.hints,
-        })
+    Ok(
+        match render_instruction(idl, instruction, provider).await? {
+            Ok((_, _, output)) => DisplayResult::Rendered {
+                display: output.display,
+                hints: output.hints,
+            },
+            Err(miss) => DisplayResult::Miss(miss),
+        },
+    )
 }

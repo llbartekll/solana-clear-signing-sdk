@@ -14,9 +14,9 @@ use crate::Srf39IdlError;
 use crate::{
     AccountMeta, AddressLabel, AnnotationKind, DecimalsSource, IdlBinding, IdlOrigin,
     IdlProvenance, IdlRejection, IdlResolution, IdlSourceError, InstructionContext,
-    InstructionDisplayHints, LinkedAccountStatus, PresentationMetadataProvider, RenderFailure,
-    RenderOutcome, RenderedInstruction, ResolvedSrf39Idl, Srf39Client, Srf39IdlSource, TimeDisplay,
-    TokenMetadata, UnitSource, UnsupportedReason,
+    InstructionDisplayHints, LinkedAccountRead, LinkedAccountStatus, PresentationMetadataProvider,
+    RenderFailure, RenderOutcome, RenderedInstruction, ResolvedSrf39Idl, Srf39Client,
+    Srf39IdlSource, TimeDisplay, TokenMetadata, TokenMintSource, UnitSource, UnsupportedReason,
 };
 
 #[derive(Debug, Clone, uniffi::Record)]
@@ -418,6 +418,43 @@ impl From<UnitSource> for UnitSourceFfi {
 #[derive(Debug, Clone, uniffi::Record)]
 pub struct TokenHintFfi {
     pub mint: Option<String>,
+    pub source: TokenMintSourceFfi,
+}
+
+#[derive(Debug, Clone, uniffi::Enum)]
+pub enum TokenMintSourceFfi {
+    Argument {
+        name: String,
+    },
+    Account {
+        name: String,
+    },
+    AccountField {
+        account: String,
+        address: Option<String>,
+        linked_account: String,
+        path: String,
+    },
+}
+
+impl From<TokenMintSource> for TokenMintSourceFfi {
+    fn from(value: TokenMintSource) -> Self {
+        match value {
+            TokenMintSource::Argument { name } => Self::Argument { name },
+            TokenMintSource::Account { name } => Self::Account { name },
+            TokenMintSource::AccountField {
+                account,
+                address,
+                linked_account,
+                path,
+            } => Self::AccountField {
+                account,
+                address,
+                linked_account,
+                path,
+            },
+        }
+    }
 }
 
 #[derive(Debug, Clone, uniffi::Record)]
@@ -540,6 +577,7 @@ pub struct PresentationOverlayFfi {
     pub annotations: Vec<FieldAnnotationFfi>,
     pub token_amounts: Vec<PresentedTokenAmountFfi>,
     pub escaped_texts: Vec<EscapedTextFfi>,
+    pub binding_account_reads: Vec<LinkedAccountReadFfi>,
 }
 
 #[derive(Debug, Clone, uniffi::Record)]
@@ -743,7 +781,10 @@ fn convert_hints(hints: InstructionDisplayHints) -> Result<DisplayHintsFfi, Rend
             degraded: amount.degraded,
             decimals: amount.decimals.into(),
             unit: amount.unit.into(),
-            token: amount.token.map(|token| TokenHintFfi { mint: token.mint }),
+            token: amount.token.map(|token| TokenHintFfi {
+                mint: token.mint,
+                source: token.source.into(),
+            }),
         });
     }
     let mut times = Vec::with_capacity(hints.times.len());
@@ -786,19 +827,7 @@ fn convert_hints(hints: InstructionDisplayHints) -> Result<DisplayHintsFfi, Rend
             consumed: account.consumed,
         });
     }
-    let mut linked_account_reads = Vec::with_capacity(hints.linked_account_reads.len());
-    for read in hints.linked_account_reads {
-        linked_account_reads.push(LinkedAccountReadFfi {
-            address: read.address,
-            status: match read.status {
-                LinkedAccountStatus::Fetched { owner, length } => LinkedAccountStatusFfi::Fetched {
-                    owner,
-                    length: index_to_u32(length)?,
-                },
-                LinkedAccountStatus::Missing => LinkedAccountStatusFfi::Missing,
-            },
-        });
-    }
+    let linked_account_reads = convert_reads(hints.linked_account_reads)?;
     Ok(DisplayHintsFfi {
         instruction_name: hints.instruction_name,
         interpolated_intent_suppressed: hints.interpolated_intent_suppressed,
@@ -808,6 +837,28 @@ fn convert_hints(hints: InstructionDisplayHints) -> Result<DisplayHintsFfi, Rend
         accounts,
         linked_account_reads,
     })
+}
+
+fn convert_reads(
+    reads: Vec<LinkedAccountRead>,
+) -> Result<Vec<LinkedAccountReadFfi>, RenderFailureFfi> {
+    reads
+        .into_iter()
+        .map(|read| {
+            Ok(LinkedAccountReadFfi {
+                address: read.address,
+                status: match read.status {
+                    LinkedAccountStatus::Fetched { owner, length } => {
+                        LinkedAccountStatusFfi::Fetched {
+                            owner,
+                            length: index_to_u32(length)?,
+                        }
+                    }
+                    LinkedAccountStatus::Missing => LinkedAccountStatusFfi::Missing,
+                },
+            })
+        })
+        .collect()
 }
 
 fn convert_rendered(
@@ -844,6 +895,7 @@ fn convert_rendered(
             })
         })
         .collect::<Result<Vec<_>, RenderFailureFfi>>()?;
+    let binding_account_reads = convert_reads(rendered.presentation.binding_account_reads)?;
     Ok(RenderedInstructionFfi {
         canonical: rendered.canonical.into(),
         idl: rendered.idl.into(),
@@ -852,6 +904,7 @@ fn convert_rendered(
             annotations,
             token_amounts,
             escaped_texts,
+            binding_account_reads,
         },
         diagnostics: rendered.diagnostics.into_iter().map(Into::into).collect(),
     })

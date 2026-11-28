@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-09-11T08:00:17.660Z",
+  "capturedAt": "2026-12-11T13:06:37.418Z",
   "rpc": {
     "accountConfig": {
       "commitment": "finalized",
@@ -19,7 +19,6 @@
   "transactions": {
     "create-fixed-delegation": {
       "blockTime": 1789280754,
-      "capturedAt": "2026-09-13T09:01:02.202Z",
       "resultSha256": "cb2a4ede0f6d268e109966176005e34eca51be5938a464a11d99d1974237a096",
       "slot": 497580882
     },
@@ -50,7 +49,6 @@
     },
     "transfer-recurring": {
       "blockTime": 1789033123,
-      "capturedAt": "2026-09-12T10:57:45.268Z",
       "resultSha256": "b1f17a181455ef2ecfe169f468d0a98c3176837fb5ab5824535a5c3cf0944720",
       "slot": 496085504
     }

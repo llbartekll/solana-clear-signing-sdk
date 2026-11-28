@@ -3,7 +3,7 @@
   "programId": "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44",
   "notes": [
     "Reviewable display metadata for the Subscriptions & Allowances program, applied by conformance/oracle/author_subscriptions.mjs on top of the pristine IDL after unwrapDefinedTypesVisitor + flattenInstructionDataArgumentsVisitor.",
-    "Delegation approvals have no mint account, and subscribe only carries expectedMint as an argument. Their decimals injection remains unsatisfied in the pinned Codama reference. An explicit x-solana-clearsign token binding lets the SDK present subscribe amounts using callback metadata. The transfer instructions pass tokenMint directly and resolve decimals through its linked SPL Mint layout.",
+    "Delegation approvals have no mint account, and subscribe only carries expectedMint as an argument. Their decimals injection remains unsatisfied in the pinned Codama reference, so the canonical amounts stay raw. Explicit x-solana-clearsign token bindings let the SDK present them: subscribe uses callback metadata for expectedMint; the delegation approvals read subscriptionAuthority.tokenMint (the authority must be program-owned, 106 bytes and the PDA its own user/tokenMint/bump derive) and then the decimals of that Mint account. The transfer instructions pass tokenMint directly and resolve decimals through its linked SPL Mint layout.",
     "Timestamps use dateTimeNumberDisplayNode; the program's sentinel `0` (never / when the transaction lands) has no representation in the standard, so the label carries it.",
     "expectedPeriodHours counts hours: a fractional ticksPerSecond is outside the engine's subset, so it renders as a plain integer with the unit in the label."
   ],
@@ -30,6 +30,24 @@
       }
     },
     "createFixedDelegation": {
+      "tokenAmounts": [
+        {
+          "amount": "amount",
+          "mint": {
+            "source": "accountField",
+            "account": "subscriptionAuthority",
+            "accountLink": { "kind": "accountLinkNode", "name": "subscriptionAuthority" },
+            "path": "tokenMint",
+            "pda": { "bump": "bump" }
+          },
+          "decimals": {
+            "source": "mintAccount",
+            "accountLink": { "kind": "accountLinkNode", "name": "mint", "program": { "kind": "programLinkNode", "name": "token" } },
+            "path": "decimals",
+            "owners": ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"]
+          }
+        }
+      ],
       "intent": "Authorize a Fixed Spending Allowance",
       "interpolatedIntent": "Allow ${accounts.delegatee} to withdraw up to ${data.amount} in total — revocable anytime",
       "arguments": {
@@ -46,6 +64,24 @@
       }
     },
     "createRecurringDelegation": {
+      "tokenAmounts": [
+        {
+          "amount": "amountPerPeriod",
+          "mint": {
+            "source": "accountField",
+            "account": "subscriptionAuthority",
+            "accountLink": { "kind": "accountLinkNode", "name": "subscriptionAuthority" },
+            "path": "tokenMint",
+            "pda": { "bump": "bump" }
+          },
+          "decimals": {
+            "source": "mintAccount",
+            "accountLink": { "kind": "accountLinkNode", "name": "mint", "program": { "kind": "programLinkNode", "name": "token" } },
+            "path": "decimals",
+            "owners": ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"]
+          }
+        }
+      ],
       "intent": "Authorize Recurring Spending",
       "interpolatedIntent": "Allow ${accounts.delegatee} to withdraw up to ${data.amountPerPeriod} every ${data.periodLengthS} — revocable anytime",
       "arguments": {

@@ -2323,13 +2323,15 @@ public struct PresentationOverlayFfi {
     public var annotations: [FieldAnnotationFfi]
     public var tokenAmounts: [PresentedTokenAmountFfi]
     public var escapedTexts: [EscapedTextFfi]
+    public var bindingAccountReads: [LinkedAccountReadFfi]
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(annotations: [FieldAnnotationFfi], tokenAmounts: [PresentedTokenAmountFfi], escapedTexts: [EscapedTextFfi]) {
+    public init(annotations: [FieldAnnotationFfi], tokenAmounts: [PresentedTokenAmountFfi], escapedTexts: [EscapedTextFfi], bindingAccountReads: [LinkedAccountReadFfi]) {
         self.annotations = annotations
         self.tokenAmounts = tokenAmounts
         self.escapedTexts = escapedTexts
+        self.bindingAccountReads = bindingAccountReads
     }
 }
 
@@ -2349,6 +2351,9 @@ extension PresentationOverlayFfi: Equatable, Hashable {
         if lhs.escapedTexts != rhs.escapedTexts {
             return false
         }
+        if lhs.bindingAccountReads != rhs.bindingAccountReads {
+            return false
+        }
         return true
     }
 
@@ -2356,6 +2361,7 @@ extension PresentationOverlayFfi: Equatable, Hashable {
         hasher.combine(annotations)
         hasher.combine(tokenAmounts)
         hasher.combine(escapedTexts)
+        hasher.combine(bindingAccountReads)
     }
 }
 
@@ -2370,7 +2376,8 @@ public struct FfiConverterTypePresentationOverlayFfi: FfiConverterRustBuffer {
             try PresentationOverlayFfi(
                 annotations: FfiConverterSequenceTypeFieldAnnotationFfi.read(from: &buf), 
                 tokenAmounts: FfiConverterSequenceTypePresentedTokenAmountFfi.read(from: &buf), 
-                escapedTexts: FfiConverterSequenceTypeEscapedTextFfi.read(from: &buf)
+                escapedTexts: FfiConverterSequenceTypeEscapedTextFfi.read(from: &buf), 
+                bindingAccountReads: FfiConverterSequenceTypeLinkedAccountReadFfi.read(from: &buf)
         )
     }
 
@@ -2378,6 +2385,7 @@ public struct FfiConverterTypePresentationOverlayFfi: FfiConverterRustBuffer {
         FfiConverterSequenceTypeFieldAnnotationFfi.write(value.annotations, into: &buf)
         FfiConverterSequenceTypePresentedTokenAmountFfi.write(value.tokenAmounts, into: &buf)
         FfiConverterSequenceTypeEscapedTextFfi.write(value.escapedTexts, into: &buf)
+        FfiConverterSequenceTypeLinkedAccountReadFfi.write(value.bindingAccountReads, into: &buf)
     }
 }
 
@@ -3243,11 +3251,13 @@ public func FfiConverterTypeTimeHintFfi_lower(_ value: TimeHintFfi) -> RustBuffe
 
 public struct TokenHintFfi {
     public var mint: String?
+    public var source: TokenMintSourceFfi
 
     // Default memberwise initializers are never public by default, so we
     // declare one manually.
-    public init(mint: String?) {
+    public init(mint: String?, source: TokenMintSourceFfi) {
         self.mint = mint
+        self.source = source
     }
 }
 
@@ -3261,11 +3271,15 @@ extension TokenHintFfi: Equatable, Hashable {
         if lhs.mint != rhs.mint {
             return false
         }
+        if lhs.source != rhs.source {
+            return false
+        }
         return true
     }
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(mint)
+        hasher.combine(source)
     }
 }
 
@@ -3278,12 +3292,14 @@ public struct FfiConverterTypeTokenHintFfi: FfiConverterRustBuffer {
     public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TokenHintFfi {
         return
             try TokenHintFfi(
-                mint: FfiConverterOptionString.read(from: &buf)
+                mint: FfiConverterOptionString.read(from: &buf), 
+                source: FfiConverterTypeTokenMintSourceFfi.read(from: &buf)
         )
     }
 
     public static func write(_ value: TokenHintFfi, into buf: inout [UInt8]) {
         FfiConverterOptionString.write(value.mint, into: &buf)
+        FfiConverterTypeTokenMintSourceFfi.write(value.source, into: &buf)
     }
 }
 
@@ -4453,6 +4469,95 @@ public func FfiConverterTypeTimeDisplayFfi_lower(_ value: TimeDisplayFfi) -> Rus
 
 
 extension TimeDisplayFfi: Equatable, Hashable {}
+
+
+
+
+
+
+// Note that we don't yet support `indirect` for enums.
+// See https://github.com/mozilla/uniffi-rs/issues/396 for further discussion.
+
+public enum TokenMintSourceFfi {
+    
+    case argument(name: String
+    )
+    case account(name: String
+    )
+    case accountField(account: String, address: String?, linkedAccount: String, path: String
+    )
+}
+
+
+#if compiler(>=6)
+extension TokenMintSourceFfi: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeTokenMintSourceFfi: FfiConverterRustBuffer {
+    typealias SwiftType = TokenMintSourceFfi
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> TokenMintSourceFfi {
+        let variant: Int32 = try readInt(&buf)
+        switch variant {
+        
+        case 1: return .argument(name: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 2: return .account(name: try FfiConverterString.read(from: &buf)
+        )
+        
+        case 3: return .accountField(account: try FfiConverterString.read(from: &buf), address: try FfiConverterOptionString.read(from: &buf), linkedAccount: try FfiConverterString.read(from: &buf), path: try FfiConverterString.read(from: &buf)
+        )
+        
+        default: throw UniffiInternalError.unexpectedEnumCase
+        }
+    }
+
+    public static func write(_ value: TokenMintSourceFfi, into buf: inout [UInt8]) {
+        switch value {
+        
+        
+        case let .argument(name):
+            writeInt(&buf, Int32(1))
+            FfiConverterString.write(name, into: &buf)
+            
+        
+        case let .account(name):
+            writeInt(&buf, Int32(2))
+            FfiConverterString.write(name, into: &buf)
+            
+        
+        case let .accountField(account,address,linkedAccount,path):
+            writeInt(&buf, Int32(3))
+            FfiConverterString.write(account, into: &buf)
+            FfiConverterOptionString.write(address, into: &buf)
+            FfiConverterString.write(linkedAccount, into: &buf)
+            FfiConverterString.write(path, into: &buf)
+            
+        }
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTokenMintSourceFfi_lift(_ buf: RustBuffer) throws -> TokenMintSourceFfi {
+    return try FfiConverterTypeTokenMintSourceFfi.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeTokenMintSourceFfi_lower(_ value: TokenMintSourceFfi) -> RustBuffer {
+    return FfiConverterTypeTokenMintSourceFfi.lower(value)
+}
+
+
+extension TokenMintSourceFfi: Equatable, Hashable {}
 
 
 

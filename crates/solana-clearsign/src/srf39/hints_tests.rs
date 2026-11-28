@@ -490,7 +490,8 @@ fn flattened_members_carry_their_field_names() {
 }
 
 /// Approval instructions have no mint account from which the pinned reference
-/// can read decimals. Their amounts stay raw even when account data is available.
+/// can read decimals. Their canonical amounts stay raw even when account data
+/// is available; only the client's token bindings follow the authority.
 #[test]
 fn subscriptions_approvals_keep_unavailable_scales_raw() {
     let (root_json, fixture, expected) = load_fixture("subscriptions");
@@ -548,6 +549,11 @@ fn subscriptions_approvals_keep_unavailable_scales_raw() {
     );
     let recurring = rendered.hints("createRecurringDelegation-vendor-bytes");
     assert_eq!(recurring.amounts[0].argument, "amountPerPeriod");
+    // The binding is reported, not followed: hints read no accounts.
+    assert!(recurring.amounts[0]
+        .token
+        .as_ref()
+        .is_some_and(|token| token.mint.is_none()));
     assert!(recurring.interpolated_intent_suppressed);
     assert_eq!(recurring.times.len(), 3);
     assert_eq!(recurring.times[0].seconds, Some(1_209_600));

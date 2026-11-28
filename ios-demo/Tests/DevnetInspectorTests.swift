@@ -47,22 +47,51 @@ final class DevnetInspectorTests: XCTestCase {
         }
     }
 
-    func testDelegationAmountsStillRequireAnExplicitMintBinding() async throws {
+    func testDelegationAmountsScaleThroughTheAuthorityWhenItsSnapshotExists() async throws {
         let (repository, client) = try makeClient()
         var checked = 0
         for example in repository.catalog.examples where amountInstructions.contains(example.instruction) && example.instruction != "subscribe" {
             let rendered = try await render(example, repository: repository, client: client)
             XCTAssertEqual(rendered.hints.amounts.count, 1, example.instruction)
+            // The canonical amount is the pinned reference's and stays raw either way.
             XCTAssertEqual(rendered.hints.amounts.first?.degraded, true, example.instruction)
             XCTAssertEqual(rendered.hints.amounts.first?.decimals, .unsatisfied, example.instruction)
+            XCTAssertTrue(rendered.canonical.fields[0].value.hasSuffix(" (raw)"), example.instruction)
             XCTAssertTrue(rendered.hints.interpolatedIntentSuppressed, example.instruction)
-            XCTAssertEqual(
-                rendered.diagnostics.map(\.code),
-                ["amount_scale_unresolved", "interpolated_intent_unavailable"],
-                example.instruction
-            )
-            XCTAssertTrue(InstructionPreview(rendered: rendered).fields.contains { $0.isRaw }, example.instruction)
-            XCTAssertEqual(InstructionPreview(rendered: rendered).diagnostics, rendered.diagnostics)
+            XCTAssertEqual(rendered.hints.linkedAccountReads, [], example.instruction)
+            let preview = InstructionPreview(rendered: rendered)
+            XCTAssertEqual(preview.diagnostics, rendered.diagnostics)
+
+            if (example.snapshotAccountPositions ?? []).isEmpty {
+                // The captured authority has since been closed, so there is no mint to follow.
+                XCTAssertNil(rendered.presentation.tokenAmount(for: 0)?.decimals, example.instruction)
+                XCTAssertEqual(rendered.presentation.bindingAccountReads.map(\.status), [.missing], example.instruction)
+                XCTAssertEqual(
+                    rendered.diagnostics.map(\.code),
+                    ["linked_account_unavailable", "amount_scale_unresolved", "interpolated_intent_unavailable"],
+                    example.instruction
+                )
+                XCTAssertTrue(preview.fields.contains { $0.isRaw }, example.instruction)
+            } else {
+                // The authority names a mint the demo registry does not know:
+                // the Mint account's decimals scale the amount, without a symbol.
+                let mint = "CG5CDWWQzf8qvkv1BmWTTwcbeg6yzExKUAC3b4KQ4ajU"
+                let amount = try XCTUnwrap(rendered.presentation.tokenAmount(for: 0), example.instruction)
+                XCTAssertEqual(amount.mint, mint, example.instruction)
+                XCTAssertEqual(amount.decimals, 6, example.instruction)
+                XCTAssertEqual(amount.value, "0.5", example.instruction)
+                XCTAssertEqual(rendered.canonical.fields[0].value, "500000 (raw)", example.instruction)
+                XCTAssertEqual(rendered.presentation.annotations(for: 0), [], example.instruction)
+                XCTAssertEqual(rendered.presentation.bindingAccountReads.count, 2, example.instruction)
+                XCTAssertTrue(rendered.presentation.bindingAccountReads.map(\.address).contains(mint), example.instruction)
+                XCTAssertEqual(
+                    rendered.diagnostics.map(\.code),
+                    ["token_metadata_not_found", "interpolated_intent_unavailable"],
+                    example.instruction
+                )
+                XCTAssertEqual(preview.fields.first { $0.id == 0 }?.value, "0.5", example.instruction)
+                XCTAssertFalse(preview.fields.contains { $0.isRaw }, example.instruction)
+            }
             checked += 1
         }
         XCTAssertEqual(checked, amountInstructions.count - 1)

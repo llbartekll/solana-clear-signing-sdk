@@ -18,7 +18,7 @@ use super::presentation::{
 };
 use super::source::{IdlOrigin, IdlProvenance, IdlResolution, Srf39IdlSource, StaticIdlSource};
 use super::Srf39IdlError;
-use super::{DisplayMiss, DisplayResult, InstructionDisplay, Srf39DisplayError, Srf39Engine};
+use super::{DisplayMiss, InstructionDisplay, Srf39DisplayError, Srf39Engine};
 
 /// Upper bound on cached `NotFound` entries. On overflow every `NotFound`
 /// entry is dropped; `Ready` and `Rejected` entries are kept.
@@ -206,21 +206,21 @@ impl Srf39Client {
         let provider = self.account_provider.as_deref();
         let result = loaded
             .engine
-            .display_instruction_detailed(instruction, provider)
+            .render_with_bindings(instruction, provider)
             .await?;
-        let (canonical, hints) = match result {
-            DisplayResult::Rendered { display, hints } => (display, hints),
-            DisplayResult::Miss(DisplayMiss::ProgramNotInIdl) => {
+        let (canonical, hints, bindings) = match result {
+            Ok(rendered) => (rendered.display, rendered.hints, rendered.bindings),
+            Err(DisplayMiss::ProgramNotInIdl) => {
                 return Err(RenderFailure::Internal {
                     detail: format!("cached IDL for {program_id} does not contain the program"),
                 })
             }
-            DisplayResult::Miss(DisplayMiss::InstructionNotIdentified) => {
+            Err(DisplayMiss::InstructionNotIdentified) => {
                 return Ok(RenderOutcome::Unsupported {
                     reason: UnsupportedReason::InstructionNotRecognized { program_id },
                 })
             }
-            DisplayResult::Miss(DisplayMiss::InstructionDecodeFailed { instruction }) => {
+            Err(DisplayMiss::InstructionDecodeFailed { instruction }) => {
                 return Ok(RenderOutcome::Unsupported {
                     reason: UnsupportedReason::InstructionDecodeFailed {
                         program_id,
@@ -235,7 +235,7 @@ impl Srf39Client {
             diagnostics.push(Srf39DiagnosticKind::IdlDigestUnpinned.diagnostic());
         }
         let (presentation, enrichment_diagnostics) =
-            enrich(&canonical, &hints, self.presentation.as_ref()).await;
+            enrich(&canonical, &hints, &bindings, self.presentation.as_ref()).await;
         diagnostics.extend(enrichment_diagnostics);
 
         Ok(RenderOutcome::Rendered(Box::new(RenderedInstruction {

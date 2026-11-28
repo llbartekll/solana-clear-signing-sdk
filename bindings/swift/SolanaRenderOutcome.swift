@@ -70,7 +70,20 @@ public struct SolanaAmountHint: Sendable, Equatable {
 }
 
 public struct SolanaTokenHint: Sendable, Equatable {
+    /// The mint the binding selects. Always `nil` for an `.accountField`
+    /// source: the mint found there is in `SolanaPresentedTokenAmount.mint`.
     public let mint: String?
+    public let source: SolanaTokenMintSource
+}
+
+/// Where a token binding says the mint address is.
+public enum SolanaTokenMintSource: Sendable, Equatable {
+    /// A public-key instruction argument.
+    case argument(name: String)
+    /// A named instruction account.
+    case account(name: String)
+    /// A public-key field of the account bound to a named instruction account.
+    case accountField(account: String, address: String?, linkedAccount: String, path: String)
 }
 
 /// A date-time or duration argument. The canonical text is the reference's
@@ -159,6 +172,9 @@ public struct SolanaPresentationOverlay: Sendable, Equatable {
     /// characters, with those characters made visible. Show these instead of
     /// the canonical text.
     public let escapedTexts: [SolanaEscapedText]
+    /// Accounts the SDK read for the IDL's token bindings, after the canonical
+    /// render. `requiredAccounts(for:)` does not list them. Sorted by address.
+    public let bindingAccountReads: [SolanaLinkedAccountRead]
 
     public func escapedText(for fieldIndex: Int) -> SolanaEscapedText? {
         escapedTexts.first { $0.fieldIndex == fieldIndex }
@@ -278,7 +294,8 @@ extension SolanaRenderedInstruction {
             },
             escapedTexts: ffi.presentation.escapedTexts.map {
                 SolanaEscapedText(fieldIndex: Int($0.fieldIndex), value: $0.value)
-            }
+            },
+            bindingAccountReads: ffi.presentation.bindingAccountReads.map(SolanaLinkedAccountRead.init)
         )
         diagnostics = ffi.diagnostics.map(SolanaDiagnostic.init)
     }
@@ -373,7 +390,20 @@ extension SolanaAmountHint {
         degraded = ffi.degraded
         decimals = SolanaDecimalsSource(ffi.decimals)
         unit = SolanaUnitSource(ffi.unit)
-        token = ffi.token.map { SolanaTokenHint(mint: $0.mint) }
+        token = ffi.token.map { SolanaTokenHint(mint: $0.mint, source: SolanaTokenMintSource($0.source)) }
+    }
+}
+
+extension SolanaTokenMintSource {
+    init(_ ffi: TokenMintSourceFfi) {
+        switch ffi {
+        case let .argument(name):
+            self = .argument(name: name)
+        case let .account(name):
+            self = .account(name: name)
+        case let .accountField(account, address, linkedAccount, path):
+            self = .accountField(account: account, address: address, linkedAccount: linkedAccount, path: path)
+        }
     }
 }
 

@@ -5,8 +5,10 @@
 //   node devnet_examples.mjs --update      refetch every catalog example and its account snapshots (network)
 //
 // The public devnet endpoint needs no key. Transfers read the frozen Mint
-// through the IDL's account link; the other account snapshots document the
-// captures without supplying scales to delegation approvals.
+// through the IDL's account link. Delegation approvals reach it through the
+// SDK's token binding: the authority snapshot names the mint, whose snapshot
+// is frozen with it. A delegation whose authority has since been closed keeps
+// no snapshot and stays raw.
 
 import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -55,10 +57,11 @@ const PROGRAM_ID = 'De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44';
 const ENDPOINT = 'https://api.devnet.solana.com';
 const USDC_DEVNET = '4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU';
 const TOKEN_PROGRAM = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
+const TOKEN_2022_PROGRAM = 'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb';
 const WANTED = {
     0: { instruction: 'initSubscriptionAuthority', mintPosition: 2, authorityPosition: 1, authorityRequired: true },
-    1: { instruction: 'createFixedDelegation', authorityPosition: 1 },
-    2: { instruction: 'createRecurringDelegation', authorityPosition: 1 },
+    1: { instruction: 'createFixedDelegation', authorityPosition: 1, authorityRequired: true, authorityNamesMint: true },
+    2: { instruction: 'createRecurringDelegation', authorityPosition: 1, authorityRequired: true, authorityNamesMint: true },
     3: { instruction: 'revokeDelegation' },
     5: { instruction: 'transferRecurring', mintPosition: 4 },
     11: { instruction: 'subscribe', authorityPosition: 4, authorityRequired: true, planPosition: 2 },
@@ -130,9 +133,9 @@ async function discoverExamples() {
  * Whether a candidate is worth keeping, and which of its accounts can still be
  * snapshotted. An explicit mint account must be devnet USDC. Program accounts
  * we would snapshot (authority, plan) must still exist, be program-owned and
- * point at devnet USDC; for the delegation instructions the authority may
- * already be closed (nothing in their display depends on it), in which case
- * no snapshot position is recorded.
+ * point at devnet USDC. Discovery skips a delegation whose authority has been
+ * closed: the SDK reads the mint through it. A catalog entry may still list
+ * no snapshot position for one, and its amount then stays raw.
  */
 async function usableSnapshotPositions(result, index, opcode) {
     const spec = WANTED[opcode];
@@ -200,6 +203,9 @@ async function updateSnapshots() {
         const metas = instructionAccounts(result, example.instructionIndex);
         for (const position of example.snapshotAccountPositions ?? []) {
             await snapshot(metas[position]);
+        }
+        for (const authority of mintAuthorities(example, metas)) {
+            await snapshot(authorityMint(accounts[authority]));
         }
     }
     for (const address of catalog.extraSnapshotAddresses ?? []) {
@@ -316,6 +322,11 @@ function validateAccounts(catalog, results, accounts) {
             const account = verify(metas[position], example.id, example.expectedMint ?? USDC_DEVNET);
             assert.ok(account.contextSlot >= example.slot, `Invalid snapshot slot for ${metas[position]}`);
         }
+        for (const authority of mintAuthorities(example, metas)) {
+            const mint = authorityMint(accounts[authority]);
+            assert.equal(mint, example.expectedMint ?? USDC_DEVNET);
+            verify(mint, `${example.id} mint`);
+        }
     }
     for (const address of catalog.extraSnapshotAddresses ?? []) verify(address, 'extraSnapshotAddresses');
     assert.deepStrictEqual(
@@ -343,6 +354,11 @@ function verifySnapshotBytes(address, account, expectedMint = USDC_DEVNET) {
         assert.equal(bytes.length, MINT_LEN);
         return;
     }
+    if ([TOKEN_PROGRAM, TOKEN_2022_PROGRAM].includes(account.owner)) {
+        // The mint a delegation authority names; the SDK decides whether it can use it.
+        assert.ok(bytes.length >= MINT_LEN, `Snapshot ${address} is too short for a mint`);
+        return;
+    }
     assert.equal(account.owner, PROGRAM_ID, `Snapshot ${address} is not program-owned`);
     if (bytes.length === AUTHORITY_LEN && bytes[0] === 0) {
         assert.equal(encodeBase58(bytes.subarray(AUTHORITY_MINT_OFFSET, AUTHORITY_MINT_OFFSET + 32)), expectedMint);
@@ -363,6 +379,11 @@ function devnetScenarios(catalog, results, accounts) {
             const account = accounts[address];
             accountData[address] = { programAddress: account.owner, dataBase64: account.dataBase64 };
         }
+        for (const authority of mintAuthorities(example, metas)) {
+            const address = authorityMint(accounts[authority]);
+            const account = accounts[address];
+            accountData[address] = { programAddress: account.owner, dataBase64: account.dataBase64 };
+        }
         const scenario = {
             name: `${example.instruction}-devnet`,
             dataBase64: Buffer.from(decodeBase58(instruction.data)).toString('base64'),
@@ -374,6 +395,21 @@ function devnetScenarios(catalog, results, accounts) {
         }
         return scenario;
     });
+}
+
+/** The snapshotted authority of a delegation approval, whose mint is snapshotted with it. */
+function mintAuthorities(example, metas) {
+    const spec = WANTED[example.opcode];
+    if (!spec.authorityNamesMint) return [];
+    return (example.snapshotAccountPositions ?? [])
+        .filter(position => position === spec.authorityPosition)
+        .map(position => metas[position]);
+}
+
+function authorityMint(account) {
+    const bytes = Buffer.from(account.dataBase64, 'base64');
+    assert.equal(bytes.length, AUTHORITY_LEN);
+    return encodeBase58(bytes.subarray(AUTHORITY_MINT_OFFSET, AUTHORITY_MINT_OFFSET + 32));
 }
 
 function validateTransaction(catalog, example, result) {

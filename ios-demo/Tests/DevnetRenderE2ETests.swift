@@ -67,7 +67,8 @@ final class DevnetRenderE2ETests: XCTestCase {
         XCTAssertEqual(rendered.hints.linkedAccountReads, [])
         XCTAssertEqual(
             rendered.diagnostics.map(\.code),
-            ["amount_scale_unresolved", "interpolated_intent_unavailable"]
+            // This client has no account provider, so the authority is never read.
+            ["linked_account_unavailable", "amount_scale_unresolved", "interpolated_intent_unavailable"]
         )
         XCTAssertEqual(InstructionPreview(rendered: rendered).fields[1].value, "336:00:00")
     }

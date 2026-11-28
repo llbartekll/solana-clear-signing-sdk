@@ -103,7 +103,74 @@ final class SubscriptionsFixtureTests: XCTestCase {
         XCTAssertTrue(rendered.hints.times[0].formatted)
         XCTAssertEqual(rendered.hints.times[1].display, .dateTime(ticksPerSecond: 1))
         XCTAssertEqual(rendered.hints.times[1].seconds, 0)
-        XCTAssertEqual(rendered.hints.linkedAccountReads, [], "nothing is fetched: the mint is out of reach")
+        XCTAssertEqual(rendered.hints.linkedAccountReads, [], "the canonical layer cannot reach the mint")
+        // The token binding found the authority, but this scenario has no mint account.
+        XCTAssertEqual(rendered.presentation.tokenAmount(for: 0)?.value, "5000000 (raw)")
+        XCTAssertEqual(rendered.presentation.tokenAmount(for: 0)?.mint, usdcDevnet)
+        XCTAssertEqual(rendered.presentation.bindingAccountReads.map(\.status), [
+            .fetched(owner: programId, length: 106), .missing,
+        ])
+        XCTAssertEqual(rendered.diagnostics.map(\.code), [
+            "linked_account_unavailable", "token_metadata_not_found",
+            "amount_scale_unresolved", "interpolated_intent_unavailable",
+        ])
+    }
+
+    func testDelegationAmountsScaleThroughTheAuthorityAndItsMintAccount() async throws {
+        let fixture = try loadFixture()
+        let authority = "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h"
+        for (name, raw, scaled) in [
+            ("createRecurringDelegation-authority-and-mint", "5000000 (raw)", "5"),
+            ("createFixedDelegation-authority-and-mint", "25000000 (raw)", "25"),
+        ] {
+            let scenario = try XCTUnwrap(fixture.scenarios.first { $0.name == name })
+            let instruction = try input(fixture: fixture, scenario: scenario)
+            let client = SolanaClearSigningClient(
+                idlSource: try bundledSource(),
+                accountDataProvider: FixtureAccountProvider(accounts: try XCTUnwrap(scenario.accountData)),
+                presentationProvider: InMemoryPresentation(tokens: [usdcDevnet: usdcMetadata])
+            )
+            guard case let .rendered(rendered) = try await client.render(instruction: instruction) else {
+                return XCTFail("Expected a rendered delegation for \(name)")
+            }
+            // The canonical layer is the pinned reference's and stays raw.
+            XCTAssertEqual(rendered.canonical.fields[0].value, raw, name)
+            XCTAssertEqual(rendered.hints.amounts.first?.degraded, true, name)
+            XCTAssertEqual(rendered.hints.linkedAccountReads, [], name)
+            let requiredAccounts = try await client.requiredAccounts(for: instruction)
+            XCTAssertEqual(requiredAccounts, [], name)
+            XCTAssertNil(rendered.hints.amounts.first?.token?.mint, name)
+            XCTAssertEqual(rendered.hints.amounts.first?.token?.source, .accountField(
+                account: "subscriptionAuthority", address: authority,
+                linkedAccount: "subscriptionAuthority", path: "tokenMint"
+            ), name)
+
+            let amount = try XCTUnwrap(rendered.presentation.tokenAmount(for: 0), name)
+            XCTAssertEqual(amount.value, scaled, name)
+            XCTAssertEqual(amount.decimals, 6, name)
+            XCTAssertEqual(amount.mint, usdcDevnet, name)
+            XCTAssertEqual(rendered.presentation.annotations(for: 0).map(\.kind), [
+                .tokenAmount(symbol: "USDC", name: "USD Coin", sourceAddress: usdcDevnet, appliesToValue: true)
+            ], name)
+            XCTAssertEqual(rendered.presentation.bindingAccountReads.map(\.address), [authority, usdcDevnet], name)
+            XCTAssertEqual(rendered.diagnostics.map(\.code), ["interpolated_intent_unavailable"], name)
+
+            // Without an account provider nothing can be read and nothing is guessed.
+            let offline = SolanaClearSigningClient(
+                idlSource: try bundledSource(),
+                presentationProvider: InMemoryPresentation(tokens: [usdcDevnet: usdcMetadata])
+            )
+            guard case let .rendered(unread) = try await offline.render(instruction: instruction) else {
+                return XCTFail("Expected an offline delegation for \(name)")
+            }
+            XCTAssertEqual(unread.canonical, rendered.canonical, name)
+            XCTAssertEqual(unread.presentation.tokenAmount(for: 0)?.value, raw, name)
+            XCTAssertNil(unread.presentation.tokenAmount(for: 0)?.mint, name)
+            XCTAssertEqual(unread.presentation.annotations(for: 0), [], name)
+            XCTAssertEqual(unread.diagnostics.map(\.code), [
+                "linked_account_unavailable", "amount_scale_unresolved", "interpolated_intent_unavailable",
+            ], name)
+        }
     }
 
     func testCapturedPaymentUsesMintDecimalsAndDoesNotScaleFromTheRegistry() async throws {

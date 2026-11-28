@@ -80,8 +80,34 @@ pub struct AmountHint {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct TokenHint {
-    /// Mint selected by the IDL binding; absent when the referenced value is missing.
+    /// Mint selected by the IDL binding; absent when the referenced value is
+    /// missing, and always absent for an `AccountField` source: reading that
+    /// account is the client's job, and the mint it finds is reported in
+    /// `PresentedTokenAmount::mint`.
     pub mint: Option<String>,
+    pub source: TokenMintSource,
+}
+
+/// Where a token binding says the mint address is.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind", rename_all = "camelCase")]
+pub enum TokenMintSource {
+    /// A public-key instruction argument.
+    Argument { name: String },
+    /// A named instruction account.
+    Account { name: String },
+    /// A public-key field of the account bound to a named instruction account.
+    #[serde(rename_all = "camelCase")]
+    AccountField {
+        /// The instruction account name in the IDL.
+        account: String,
+        /// The address bound to that account, when a meta was supplied.
+        address: Option<String>,
+        /// The `accountNode` whose layout decodes the account.
+        linked_account: String,
+        /// The field holding the mint address.
+        path: String,
+    },
 }
 
 /// How one date-time or duration argument was presented. The canonical text

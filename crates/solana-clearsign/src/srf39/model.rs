@@ -124,6 +124,24 @@ impl RootNode {
         self.programs().find(|program| program.name == name)
     }
 
+    /// The program and `accountNode` an account link names; `scope` is the
+    /// program the link appears in.
+    pub(crate) fn linked_account<'a>(
+        &'a self,
+        scope: &'a ProgramNode,
+        link: &AccountLinkNode,
+    ) -> Option<(&'a ProgramNode, &'a AccountNode)> {
+        let program = match &link.program {
+            Some(program) => self.program_by_name(&program.name)?,
+            None => scope,
+        };
+        let account = program
+            .accounts
+            .iter()
+            .find(|account| account.name == link.name)?;
+        Some((program, account))
+    }
+
     fn defined_type(&self, program_name: &str, type_name: &str) -> Option<&DefinedTypeNode> {
         self.program_by_name(program_name)?
             .defined_types
@@ -155,6 +173,10 @@ pub(crate) struct ProgramNode {
     pub instructions: Vec<InstructionNode>,
     #[serde(default)]
     pub defined_types: Vec<DefinedTypeNode>,
+    /// Kept as raw JSON: the display runtime never reads PDAs. Only an SDK
+    /// token binding that asks for a PDA check parses the one it names.
+    #[serde(default)]
+    pub pdas: Vec<Value>,
 }
 
 /// A named reusable type. Links to it are inlined by [`resolve_links`] when
@@ -180,6 +202,8 @@ pub(crate) struct AccountNode {
     pub data: TypeNode,
     #[serde(default)]
     pub discriminators: Vec<DiscriminatorNode>,
+    /// Raw `pdaLinkNode`; see [`ProgramNode::pdas`].
+    pub pda: Option<Value>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -473,14 +497,55 @@ pub(crate) struct MetadataDisplay {
 pub(crate) struct TokenAmountBinding {
     pub amount: String,
     pub mint: TokenMintReference,
+    /// Absent: the host's token metadata supplies the decimals.
+    pub decimals: Option<TokenDecimalsReference>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "source", rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) enum TokenMintReference {
-    Argument { name: String },
-    Account { name: String },
+    Argument {
+        name: String,
+    },
+    Account {
+        name: String,
+    },
+    /// The mint is a public-key field of the account bound to instruction
+    /// account `account`, decoded with the layout `account_link` names.
+    AccountField {
+        account: String,
+        #[serde(rename = "accountLink")]
+        account_link: AccountLinkNode,
+        path: String,
+        pda: Option<PdaCheck>,
+    },
 }
+
+/// Requires the account's address to be the PDA its `accountNode` links to,
+/// derived from the account's own fields and the bump stored in `bump`.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct PdaCheck {
+    pub bump: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(tag = "source", rename_all = "camelCase", deny_unknown_fields)]
+pub(crate) enum TokenDecimalsReference {
+    /// Read `path` from the mint account's bytes, decoded with `account_link`.
+    /// `owners` defaults to the linked program.
+    MintAccount {
+        #[serde(rename = "accountLink")]
+        account_link: AccountLinkNode,
+        path: String,
+        #[serde(default)]
+        owners: Vec<String>,
+    },
+}
+
+/// Bindings per instruction that read an intermediate account. Each costs at
+/// most two account requests.
+pub(crate) const MAX_ACCOUNT_FIELD_BINDINGS: usize = 4;
 
 #[derive(Debug, Clone, Deserialize)]
 pub(crate) struct InstructionAccountDisplayNode {
@@ -893,12 +958,16 @@ fn validate_root(root: &RootNode) -> Result<(), Srf39IdlError> {
     }
 
     for (program, path) in programs_with_paths(root) {
-        validate_program(program, &path)?;
+        validate_program(root, program, &path)?;
     }
     Ok(())
 }
 
-fn validate_program(program: &ProgramNode, path: &str) -> Result<(), Srf39IdlError> {
+fn validate_program(
+    root: &RootNode,
+    program: &ProgramNode,
+    path: &str,
+) -> Result<(), Srf39IdlError> {
     ensure_kind(&program.kind, "programNode", path)?;
     ensure_unique(
         program.accounts.iter().map(|account| account.name.as_str()),
@@ -924,12 +993,22 @@ fn validate_program(program: &ProgramNode, path: &str) -> Result<(), Srf39IdlErr
         }
     }
     for (index, instruction) in program.instructions.iter().enumerate() {
-        validate_instruction(instruction, &format!("{path}.instructions[{index}]"))?;
+        validate_instruction(
+            root,
+            program,
+            instruction,
+            &format!("{path}.instructions[{index}]"),
+        )?;
     }
     Ok(())
 }
 
-fn validate_instruction(instruction: &InstructionNode, path: &str) -> Result<(), Srf39IdlError> {
+fn validate_instruction(
+    root: &RootNode,
+    program: &ProgramNode,
+    instruction: &InstructionNode,
+    path: &str,
+) -> Result<(), Srf39IdlError> {
     ensure_kind(&instruction.kind, "instructionNode", path)?;
     ensure_unique(
         instruction.accounts.iter().map(|node| node.name.as_str()),
@@ -948,7 +1027,7 @@ fn validate_instruction(instruction: &InstructionNode, path: &str) -> Result<(),
             &format!("{path}.display"),
         )?;
         if let Some(metadata) = &display.metadata {
-            validate_token_amounts(instruction, metadata, path)?;
+            validate_token_amounts(root, program, instruction, metadata, path)?;
         }
     }
     for (index, account) in instruction.accounts.iter().enumerate() {
@@ -1079,12 +1158,23 @@ fn validate_instruction(instruction: &InstructionNode, path: &str) -> Result<(),
 }
 
 fn validate_token_amounts(
+    root: &RootNode,
+    program: &ProgramNode,
     instruction: &InstructionNode,
     metadata: &MetadataDisplay,
     path: &str,
 ) -> Result<(), Srf39IdlError> {
     let mut amounts = HashSet::new();
+    let mut account_field_bindings = 0usize;
     for binding in &metadata.token_amounts {
+        let invalid = |reason: &str| {
+            Srf39IdlError::InvalidSchema {
+            detail: format!(
+                "invalid or duplicate token amount binding for '{}' at {path}.display.x-solana-clearsign: {reason}",
+                binding.amount
+            ),
+        }
+        };
         let valid_amount = instruction.arguments.iter().any(|argument| {
             argument.name == binding.amount
                 && matches!(
@@ -1096,25 +1186,148 @@ fn validate_token_amounts(
                     } if format == "u64" || format == "i64"
                 )
         });
-        let valid_mint = match &binding.mint {
-            TokenMintReference::Argument { name } => instruction.arguments.iter().any(|argument| {
-                argument.name == *name && matches!(display_type(&argument.ty), TypeNode::PublicKey)
-            }),
-            TokenMintReference::Account { name } => instruction
+        if !valid_amount || !amounts.insert(&binding.amount) {
+            return Err(invalid(
+                "requires an amount u64/i64 and a public-key argument or named account",
+            ));
+        }
+        let has_account = |name: &str| {
+            instruction
                 .accounts
                 .iter()
-                .any(|account| account.name == *name),
+                .any(|account| account.name == name)
         };
-        if !valid_amount || !valid_mint || !amounts.insert(&binding.amount) {
-            return Err(Srf39IdlError::InvalidSchema {
-                detail: format!(
-                    "invalid or duplicate token amount binding for '{}' at {path}.display.x-solana-clearsign: requires an amount u64/i64 and a public-key argument or named account",
-                    binding.amount
-                ),
-            });
+        match &binding.mint {
+            TokenMintReference::Argument { name } => {
+                let valid = instruction.arguments.iter().any(|argument| {
+                    argument.name == *name
+                        && matches!(display_type(&argument.ty), TypeNode::PublicKey)
+                });
+                if !valid {
+                    return Err(invalid(
+                        "requires an amount u64/i64 and a public-key argument or named account",
+                    ));
+                }
+            }
+            TokenMintReference::Account { name } => {
+                if !has_account(name) {
+                    return Err(invalid(
+                        "requires an amount u64/i64 and a public-key argument or named account",
+                    ));
+                }
+            }
+            TokenMintReference::AccountField {
+                account,
+                account_link,
+                path: field,
+                pda,
+            } => {
+                account_field_bindings += 1;
+                if account_field_bindings > MAX_ACCOUNT_FIELD_BINDINGS {
+                    return Err(invalid(&format!(
+                        "at most {MAX_ACCOUNT_FIELD_BINDINGS} accountField bindings are allowed per instruction"
+                    )));
+                }
+                if !has_account(account) {
+                    return Err(invalid("the mint names an unknown instruction account"));
+                }
+                if binding.decimals.is_none() {
+                    return Err(invalid("an accountField mint requires a decimals source"));
+                }
+                let (linked_program, layout) = resolve_binding_link(root, program, account_link)
+                    .ok_or_else(|| invalid("the mint accountLink does not resolve"))?;
+                if fixed_size(&layout.data).is_none() {
+                    return Err(invalid("the mint account layout must have a fixed size"));
+                }
+                if !matches!(
+                    top_level_field(&layout.data, field),
+                    Some(TypeNode::PublicKey)
+                ) {
+                    return Err(invalid(
+                        "the mint path must be a top-level public-key field",
+                    ));
+                }
+                if let Some(check) = pda {
+                    let seeds = super::pda::seeds(linked_program, layout)
+                        .map_err(|reason| invalid(&reason))?;
+                    for seed in &seeds {
+                        let super::pda::Seed::Field(name) = seed else {
+                            continue;
+                        };
+                        if !matches!(
+                            top_level_field(&layout.data, name),
+                            Some(TypeNode::PublicKey | TypeNode::Number { .. })
+                        ) {
+                            return Err(invalid(&format!(
+                                "PDA seed '{name}' is not a public-key or number field of the account"
+                            )));
+                        }
+                    }
+                    let bump_is_u8 = matches!(
+                        top_level_field(&layout.data, &check.bump),
+                        Some(TypeNode::Number { format, .. }) if format == "u8"
+                    );
+                    if !bump_is_u8 {
+                        return Err(invalid("the PDA bump must be a top-level u8 field"));
+                    }
+                }
+            }
+        }
+        if let Some(TokenDecimalsReference::MintAccount {
+            account_link,
+            path: field,
+            owners,
+        }) = &binding.decimals
+        {
+            let (_, layout) = resolve_binding_link(root, program, account_link)
+                .ok_or_else(|| invalid("the decimals accountLink does not resolve"))?;
+            if !matches!(
+                top_level_field(&layout.data, field),
+                Some(TypeNode::Number { .. })
+            ) {
+                return Err(invalid(
+                    "the decimals path must be a top-level number field",
+                ));
+            }
+            if owners.iter().any(|owner| !is_public_key(owner)) {
+                return Err(invalid("owners must be base58 32-byte addresses"));
+            }
         }
     }
     Ok(())
+}
+
+fn resolve_binding_link<'a>(
+    root: &'a RootNode,
+    scope: &'a ProgramNode,
+    link: &AccountLinkNode,
+) -> Option<(&'a ProgramNode, &'a AccountNode)> {
+    if link.kind != "accountLinkNode"
+        || link
+            .program
+            .as_ref()
+            .is_some_and(|program| program.kind != "programLinkNode")
+    {
+        return None;
+    }
+    root.linked_account(scope, link)
+}
+
+/// The type of a direct field of a struct layout.
+pub(crate) fn top_level_field<'a>(layout: &'a TypeNode, name: &str) -> Option<&'a TypeNode> {
+    let TypeNode::Struct { fields } = layout else {
+        return None;
+    };
+    fields
+        .iter()
+        .find(|field| field.name == name)
+        .map(|field| &field.ty)
+}
+
+pub(crate) fn is_public_key(address: &str) -> bool {
+    bs58::decode(address)
+        .into_vec()
+        .is_ok_and(|bytes| bytes.len() == 32)
 }
 
 fn validate_type(node: &TypeNode, path: &str) -> Result<usize, Srf39IdlError> {

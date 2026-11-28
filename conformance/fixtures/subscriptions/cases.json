@@ -38,6 +38,20 @@
       "name": "createRecurringDelegation-offline"
     },
     {
+      "name": "createRecurringDelegation-authority-and-mint",
+      "fetchAccounts": true,
+      "accountData": {
+        "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h": {
+          "programAddress": "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44",
+          "dataBase64": "ALSn9EkqxjK0KcrD6HXjMz229YLn1D3M7/mWv892rI3RO0Qss5EhV/E6kz0BNCgtAytf/s0Botvxt3kGCN8ALqcwHebYyh/TYen5PeQSCt8zid1NNfWcNC4LGZ5gtioKfP/3VR4cAAAAAA=="
+        },
+        "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU": {
+          "programAddress": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "dataBase64": "AQAAAOuFRM+RGCd6ljLpmVBmZRu/sUCLhXPrwC5T76tavw4LeMzGCwpIBuIGAQEAAACoBjP/Bn2I36XUNXv0TibOzM8IZmiBA8a6YJ+kTBjSCA=="
+        }
+      }
+    },
+    {
       "name": "createRecurringDelegation-scheduled-with-expiry",
       "dataBase64": "AgEAAAAAAAAAILy+AAAAAAAAjScAAAAAAADSSWsAAAAAgAUrbQAAAAD3QxwcAAAAAA=="
     },
@@ -52,6 +66,21 @@
     {
       "name": "createFixedDelegation-with-expiry",
       "dataBase64": "ASoAAAAAAAAAQHh9AQAAAAAAuVVpAAAAAPdDHBwAAAAA"
+    },
+    {
+      "name": "createFixedDelegation-authority-and-mint",
+      "dataBase64": "ASoAAAAAAAAAQHh9AQAAAAAAuVVpAAAAAPdDHBwAAAAA",
+      "fetchAccounts": true,
+      "accountData": {
+        "14JMZjqE8eia4f2gebqaZoPDyucr4gckMWJhNP81mL9h": {
+          "programAddress": "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44",
+          "dataBase64": "ALSn9EkqxjK0KcrD6HXjMz229YLn1D3M7/mWv892rI3RO0Qss5EhV/E6kz0BNCgtAytf/s0Botvxt3kGCN8ALqcwHebYyh/TYen5PeQSCt8zid1NNfWcNC4LGZ5gtioKfP/3VR4cAAAAAA=="
+        },
+        "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU": {
+          "programAddress": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "dataBase64": "AQAAAOuFRM+RGCd6ljLpmVBmZRu/sUCLhXPrwC5T76tavw4LeMzGCwpIBuIGAQEAAACoBjP/Bn2I36XUNXv0TibOzM8IZmiBA8a6YJ+kTBjSCA=="
+        }
+      }
     },
     {
       "name": "createFixedDelegation-sponsored-trailing-payer",
@@ -1063,6 +1092,10 @@
         "D1wXKxZqLdtFaAYRyGdouRK7MZWwRp5vFtBQX2J72dKp": {
           "programAddress": "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44",
           "dataBase64": "AFZrGQFoud/wjBX29aShlAdyEFByag+WF2SWk5ztcXg8p00CgYH8jyusoKRMVwEle6cH/FviHdkoKuZ9WHRjzyvGD6IqrOQLWj84BBgBMCtgbdjn/zWFn0tJyl41Ly0kBP4Ie6gdAAAAAA=="
+        },
+        "CG5CDWWQzf8qvkv1BmWTTwcbeg6yzExKUAC3b4KQ4ajU": {
+          "programAddress": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "dataBase64": "AQAAAER2tbZ3jn2G+0lrCjqvgRlDozvSS0uwVxzmV/d0c1sNgCcJTwAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       }
     },
@@ -1234,7 +1267,7 @@
       "accountData": {
         "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU": {
           "programAddress": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-          "dataBase64": "AQAAAOuFRM+RGCd6ljLpmVBmZRu/sUCLhXPrwC5T76tavw4LeMzGCwpIBuIGAQEAAACoBjP/Bn2I36XUNXv0TibOzM8IZmiBA8a6YJ+kTBjSCA=="
+          "dataBase64": "AQAAAOuFRM+RGCd6ljLpmVBmZRu/sUCLhXPrwC5T76tavw4LJ/HW8jS9y/0GAQEAAACoBjP/Bn2I36XUNXv0TibOzM8IZmiBA8a6YJ+kTBjSCA=="
         }
       }
     }

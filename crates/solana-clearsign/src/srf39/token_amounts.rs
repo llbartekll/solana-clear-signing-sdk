@@ -1,15 +1,19 @@
-//! SDK token-metadata presentation for explicit IDL amount/mint bindings.
-//! The strict display and its required-account planner do not use this path.
+//! SDK presentation of amounts with an explicit IDL amount/mint binding.
+//! Decimals come from the host's token metadata or, when the binding asks for
+//! it, from the mint account read in `token_bindings`. The strict display and
+//! its required-account planner do not use this path.
 
 use std::collections::BTreeMap;
 
 use super::diagnostics::{FormatDiagnostic, Srf39DiagnosticKind};
 use super::display::scale_by_decimals;
-use super::hints::{AmountHint, InstructionDisplayHints, TokenHint};
+use super::hints::{AmountHint, DecimalsSource, InstructionDisplayHints, TokenHint};
 use super::presentation::{
-    cached_metadata, metadata_conflict, raw_text, AnnotationKind, FieldAnnotation,
-    PresentationMetadataProvider, PresentedTokenAmount, TokenMetadata,
+    cached_metadata, metadata_conflict, raw_text, rendered_unit, symbol_is_acceptable,
+    AnnotationKind, FieldAnnotation, PresentationMetadataProvider, PresentedTokenAmount,
+    TokenMetadata,
 };
+use super::token_bindings::{BindingResolution, MintAccountRead};
 
 pub(crate) struct TokenAmountContext<'a> {
     pub hints: &'a InstructionDisplayHints,
@@ -23,6 +27,7 @@ pub(crate) async fn present(
     amount: &AmountHint,
     token: &TokenHint,
     field_index: usize,
+    resolution: Option<&BindingResolution>,
     context: TokenAmountContext<'_>,
 ) -> PresentedTokenAmount {
     let TokenAmountContext {
@@ -32,36 +37,66 @@ pub(crate) async fn present(
         annotations,
         diagnostics,
     } = context;
+    let mint = match resolution {
+        Some(resolution) => {
+            diagnostics.extend(resolution.diagnostics.iter().cloned());
+            resolution.mint.clone()
+        }
+        None => token.mint.clone(),
+    };
     let mut result = PresentedTokenAmount {
         field_index,
         value: raw_text(amount),
-        mint: token.mint.clone(),
+        mint,
         decimals: None,
     };
-    let Some(address) = &token.mint else {
+    let Some(address) = result.mint.clone() else {
         unresolved(amount, diagnostics);
         return result;
     };
-    let Some(metadata) = cached_metadata(provider, token_cache, diagnostics, address).await else {
+    let address = &address;
+    let metadata = cached_metadata(provider, token_cache, diagnostics, address).await;
+    if metadata.is_none() {
         diagnostics.push(
             Srf39DiagnosticKind::TokenMetadataNotFound {
                 address: address.clone(),
             }
             .diagnostic(),
         );
-        unresolved(amount, diagnostics);
-        return result;
-    };
-    if metadata_conflict(amount, address, &metadata, hints, diagnostics).is_some() {
-        unresolved(amount, diagnostics);
-        return result;
     }
-    if let (Some(decimals), Ok(raw)) = (metadata.decimals, amount.raw_value.parse::<i128>()) {
+    let (decimals, identity) = match resolution.and_then(|resolution| resolution.on_chain.as_ref())
+    {
+        Some(read) => {
+            let Some(decimals) = on_chain_decimals(amount, address, read, &metadata, diagnostics)
+            else {
+                unresolved(amount, diagnostics);
+                return result;
+            };
+            let identity = metadata
+                .filter(|metadata| identity_is_usable(amount, address, metadata, diagnostics));
+            (Some(decimals), identity)
+        }
+        None => {
+            let Some(metadata) = metadata else {
+                unresolved(amount, diagnostics);
+                return result;
+            };
+            if metadata_conflict(amount, address, &metadata, hints, diagnostics).is_some() {
+                unresolved(amount, diagnostics);
+                return result;
+            }
+            (metadata.decimals, Some(metadata))
+        }
+    };
+    if let (Some(decimals), Ok(raw)) = (decimals, amount.raw_value.parse::<i128>()) {
         result.value = scale_by_decimals(raw, usize::from(decimals));
         result.decimals = Some(decimals);
     } else {
         unresolved(amount, diagnostics);
     }
+    let Some(metadata) = identity else {
+        return result;
+    };
     annotations.push(FieldAnnotation {
         field_index,
         kind: AnnotationKind::TokenAmount {
@@ -95,6 +130,99 @@ pub(crate) async fn present(
         });
     }
     result
+}
+
+/// The mint account's decimals, unless something the render knows contradicts
+/// them: an IDL literal scale, the host's decimals or token program, or an
+/// unexpected account size the host's decimals do not confirm.
+fn on_chain_decimals(
+    amount: &AmountHint,
+    address: &str,
+    read: &MintAccountRead,
+    metadata: &Option<TokenMetadata>,
+    diagnostics: &mut Vec<FormatDiagnostic>,
+) -> Option<u8> {
+    let decimals = read.decimals?;
+    let idl_scale = match &amount.decimals {
+        DecimalsSource::ImplicitZero => Some(0),
+        DecimalsSource::Literal { value } => Some(*value),
+        DecimalsSource::AccountField { resolved, .. } => resolved.map(u64::from),
+        DecimalsSource::Unsatisfied => None,
+    };
+    if let Some(idl) = idl_scale.filter(|idl| *idl != u64::from(decimals)) {
+        diagnostics.push(
+            Srf39DiagnosticKind::TokenAmountScaleConflict {
+                address: address.to_string(),
+                metadata: decimals,
+                idl,
+            }
+            .diagnostic(),
+        );
+        return None;
+    }
+    let registry = metadata.as_ref().and_then(|metadata| metadata.decimals);
+    if let Some(registry) = registry.filter(|registry| *registry != decimals) {
+        diagnostics.push(
+            Srf39DiagnosticKind::TokenRegistryDecimalsMismatch {
+                address: address.to_string(),
+                registry,
+                on_chain: decimals,
+            }
+            .diagnostic(),
+        );
+        return None;
+    }
+    if read.layout_mismatch && registry.is_none() {
+        return None;
+    }
+    let token_program = metadata
+        .as_ref()
+        .and_then(|metadata| metadata.token_program.as_ref());
+    if let (Some(registry), Some(owner)) = (token_program, &read.owner) {
+        if registry != owner {
+            diagnostics.push(
+                Srf39DiagnosticKind::TokenRegistryOwnerMismatch {
+                    address: address.to_string(),
+                    registry: registry.clone(),
+                    owner: owner.clone(),
+                }
+                .diagnostic(),
+            );
+            return None;
+        }
+    }
+    Some(decimals)
+}
+
+/// Whether the host's symbol may be shown next to an amount whose scale came
+/// from the chain. A rejected identity drops the annotation, not the scale.
+fn identity_is_usable(
+    amount: &AmountHint,
+    address: &str,
+    metadata: &TokenMetadata,
+    diagnostics: &mut Vec<FormatDiagnostic>,
+) -> bool {
+    if !symbol_is_acceptable(&metadata.symbol) {
+        diagnostics.push(
+            Srf39DiagnosticKind::TokenSymbolRejected {
+                address: address.to_string(),
+            }
+            .diagnostic(),
+        );
+        return false;
+    }
+    if let Some(unit) = rendered_unit(amount).filter(|unit| *unit != metadata.symbol) {
+        diagnostics.push(
+            Srf39DiagnosticKind::UnitLiteralConflictsWithMetadata {
+                address: address.to_string(),
+                unit,
+                symbol: metadata.symbol.clone(),
+            }
+            .diagnostic(),
+        );
+        return false;
+    }
+    true
 }
 
 fn unresolved(amount: &AmountHint, diagnostics: &mut Vec<FormatDiagnostic>) {

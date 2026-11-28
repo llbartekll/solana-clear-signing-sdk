@@ -20,6 +20,7 @@ use super::hints::PublicKeyArgumentHint;
 use super::hints::TimeDisplay;
 use super::hints::TimeHint;
 use super::hints::TokenHint;
+use super::hints::TokenMintSource;
 use super::hints::UnitSource;
 use super::model::display_type;
 use super::model::ticks_per_second;
@@ -161,6 +162,10 @@ fn flattened_struct<'a>(
 pub(crate) struct RenderOutput {
     pub(crate) display: InstructionDisplay,
     pub(crate) hints: InstructionDisplayHints,
+    /// Named instruction accounts bound to the supplied metas.
+    pub(crate) account_addresses: BTreeMap<String, String>,
+    /// Every provider answer of this render, misses included.
+    pub(crate) account_cache: HashMap<String, Option<AccountData>>,
 }
 
 struct RenderContext<'a> {
@@ -244,7 +249,25 @@ pub(crate) async fn render(
             fields,
         },
         hints,
+        account_addresses: context.account_addresses,
+        account_cache: context.account_cache,
     })
+}
+
+/// Asks the provider about an address at most once per render.
+pub(crate) async fn fetch_cached<'c>(
+    provider: Option<&dyn Srf39AccountProvider>,
+    cache: &'c mut HashMap<String, Option<AccountData>>,
+    address: &str,
+) -> Option<&'c AccountData> {
+    if !cache.contains_key(address) {
+        let account = match provider {
+            Some(provider) => provider.resolve_account(address).await,
+            None => None,
+        };
+        cache.insert(address.to_string(), account);
+    }
+    cache.get(address).and_then(Option::as_ref)
 }
 
 /// Positional binding of declared instruction accounts to supplied metas.
@@ -935,17 +958,33 @@ impl<'a> RenderContext<'a> {
             .token_amounts
             .iter()
             .find(|binding| binding.amount == member.argument.name)?;
-        Some(TokenHint {
-            mint: match &binding.mint {
-                TokenMintReference::Argument { name } => {
-                    self.data.get(name).and_then(unwrap_option_value).and_then(
-                        |value| match value {
-                            DecodedValue::PublicKey(address) => Some(address.clone()),
-                            _ => None,
-                        },
-                    )
-                }
-                TokenMintReference::Account { name } => self.account_addresses.get(name).cloned(),
+        Some(match &binding.mint {
+            TokenMintReference::Argument { name } => TokenHint {
+                mint: self.data.get(name).and_then(unwrap_option_value).and_then(
+                    |value| match value {
+                        DecodedValue::PublicKey(address) => Some(address.clone()),
+                        _ => None,
+                    },
+                ),
+                source: TokenMintSource::Argument { name: name.clone() },
+            },
+            TokenMintReference::Account { name } => TokenHint {
+                mint: self.account_addresses.get(name).cloned(),
+                source: TokenMintSource::Account { name: name.clone() },
+            },
+            TokenMintReference::AccountField {
+                account,
+                account_link,
+                path,
+                ..
+            } => TokenHint {
+                mint: None,
+                source: TokenMintSource::AccountField {
+                    account: account.clone(),
+                    address: self.account_addresses.get(account).cloned(),
+                    linked_account: account_link.name.clone(),
+                    path: path.clone(),
+                },
             },
         })
     }
@@ -1084,14 +1123,9 @@ impl<'a> RenderContext<'a> {
             return Ok(None);
         };
 
-        if !self.account_cache.contains_key(&address) {
-            let account = match self.provider {
-                Some(provider) => provider.resolve_account(&address).await,
-                None => None,
-            };
-            self.account_cache.insert(address.clone(), account);
-        }
-        let Some(account_data) = self.account_cache.get(&address).and_then(Option::as_ref) else {
+        let Some(account_data) =
+            fetch_cached(self.provider, &mut self.account_cache, &address).await
+        else {
             return Ok(None);
         };
         let decode_key = (address, format!("{program_name}::{}", account_node.name));

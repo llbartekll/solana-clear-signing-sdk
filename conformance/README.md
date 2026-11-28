@@ -54,7 +54,11 @@ Real-program fixture sets:
 
 The Fixed Delegation demo uses a captured approval for a different mint than
 Devnet USDC, recorded as `expectedMint` in the catalog and checked against the
-authority snapshot. It does not receive a USDC label or inferred decimals. The
+authority snapshot. `devnet:update` also snapshots the Mint account a
+delegation's authority names, and `devnet:verify` checks it. The demo therefore
+presents that approval scaled by the mint's own decimals (`500000` as `0.5`),
+without a USDC label or any symbol. The Recurring Delegation capture has no
+authority snapshot (the account has since been closed) and stays raw. The
 previous capture with System Program as spender remains in
 `createFixedDelegation-system-spender-regression`.
 
@@ -86,6 +90,7 @@ These scenarios exercise the IDL engine used by the demo:
 | --- | --- |
 | Original recurring delegation capture | `subscriptions/createRecurringDelegation-vendor-bytes`; Rust also checks its program, instruction bytes, ordered addresses and authority data against `vendor/fixtures/recurring_delegation_devnet.json`. |
 | Recurring/fixed amounts, offline data, period and expiry boundaries | `subscriptions` oracle cases and SDK hint goldens; `SubscriptionsFixtureTests` checks raw amounts, time hints and suppressed sentences through Swift. |
+| Delegation amounts through the authority and its mint: 5000000 base units → 5 USDC | `*-authority-and-mint` oracle cases keep the canonical amount raw; Rust `token_bindings_tests` covers owner, size, PDA, mint-owner, Token-2022, registry and missing-account failures; Swift checks the scaled overlay and the offline fallback. |
 | Fixed, recurring and subscription payment amounts | Cross-program Mint links in all three `transfer*` oracle cases; offline/missing/corrupt mint, zero, maximum `u64`, changed decimals and owner mismatch exercise formatting and annotation boundaries in Rust. Swift checks canonical results and the decode error. |
 | Captured recurring payment: 100000 base units → 0.1 USDC | `transferRecurring-devnet`, offline `devnet:verify`, Rust presentation and Swift SDK tests; iOS checks the capture with and without mint data and engine diagnostics for unresolved amounts. |
 | Revoke without account lookups, with trailing accounts, with an address label | `revokeDelegation` and `revokeDelegation-with-receiver`; Swift checks offline rendering and labels kept separate from canonical addresses. |
@@ -98,9 +103,10 @@ Expectations follow the pinned Codama implementation. Missing account metas
 can yield a partial display, while undecodable instruction bytes yield no
 display; rendering is not transaction validation. Two-hop token lookups are
 not part of this contract: delegation approvals and canonical subscribe amounts
-remain raw. The SDK's [explicit token binding](../docs/integration.md#token-amount-bindings)
-separately formats the presented subscribe amount; transfers read decimals from
-their instruction mint account and stay raw when it is unavailable. Account-owner
+remain raw, including the `*-authority-and-mint` scenarios, which supply both
+accounts to the reference. The SDK's [explicit token bindings](../docs/integration.md#token-amount-bindings)
+separately format the presented subscribe and delegation amounts; transfers read
+decimals from their instruction mint account and stay raw when it is unavailable. Account-owner
 policy remains a host responsibility; the presentation overlay suppresses token annotations
 when fetched owners disagree with registry metadata.
 

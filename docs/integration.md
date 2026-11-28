@@ -69,7 +69,7 @@ bundled IDL:
     {
       "programId": "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44",
       "file": "subscriptions-root.json",
-      "sha256": "cc87288e11096693b615765856d4da686836d1f2e260fff3b0ba9409d55fa448",
+      "sha256": "5ab6ffa3ad679b5b593bbea74d3e628b28fc87612e9e473d73094b41ae6f9f14",
       "version": "0.1.0"
     }
   ]
@@ -153,8 +153,61 @@ Use `"source": "account"` for a named instruction account. Invalid targets,
 non-address arguments, duplicate bindings and unknown extension fields are
 rejected at IDL load. This is an **SDK extension**, not a standard Codama field.
 
-The existing `tokenMetadata(for:)` callback provides the decimals and symbol.
-For example, raw `9990000` with six decimals produces `9.99`; the SDK uses
+When the instruction carries no mint, the binding can name a public-key field of
+another account and take the decimals from the mint account itself. This is the
+Subscriptions delegation approval:
+
+```json
+{
+  "amount": "amountPerPeriod",
+  "mint": {
+    "source": "accountField",
+    "account": "subscriptionAuthority",
+    "accountLink": { "kind": "accountLinkNode", "name": "subscriptionAuthority" },
+    "path": "tokenMint",
+    "pda": { "bump": "bump" }
+  },
+  "decimals": {
+    "source": "mintAccount",
+    "accountLink": {
+      "kind": "accountLinkNode", "name": "mint",
+      "program": { "kind": "programLinkNode", "name": "token" }
+    },
+    "path": "decimals",
+    "owners": [
+      "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    ]
+  }
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `mint.account` | The instruction account to read. |
+| `mint.accountLink` | The `accountNode` layout that decodes it. It must have a fixed size, and the account must be owned by that layout's program and have exactly that size. |
+| `mint.path` | A top-level public-key field holding the mint. |
+| `mint.pda` (optional) | Requires the account's address to be the PDA its `accountNode` links to. Variable seeds are read from the account's fields of the same names and the bump from the named `u8` field. Constant seeds may be UTF-8 strings, public keys, the program id or numbers. |
+| `decimals` | Required with `accountField`, optional with the other sources. `mintAccount` reads the top-level number field `path` from the mint account, decoded with `accountLink`. |
+| `decimals.owners` | Programs that may own the mint account; defaults to the linked layout's program. |
+
+An instruction may declare at most four `accountField` bindings. These reads go
+through `accountData(for:)` after the canonical render, one address at a time,
+and each address is requested once per render. `requiredAccounts(for:)` does not
+list them: it mirrors the reference planner, and the mint's address is unknown
+until the first account is read. `presentation.bindingAccountReads` reports
+what was requested. `hints.amounts[].token.source` records the binding; for
+`accountField` its `mint` is `nil`, and the mint that was found is in
+`tokenAmounts[].mint`.
+
+With a `mintAccount` source the mint's bytes supply the decimals, and
+`tokenMetadata(for:)` supplies the symbol and a cross-check. A token the host
+does not know is still scaled, without a symbol. A mint account whose size
+contradicts its layout, such as a Token-2022 mint with extensions, is scaled
+only when host metadata confirms the decimals.
+
+Without a `decimals` source, the `tokenMetadata(for:)` callback provides the
+decimals and symbol. For example, raw `9990000` with six decimals produces `9.99`; the SDK uses
 integer arithmetic. This path needs no mint-account fetch unless the strict
 IDL separately requests one. The raw account provider serves that separate
 IDL account-link path, returning bytes rather than pre-decoded decimals.
@@ -196,7 +249,8 @@ while `interpolated_intent_unavailable` still describes the canonical sentence.
 | IDL source failure | Throws `idlSourceFailed(detail:retryable:)`; not cached. |
 | Missing linked account or unsatisfied injected scale | Rendered with the applicable raw fallback; dependent sentences may be suppressed. |
 | Malformed linked account | Throws `accountDecode`. |
-| Unknown token, rejected symbol or metadata conflict | Token annotation omitted; explicitly bound amount falls back to raw. |
+| Unknown token, rejected symbol or metadata conflict | Token annotation omitted; explicitly bound amount falls back to raw, unless its decimals come from the mint account and are not contradicted. |
+| Token binding account missing, owned by an unexpected program, of the wrong size, undecodable or not the PDA its fields derive | Rendered; the bound amount stays raw and the mint is not followed. |
 | Link-scaled amount with a decimals/owner conflict or an unconfirmed account size | Canonical value kept; `tokenAmounts` carries the raw value. |
 | Decoded text with control, bidi or invisible characters | Canonical value kept; `escapedTexts` carries the visible form; dependent sentences are suppressed. |
 | Out-of-range date or negative duration | Bare integer; `hints.times[i].formatted == false`. |
@@ -210,6 +264,8 @@ Use `SolanaDiagnostic.code`, not its free-text message, for application logic:
 - `address_label_rejected`;
 - `token_registry_decimals_mismatch`, `token_registry_owner_mismatch`;
 - `token_amount_scale_conflict`;
+- `token_binding_owner_mismatch`, `token_binding_account_undecodable`,
+  `token_binding_pda_mismatch`;
 - `unit_literal_conflicts_with_metadata`, `idl_digest_unpinned`.
 
 `interpolated_intent_unavailable` is informational; the other codes above are

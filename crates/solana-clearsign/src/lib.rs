@@ -26,7 +26,7 @@ pub use srf39::{
     LinkedAccountRead, LinkedAccountStatus, PresentationMetadataProvider, PresentationOverlay,
     PresentedTokenAmount, PublicKeyArgumentHint, RenderFailure, RenderOutcome, RenderedInstruction,
     ResolvedSrf39Idl, Srf39Client, Srf39DisplayError, Srf39Engine, Srf39IdlError, Srf39IdlSource,
-    StaticIdlSource, TimeDisplay, TimeHint, TokenHint, TokenMetadata, UnitSource,
+    StaticIdlSource, TimeDisplay, TimeHint, TokenHint, TokenMetadata, TokenMintSource, UnitSource,
     UnsupportedReason,
 };
 
