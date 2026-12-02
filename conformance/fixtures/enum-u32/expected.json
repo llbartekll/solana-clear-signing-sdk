@@ -1,0 +1,71 @@
+{
+  "labelled": {
+    "fields": [
+      {
+        "label": "State",
+        "value": "Ready"
+      },
+      {
+        "label": "Params",
+        "value": "{\"next\":0}"
+      },
+      {
+        "label": "Amount",
+        "value": "1500 (raw)"
+      },
+      {
+        "label": "Config",
+        "value": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY"
+      }
+    ],
+    "intent": "Set State",
+    "interpolatedIntent": null
+  },
+  "titleCased": {
+    "fields": [
+      {
+        "label": "State",
+        "value": "Uninitialized"
+      },
+      {
+        "label": "Params",
+        "value": "{\"next\":1}"
+      },
+      {
+        "label": "Amount",
+        "value": "1500 (raw)"
+      },
+      {
+        "label": "Config",
+        "value": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY"
+      }
+    ],
+    "intent": "Set State",
+    "interpolatedIntent": null
+  },
+  "online": {
+    "fields": [
+      {
+        "label": "State",
+        "value": "Ready"
+      },
+      {
+        "label": "Params",
+        "value": "{\"next\":0}"
+      },
+      {
+        "label": "Amount",
+        "value": "15"
+      }
+    ],
+    "intent": "Set State",
+    "interpolatedIntent": "Set state to Ready with 15"
+  },
+  "unknownVariant": null,
+  "highBytesSet": null,
+  "unknownVariantInStruct": null,
+  "truncated": null,
+  "accountUnknownVariant": {
+    "error": "accountDecode"
+  }
+}

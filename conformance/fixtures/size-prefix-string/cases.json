@@ -1,0 +1,112 @@
+{
+  "programAddress": "11111111111111111111111111111111",
+  "dataBase64": "AQUAAAAAAAAAaGVsbG+WAAAAAAAAAAIAAABhYg==",
+  "accounts": [
+    {
+      "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+      "role": "readonly"
+    }
+  ],
+  "accountData": {
+    "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY": {
+      "programAddress": "11111111111111111111111111111111",
+      "dataBase64": "AwAAAFRLTgM="
+    }
+  },
+  "scenarios": [
+    {
+      "name": "basic"
+    },
+    {
+      "name": "emptyStrings",
+      "dataBase64": "AQAAAAAAAAAAAQAAAAAAAAAAAAAA"
+    },
+    {
+      "name": "multibyte",
+      "dataBase64": "AQ8AAAAAAAAAemHFvMOzxYLEhyDwn6aAAQAAAAAAAAACAAAAw6k="
+    },
+    {
+      "name": "leadingBom",
+      "dataBase64": "AQUAAAAAAAAA77u/YWIBAAAAAAAAAAEAAAB4"
+    },
+    {
+      "name": "embeddedNul",
+      "dataBase64": "AQQAAAAAAAAAYQBiAAEAAAAAAAAAAQAAAHg="
+    },
+    {
+      "name": "invalidUtf8",
+      "dataBase64": "AQQAAAAAAAAA/8Nh8AEAAAAAAAAAAQAAAHg="
+    },
+    {
+      "name": "trailingBytes",
+      "dataBase64": "AQUAAAAAAAAAaGVsbG+WAAAAAAAAAAIAAABhYgkJ"
+    },
+    {
+      "name": "prefixOneBeyondData",
+      "dataBase64": "AQQAAAAAAAAAYWJj"
+    },
+    {
+      "name": "prefixU64Max",
+      "dataBase64": "Af//////////YWJj"
+    },
+    {
+      "name": "prefixHighWordSet",
+      "dataBase64": "AQMAAAABAAAAYWJjAQAAAAAAAAABAAAAeA=="
+    },
+    {
+      "name": "truncatedPrefix",
+      "dataBase64": "AQUAAA=="
+    },
+    {
+      "name": "secondStringTruncated",
+      "dataBase64": "AQUAAAAAAAAAaGVsbG+WAAAAAAAAAAMAAABhYg=="
+    },
+    {
+      "name": "missingAfterString",
+      "dataBase64": "AQUAAAAAAAAAaGVsbG8="
+    },
+    {
+      "name": "accountOnline",
+      "dataBase64": "AjkwAAAAAAAA",
+      "fetchAccounts": true
+    },
+    {
+      "name": "accountOffline",
+      "dataBase64": "AjkwAAAAAAAA"
+    },
+    {
+      "name": "accountEmptySymbol",
+      "dataBase64": "AjkwAAAAAAAA",
+      "fetchAccounts": true,
+      "accountData": {
+        "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY": {
+          "programAddress": "11111111111111111111111111111111",
+          "dataBase64": "AAAAAAM="
+        }
+      }
+    },
+    {
+      "name": "accountTrailingBytes",
+      "dataBase64": "AjkwAAAAAAAA",
+      "fetchAccounts": true,
+      "accountData": {
+        "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY": {
+          "programAddress": "11111111111111111111111111111111",
+          "dataBase64": "AwAAAFRLTgMHBw=="
+        }
+      }
+    },
+    {
+      "name": "accountStringBeyondData",
+      "dataBase64": "AjkwAAAAAAAA",
+      "fetchAccounts": true,
+      "expectedError": "accountDecode",
+      "accountData": {
+        "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY": {
+          "programAddress": "11111111111111111111111111111111",
+          "dataBase64": "CQAAAFRLTgM="
+        }
+      }
+    }
+  ]
+}

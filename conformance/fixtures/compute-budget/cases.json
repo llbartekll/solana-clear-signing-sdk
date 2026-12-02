@@ -1,0 +1,106 @@
+{
+  "programAddress": "ComputeBudget111111111111111111111111111111",
+  "dataBase64": "AkANAwA=",
+  "accounts": [],
+  "scenarios": [
+    {
+      "name": "setComputeUnitLimit"
+    },
+    {
+      "name": "setComputeUnitLimit-zero",
+      "dataBase64": "AgAAAAA="
+    },
+    {
+      "name": "setComputeUnitLimit-max",
+      "dataBase64": "Av////8="
+    },
+    {
+      "name": "setComputeUnitLimit-trailingBytes",
+      "dataBase64": "AgcAAAAJ"
+    },
+    {
+      "name": "setComputeUnitLimit-truncated",
+      "dataBase64": "AgEA"
+    },
+    {
+      "name": "setComputeUnitLimit-unexpectedAccount",
+      "dataBase64": "AkANAwA=",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "setComputeUnitPrice",
+      "dataBase64": "A6hhAAAAAAAA"
+    },
+    {
+      "name": "setComputeUnitPrice-zero",
+      "dataBase64": "AwAAAAAAAAAA"
+    },
+    {
+      "name": "setComputeUnitPrice-max",
+      "dataBase64": "A///////////"
+    },
+    {
+      "name": "setComputeUnitPrice-truncated",
+      "dataBase64": "A6hhAAA="
+    },
+    {
+      "name": "requestHeapFrame",
+      "dataBase64": "AQAABAA="
+    },
+    {
+      "name": "setLoadedAccountsDataSizeLimit",
+      "dataBase64": "BAAAAQA="
+    },
+    {
+      "name": "requestUnits",
+      "dataBase64": "AOgDAACIEwAA"
+    },
+    {
+      "name": "requestUnits-truncated",
+      "dataBase64": "AOgDAAA="
+    },
+    {
+      "name": "unknownDiscriminator",
+      "dataBase64": "BQEAAAA="
+    },
+    {
+      "name": "empty",
+      "dataBase64": ""
+    },
+    {
+      "name": "mint-to-checked-ix0-mainnet",
+      "dataBase64": "ApBfAQA=",
+      "accounts": []
+    },
+    {
+      "name": "mint-to-checked-ix1-mainnet",
+      "dataBase64": "A+CTBAAAAAAA",
+      "accounts": []
+    },
+    {
+      "name": "transfer-checked-ix0-mainnet",
+      "dataBase64": "AiBOAAA=",
+      "accounts": []
+    },
+    {
+      "name": "transfer-checked-ix1-mainnet",
+      "dataBase64": "AwEAAAAAAAAA",
+      "accounts": []
+    },
+    {
+      "name": "init-subscription-authority-ix0-devnet",
+      "dataBase64": "A9i4BQAAAAAA",
+      "accounts": []
+    },
+    {
+      "name": "init-subscription-authority-ix1-devnet",
+      "dataBase64": "AkANAwA=",
+      "accounts": []
+    }
+  ]
+}

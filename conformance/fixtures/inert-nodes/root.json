@@ -215,7 +215,17 @@
           "kind": "instructionDisplayNode",
           "intent": "Deposit",
           "interpolatedIntent": "Deposit ${data.amount} into ${accounts.vault}"
-        }
+        },
+        "byteDeltas": [
+          {
+            "kind": "instructionByteDeltaNode",
+            "value": {
+              "kind": "argumentValueNode",
+              "name": "nonce"
+            },
+            "withHeader": true
+          }
+        ]
       }
     ]
   }

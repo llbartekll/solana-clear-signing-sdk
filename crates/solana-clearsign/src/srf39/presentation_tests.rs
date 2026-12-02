@@ -1552,6 +1552,58 @@ fn unsafe_decoded_text_is_escaped_flagged_and_kept_out_of_the_sentence() {
     assert!(!has_code(&plain, "unsafe_display_text"));
 }
 
+/// The upstream System and Compute Budget IDLs through the high-level client:
+/// literal scales need no token metadata, and a seed chosen by the sender is
+/// escaped like any other decoded text.
+#[test]
+fn core_program_instructions_render_without_token_metadata() {
+    let render = |fixture: &str, scenario: &str| {
+        let RenderOutcome::Rendered(rendered) =
+            render_scenario(fixture, scenario, Arc::new(MapProvider::default()))
+        else {
+            panic!("{fixture}/{scenario} must render");
+        };
+        rendered
+    };
+
+    // The fixture source is unpinned; nothing else may be reported.
+    let codes = |rendered: &super::RenderedInstruction| -> Vec<String> {
+        rendered
+            .diagnostics
+            .iter()
+            .map(|diagnostic| diagnostic.code.to_string())
+            .filter(|code| code != "idl_digest_unpinned")
+            .collect()
+    };
+
+    let transfer = render("system", "transferSol");
+    assert_eq!(transfer.canonical.fields[0].value, "0.5 SOL");
+    assert_eq!(codes(&transfer), Vec::<String>::new());
+    assert!(transfer.presentation.annotations.is_empty());
+
+    for scenario in ["setComputeUnitLimit", "setComputeUnitPrice"] {
+        let rendered = render("compute-budget", scenario);
+        assert_eq!(codes(&rendered), Vec::<String>::new(), "{scenario}");
+        assert!(
+            rendered.canonical.interpolated_intent.is_some(),
+            "{scenario}"
+        );
+    }
+
+    let seeded = render("system", "createAccountWithSeed-unsafeSeed");
+    assert_eq!(seeded.canonical.fields[1].label, "Seed");
+    assert_eq!(seeded.canonical.fields[1].value, "a\u{202E}b\nc");
+    assert!(has_code(&seeded, "unsafe_display_text"));
+    assert_eq!(seeded.presentation.escaped_texts.len(), 1);
+    assert_eq!(seeded.presentation.escaped_texts[0].field_index, 1);
+    assert_eq!(
+        seeded.presentation.escaped_texts[0].value,
+        "a\\u{202e}b\\u{a}c"
+    );
+    // The upstream sentence does not interpolate the seed, so it stays.
+    assert!(seeded.canonical.interpolated_intent.is_some());
+}
+
 #[test]
 fn host_names_and_labels_must_pass_the_text_policy() {
     for (label, source) in [

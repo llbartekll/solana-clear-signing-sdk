@@ -25,6 +25,8 @@ jobs:
         run: pnpm --dir conformance/oracle mainnet:verify
       - name: Verify the Subscriptions IDL derivation is reproducible
         run: pnpm --dir conformance/oracle author:verify
+      - name: Verify the bundled System and Compute Budget IDLs are the pinned upstream files
+        run: pnpm --dir conformance/oracle author:core:verify
       - name: Verify committed devnet snapshots
         run: pnpm --dir conformance/oracle devnet:verify
 

@@ -209,6 +209,16 @@ fn decode_type(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<Deco
             // Validation admits only strings inside a fixed-size wrapper.
             _ => None,
         },
+        TypeNode::SizePrefix { ty, prefix } => match ty.as_ref() {
+            TypeNode::String { .. } => {
+                // A length that does not fit the remaining bytes is a decode
+                // miss; nothing is allocated before the span is checked.
+                let size = usize::try_from(decode_number(prefix, bytes, cursor)?.value).ok()?;
+                decode_fixed_utf8(size, bytes, cursor)
+            }
+            // Validation admits only strings inside a size prefix.
+            _ => None,
+        },
         // A bare string never passes validation.
         TypeNode::String { .. } => None,
         TypeNode::Array { item, count } => {
@@ -226,7 +236,8 @@ fn decode_type(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<Deco
     }
 }
 
-/// `fixCodecSize(getUtf8Codec(), size)` as the pinned Kit decodes it: exactly
+/// `fixCodecSize(getUtf8Codec(), size)` as the pinned Kit decodes it (a size
+/// prefix yields the same span from a decoded length): exactly
 /// `size` bytes, a WHATWG `TextDecoder` (one leading BOM consumed, invalid
 /// sequences replaced by U+FFFD per maximal subpart), then every NUL removed.
 fn decode_fixed_utf8(size: usize, bytes: &[u8], cursor: &mut usize) -> Option<DecodedValue> {
@@ -423,6 +434,41 @@ mod tests {
         }
         let mut cursor = 0;
         assert_eq!(decode_type(&ty, b"ab", &mut cursor), None);
+    }
+
+    #[test]
+    fn size_prefixed_strings_take_their_length_from_the_prefix() {
+        let string = |prefix: &str| TypeNode::SizePrefix {
+            ty: Box::new(TypeNode::String {
+                encoding: "utf8".to_string(),
+            }),
+            prefix: Box::new(number_type(prefix)),
+        };
+        let mut cursor = 0;
+        assert_eq!(
+            decode_type(&string("u64"), b"\x03\0\0\0\0\0\0\0abcd", &mut cursor),
+            Some(DecodedValue::String("abc".to_string()))
+        );
+        assert_eq!(cursor, 11);
+        let mut cursor = 0;
+        assert_eq!(
+            decode_type(&string("u32"), b"\0\0\0\0", &mut cursor),
+            Some(DecodedValue::String(String::new()))
+        );
+        assert_eq!(cursor, 4);
+        // Lengths past the data, including ones that overflow the cursor.
+        for bytes in [
+            &b"\x04\0\0\0\0\0\0\0abc"[..],
+            &b"\xff\xff\xff\xff\xff\xff\xff\xffabc"[..],
+            &b"\x03\0\0\0\x01\0\0\0abc"[..],
+            &b"\x03\0\0"[..],
+        ] {
+            assert_eq!(
+                decode_type(&string("u64"), bytes, &mut 0),
+                None,
+                "{bytes:?}"
+            );
+        }
     }
 
     #[test]

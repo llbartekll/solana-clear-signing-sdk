@@ -121,6 +121,50 @@ fn rejects_string_and_array_shapes_outside_the_fixed_layout_subset() {
             "arrayTypeNode(zero count)",
         ),
         (
+            r#"{ "kind": "stringTypeNode", "encoding": "utf8" }"#,
+            "$.program.instructions[0].arguments[0].type",
+            "stringTypeNode(variable size)",
+        ),
+        (
+            r#"{ "kind": "sizePrefixTypeNode",
+                "type": { "kind": "stringTypeNode", "encoding": "base58" },
+                "prefix": { "kind": "numberTypeNode", "format": "u32", "endian": "le" } }"#,
+            "$.program.instructions[0].arguments[0].type.type",
+            "stringTypeNode(encoding=base58)",
+        ),
+        (
+            r#"{ "kind": "sizePrefixTypeNode",
+                "type": { "kind": "publicKeyTypeNode" },
+                "prefix": { "kind": "numberTypeNode", "format": "u32", "endian": "le" } }"#,
+            "$.program.instructions[0].arguments[0].type",
+            "sizePrefixTypeNode(non-string)",
+        ),
+        (
+            r#"{ "kind": "sizePrefixTypeNode",
+                "type": { "kind": "stringTypeNode", "encoding": "utf8" },
+                "prefix": { "kind": "numberTypeNode", "format": "u8", "endian": "le" } }"#,
+            "$.program.instructions[0].arguments[0].type.prefix",
+            "sizePrefixTypeNode(prefix other than u32/u64)",
+        ),
+        (
+            r#"{ "kind": "arrayTypeNode",
+                "item": { "kind": "sizePrefixTypeNode",
+                          "type": { "kind": "stringTypeNode", "encoding": "utf8" },
+                          "prefix": { "kind": "numberTypeNode", "format": "u32", "endian": "le" } },
+                "count": { "kind": "fixedCountNode", "value": 2 } }"#,
+            "$.program.instructions[0].arguments[0].type.item",
+            "arrayTypeNode(variable-size item)",
+        ),
+        (
+            r#"{ "kind": "optionTypeNode", "fixed": true,
+                "item": { "kind": "sizePrefixTypeNode",
+                          "type": { "kind": "stringTypeNode", "encoding": "utf8" },
+                          "prefix": { "kind": "numberTypeNode", "format": "u32", "endian": "le" } },
+                "prefix": { "kind": "numberTypeNode", "format": "u32", "endian": "le" } }"#,
+            "$.program.instructions[0].arguments[0].type.item",
+            "optionTypeNode(variable-size item)",
+        ),
+        (
             r#"{ "kind": "arrayTypeNode", "item": { "kind": "publicKeyTypeNode" },
                 "count": { "kind": "prefixedCountNode",
                            "prefix": { "kind": "numberTypeNode", "format": "u32", "endian": "le" } } }"#,
@@ -152,10 +196,10 @@ fn rejects_string_and_array_shapes_outside_the_fixed_layout_subset() {
 fn rejects_enum_shapes_the_pinned_decoder_cannot_index() {
     let cases = [
         (
-            r#"{ "kind": "enumTypeNode", "size": { "kind": "numberTypeNode", "format": "u32", "endian": "le" },
+            r#"{ "kind": "enumTypeNode", "size": { "kind": "numberTypeNode", "format": "u64", "endian": "le" },
                 "variants": [{ "kind": "enumEmptyVariantTypeNode", "name": "a" }] }"#,
             "$.program.instructions[0].arguments[0].type.size",
-            "enumTypeNode(non-u8 size)",
+            "enumTypeNode(size other than u8/u32)",
         ),
         (
             r#"{ "kind": "enumTypeNode", "size": { "kind": "numberTypeNode", "format": "u8", "endian": "le" },
@@ -463,6 +507,24 @@ fn inert_kinds_are_rejected_outside_inert_positions() {
             }"#,
             "$.program.instructions[0].arguments[0].defaultValue",
             "publicKeyValueNode",
+        ),
+        (
+            r#"{
+              "kind": "instructionNode",
+              "name": "pay",
+              "arguments": [{
+                "kind": "instructionArgumentNode",
+                "name": "space",
+                "type": { "kind": "numberTypeNode", "format": "u64", "endian": "le" },
+                "defaultValue": {
+                  "kind": "instructionByteDeltaNode",
+                  "value": { "kind": "argumentValueNode", "name": "space" },
+                  "withHeader": true
+                }
+              }]
+            }"#,
+            "$.program.instructions[0].arguments[0].defaultValue",
+            "instructionByteDeltaNode",
         ),
     ];
     for (instruction, path, kind) in cases {

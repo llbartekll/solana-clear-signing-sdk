@@ -1,0 +1,181 @@
+{
+  "basic": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "hello"
+      },
+      {
+        "label": "Amount",
+        "value": "1.5"
+      },
+      {
+        "label": "Short Tag",
+        "value": "ab"
+      }
+    ],
+    "intent": "Add note",
+    "interpolatedIntent": "Note hello (ab) for 1.5"
+  },
+  "emptyStrings": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": ""
+      },
+      {
+        "label": "Amount",
+        "value": "0.01"
+      },
+      {
+        "label": "Short Tag",
+        "value": ""
+      }
+    ],
+    "intent": "Add note",
+    "interpolatedIntent": "Note  () for 0.01"
+  },
+  "multibyte": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "zażółć 🦀"
+      },
+      {
+        "label": "Amount",
+        "value": "0.01"
+      },
+      {
+        "label": "Short Tag",
+        "value": "é"
+      }
+    ],
+    "intent": "Add note",
+    "interpolatedIntent": "Note zażółć 🦀 (é) for 0.01"
+  },
+  "leadingBom": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "ab"
+      },
+      {
+        "label": "Amount",
+        "value": "0.01"
+      },
+      {
+        "label": "Short Tag",
+        "value": "x"
+      }
+    ],
+    "intent": "Add note",
+    "interpolatedIntent": "Note ab (x) for 0.01"
+  },
+  "embeddedNul": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "ab"
+      },
+      {
+        "label": "Amount",
+        "value": "0.01"
+      },
+      {
+        "label": "Short Tag",
+        "value": "x"
+      }
+    ],
+    "intent": "Add note",
+    "interpolatedIntent": "Note ab (x) for 0.01"
+  },
+  "invalidUtf8": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "��a�"
+      },
+      {
+        "label": "Amount",
+        "value": "0.01"
+      },
+      {
+        "label": "Short Tag",
+        "value": "x"
+      }
+    ],
+    "intent": "Add note",
+    "interpolatedIntent": "Note ��a� (x) for 0.01"
+  },
+  "trailingBytes": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "hello"
+      },
+      {
+        "label": "Amount",
+        "value": "1.5"
+      },
+      {
+        "label": "Short Tag",
+        "value": "ab"
+      }
+    ],
+    "intent": "Add note",
+    "interpolatedIntent": "Note hello (ab) for 1.5"
+  },
+  "prefixOneBeyondData": null,
+  "prefixU64Max": null,
+  "prefixHighWordSet": null,
+  "truncatedPrefix": null,
+  "secondStringTruncated": null,
+  "missingAfterString": null,
+  "accountOnline": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "12.345 TKN"
+      }
+    ],
+    "intent": "Pay",
+    "interpolatedIntent": "Pay 12.345 TKN"
+  },
+  "accountOffline": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "12345 (raw)"
+      },
+      {
+        "label": "Profile",
+        "value": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY"
+      }
+    ],
+    "intent": "Pay",
+    "interpolatedIntent": null
+  },
+  "accountEmptySymbol": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "12.345"
+      }
+    ],
+    "intent": "Pay",
+    "interpolatedIntent": "Pay 12.345"
+  },
+  "accountTrailingBytes": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "12.345 TKN"
+      }
+    ],
+    "intent": "Pay",
+    "interpolatedIntent": "Pay 12.345 TKN"
+  },
+  "accountStringBeyondData": {
+    "error": "accountDecode"
+  }
+}

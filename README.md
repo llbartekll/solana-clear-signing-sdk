@@ -23,6 +23,10 @@ lifecycle. The app tries public RPC first and falls back to committed snapshots
 for known examples. No API key or funded wallet is needed. Manual signature
 lookups require RPC access. The app does not create or sign transactions.
 
+Compute Budget and System instructions in those transactions render from the
+upstream IDLs bundled with the SDK (`Set the compute unit limit to 200000 CUs`,
+`Transfer 0.5 SOL from … to …`).
+
 The same engine is also tested against SPL Token mainnet captures; those
 examples are not bundled in the demo.
 
@@ -107,7 +111,10 @@ result semantics and fallback handling.
 - Local labels and token symbols are app-supplied metadata, not identity or
   issuer attestations. Missing scale information stays visible as raw units.
 - Renders individual top-level instructions. It does not infer a transaction's
-  overall intent, render CPI instructions, or authorize a signature.
+  overall intent, render CPI instructions, or authorize a signature. A compute
+  unit price is shown as authored; the priority fee is not derived from it.
+- System and Compute Budget IDLs are bundled as an opt-in source. Programs
+  without an IDL from the host still come back as unsupported.
 
 [Architecture](docs/architecture.md) explains the supported model, trust
 boundaries and current limitations.
@@ -128,6 +135,7 @@ npm install --global pnpm@10.15.1
 pnpm --dir conformance/oracle install --frozen-lockfile
 pnpm --dir conformance/oracle test
 pnpm --dir conformance/oracle author:verify
+pnpm --dir conformance/oracle author:core:verify
 pnpm --dir conformance/oracle devnet:verify
 pnpm --dir conformance/oracle mainnet:verify
 ```

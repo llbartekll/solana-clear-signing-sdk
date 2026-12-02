@@ -83,6 +83,28 @@ verification. For updated demo IDLs, use the reproducible authoring process in
 [conformance](../conformance/README.md#running-the-checks), which updates the
 IDL and manifest together.
 
+## System and Compute Budget IDLs
+
+Most transactions carry Compute Budget instructions and many carry System
+ones. The package bundles the upstream IDLs for both, pinned by digest, as an
+opt-in source. Put it behind your own sources with `Srf39IdlSourceChain`:
+
+```swift
+let idlSource = Srf39IdlSourceChain([
+    try BundledSrf39IdlSource(manifestURL: manifestURL),
+    try BundledSrf39IdlSource.solanaCorePrograms(),
+])
+```
+
+The chain returns the first document found, so an earlier source decides for
+the programs it knows. A source that throws ends the lookup with its error.
+`BundledSrf39IdlSource.solanaCoreProgramIds` lists the covered programs.
+
+SOL amounts render from the IDL alone (`0.5 SOL`). The compute unit price
+renders as `25000 micro-lamports/CU`; the SDK does not multiply it by the unit
+limit of another instruction. See
+[architecture](architecture.md#system-and-compute-budget).
+
 ## Token metadata and local labels
 
 Select the registry for the transaction's cluster. Entries use full mint or

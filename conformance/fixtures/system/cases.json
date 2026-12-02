@@ -1,0 +1,390 @@
+{
+  "programAddress": "11111111111111111111111111111111",
+  "dataBase64": "AgAAAABlzR0AAAAA",
+  "accounts": [
+    {
+      "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+      "role": "writableSigner"
+    },
+    {
+      "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+      "role": "writable"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "transferSol"
+    },
+    {
+      "name": "transferSol-oneLamport",
+      "dataBase64": "AgAAAAEAAAAAAAAA"
+    },
+    {
+      "name": "transferSol-zero",
+      "dataBase64": "AgAAAAAAAAAAAAAA"
+    },
+    {
+      "name": "transferSol-max",
+      "dataBase64": "AgAAAP//////////"
+    },
+    {
+      "name": "transferSol-trailingBytes",
+      "dataBase64": "AgAAAAUAAAAAAAAAAQI="
+    },
+    {
+      "name": "transferSol-truncated",
+      "dataBase64": "AgAAAAUAAAA="
+    },
+    {
+      "name": "transferSol-missingDestination",
+      "dataBase64": "AgAAAAUAAAAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "transferSol-noAccounts",
+      "dataBase64": "AgAAAAUAAAAAAAAA",
+      "accounts": []
+    },
+    {
+      "name": "transferSol-selfTransfer",
+      "dataBase64": "AgAAAAUAAAAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "createAccount",
+      "dataBase64": "AAAAAPAdHwAAAAAApQAAAAAAAAAGodgXkTdUKpg0N73+KnqyVX9TXIp4citopJ3AAAAAAA==",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "createAccount-truncatedOwner",
+      "dataBase64": "AAAAAPAdHwAAAAAApQAAAAAAAAAGodgXkTdUKpg0N73+KnqyVX9TXIp4citopJ3AAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "assign",
+      "dataBase64": "AQAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "createAccountWithSeed",
+      "dataBase64": "AwAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAABwAAAAAAAABzdGFrZTowAMqaOwAAAADIAAAAAAAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writable"
+        },
+        {
+          "address": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp",
+          "role": "readonlySigner"
+        }
+      ]
+    },
+    {
+      "name": "createAccountWithSeed-withoutBaseAccount",
+      "dataBase64": "AwAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAABwAAAAAAAABzdGFrZTowAMqaOwAAAADIAAAAAAAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writable"
+        }
+      ]
+    },
+    {
+      "name": "createAccountWithSeed-emptySeed",
+      "dataBase64": "AwAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAAAAAAAAAAAAABAAAAAAAAAAIAAAAAAAAABqHYF5E3VCqYNDe9/ip6slV/U1yKeHIraKSdwAAAAAA=",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writable"
+        }
+      ]
+    },
+    {
+      "name": "createAccountWithSeed-unsafeSeed",
+      "dataBase64": "AwAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAABwAAAAAAAABh4oCuYgpjAQAAAAAAAAACAAAAAAAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writable"
+        }
+      ]
+    },
+    {
+      "name": "createAccountWithSeed-seedBeyondData",
+      "dataBase64": "AwAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAAQAAAAAAAAABhYmM=",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writable"
+        }
+      ]
+    },
+    {
+      "name": "createAccountWithSeed-seedLengthMax",
+      "dataBase64": "AwAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAA//////////9hYmM=",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writable"
+        }
+      ]
+    },
+    {
+      "name": "advanceNonceAccount",
+      "dataBase64": "BAAAAA==",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        },
+        {
+          "address": "SysvarRecentB1ockHashes11111111111111111111",
+          "role": "readonly"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "readonlySigner"
+        }
+      ]
+    },
+    {
+      "name": "withdrawNonceAccount",
+      "dataBase64": "BQAAAGDjFgAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writable"
+        },
+        {
+          "address": "SysvarRecentB1ockHashes11111111111111111111",
+          "role": "readonly"
+        },
+        {
+          "address": "SysvarRent111111111111111111111111111111111",
+          "role": "readonly"
+        },
+        {
+          "address": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp",
+          "role": "readonlySigner"
+        }
+      ]
+    },
+    {
+      "name": "initializeNonceAccount",
+      "dataBase64": "BgAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        },
+        {
+          "address": "SysvarRecentB1ockHashes11111111111111111111",
+          "role": "readonly"
+        },
+        {
+          "address": "SysvarRent111111111111111111111111111111111",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "authorizeNonceAccount",
+      "dataBase64": "BwAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "readonlySigner"
+        }
+      ]
+    },
+    {
+      "name": "allocate",
+      "dataBase64": "CAAAAAAEAAAAAAAA",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "allocateWithSeed",
+      "dataBase64": "CQAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAAAQAAAAAAAABzCgAAAAAAAAAGodgXkTdUKpg0N73+KnqyVX9TXIp4citopJ3AAAAAAA==",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "readonlySigner"
+        }
+      ]
+    },
+    {
+      "name": "assignWithSeed",
+      "dataBase64": "CgAAAAah2BeRN1QqmDQ3vf4qerJVf1NcinhyK2ikncAAAAAAAQAAAAAAAABzBqHYF5E3VCqYNDe9/ip6slV/U1yKeHIraKSdwAAAAAA=",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "readonlySigner"
+        }
+      ]
+    },
+    {
+      "name": "transferSolWithSeed",
+      "dataBase64": "CwAAACoAAAAAAAAABAAAAAAAAABzZWVkBqHYF5E3VCqYNDe9/ip6slV/U1yKeHIraKSdwAAAAAA=",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "readonlySigner"
+        },
+        {
+          "address": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp",
+          "role": "writable"
+        }
+      ]
+    },
+    {
+      "name": "upgradeNonceAccount",
+      "dataBase64": "DAAAAA==",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writable"
+        }
+      ]
+    },
+    {
+      "name": "createAccountAllowPrefund",
+      "dataBase64": "DQAAAAAAAAAAAAAACgAAAAAAAAAGodgXkTdUKpg0N73+KnqyVX9TXIp4citopJ3AAAAAAA==",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "createAccountAllowPrefund-withPayer",
+      "dataBase64": "DQAAAAUAAAAAAAAACgAAAAAAAAAGodgXkTdUKpg0N73+KnqyVX9TXIp4citopJ3AAAAAAA==",
+      "accounts": [
+        {
+          "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+          "role": "writableSigner"
+        },
+        {
+          "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "unknownDiscriminator",
+      "dataBase64": "DgAAAA=="
+    },
+    {
+      "name": "discriminatorHighByteSet",
+      "dataBase64": "AgAAAQUAAAAAAAAA"
+    },
+    {
+      "name": "shortDiscriminator",
+      "dataBase64": "AgA="
+    },
+    {
+      "name": "empty",
+      "dataBase64": ""
+    },
+    {
+      "name": "mint-to-checked-ix2-mainnet",
+      "dataBase64": "AAAAAGBNFgAAAAAAUgAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqQ==",
+      "accounts": [
+        {
+          "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+          "role": "writableSigner"
+        },
+        {
+          "address": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn",
+          "role": "writableSigner"
+        }
+      ]
+    }
+  ]
+}

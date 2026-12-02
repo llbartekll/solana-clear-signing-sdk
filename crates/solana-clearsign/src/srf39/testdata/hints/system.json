@@ -1,0 +1,1326 @@
+{
+  "advanceNonceAccount": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Nonce Account",
+        "linkedAccount": null,
+        "name": "nonceAccount"
+      },
+      {
+        "address": "SysvarRecentB1ockHashes11111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Recent Blockhashes Sysvar",
+        "linkedAccount": null,
+        "name": "recentBlockhashesSysvar"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Nonce Authority",
+        "linkedAccount": null,
+        "name": "nonceAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "advanceNonceAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "allocate": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1024",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "allocate",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "allocateWithSeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "10",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "allocateWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 3,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "assign": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "account"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "assign",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "assignWithSeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "assignWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "authorizeNonceAccount": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Nonce Account",
+        "linkedAccount": null,
+        "name": "nonceAccount"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Nonce Authority",
+        "linkedAccount": null,
+        "name": "nonceAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "authorizeNonceAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "newNonceAuthority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccount": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "lamports",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "2039280",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "165",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccount-truncatedOwner": null,
+  "createAccountAllowPrefund": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "lamports",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "0",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "10",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountAllowPrefund",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccountAllowPrefund-withPayer": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "lamports",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "10",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountAllowPrefund",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccountWithSeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1000000000",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "200",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 4,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccountWithSeed-emptySeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "2",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 4,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccountWithSeed-seedBeyondData": null,
+  "createAccountWithSeed-seedLengthMax": null,
+  "createAccountWithSeed-unsafeSeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "2",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 4,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccountWithSeed-withoutBaseAccount": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1000000000",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "200",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 4,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "discriminatorHighByteSet": null,
+  "empty": null,
+  "initializeNonceAccount": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Nonce Account",
+        "linkedAccount": null,
+        "name": "nonceAccount"
+      },
+      {
+        "address": "SysvarRecentB1ockHashes11111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Recent Blockhashes Sysvar",
+        "linkedAccount": null,
+        "name": "recentBlockhashesSysvar"
+      },
+      {
+        "address": "SysvarRent111111111111111111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent Sysvar",
+        "linkedAccount": null,
+        "name": "rentSysvar"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeNonceAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "nonceAuthority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "mint-to-checked-ix2-mainnet": {
+    "accounts": [
+      {
+        "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "lamports",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1461600",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "82",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "shortDiscriminator": null,
+  "transferSol": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "500000000",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSol-max": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "18446744073709551615",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSol-missingDestination": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSol-noAccounts": {
+    "accounts": [
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSol-oneLamport": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSol-selfTransfer": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSol-trailingBytes": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSol-truncated": null,
+  "transferSol-zero": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "0",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSol",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferSolWithSeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      },
+      {
+        "address": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "42",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "transferSolWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "fromOwner",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "unknownDiscriminator": null,
+  "upgradeNonceAccount": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Nonce Account",
+        "linkedAccount": null,
+        "name": "nonceAccount"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "upgradeNonceAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "withdrawNonceAccount": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Nonce Account",
+        "linkedAccount": null,
+        "name": "nonceAccount"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "recipientAccount"
+      },
+      {
+        "address": "SysvarRecentB1ockHashes11111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Recent Blockhashes Sysvar",
+        "linkedAccount": null,
+        "name": "recentBlockhashesSysvar"
+      },
+      {
+        "address": "SysvarRent111111111111111111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent Sysvar",
+        "linkedAccount": null,
+        "name": "rentSysvar"
+      },
+      {
+        "address": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Nonce Authority",
+        "linkedAccount": null,
+        "name": "nonceAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "withdrawAmount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "withdrawNonceAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  }
+}

@@ -25,8 +25,13 @@ Synthetic fixture sets (one node or concern each):
   years, and the double-precision artefacts of the reference;
 - `enum-display`: scalar enums by index (the pinned decoder's `getEnumCodec`
   shape), enum account fields, and option-wrapped displays;
+- `enum-u32`: the same enums with a `u32` index, as in the System nonce layout;
 - `fixed-string`: fixed-size UTF-8 strings (BOM, NUL, lossy decoding) and a
   string account field used as a unit;
+- `size-prefix-string`: `sizePrefixTypeNode` strings with `u32` and `u64`
+  prefixes, values after a variable-size string, and prefixes that run past the
+  data. No scenario interpolates unsafe text, because the SDK
+  [withholds such a sentence](../docs/architecture.md#trust-boundaries);
 - `fixed-array`: fixed-count arrays, public-key arrays expanded per element,
   arrays inside options and options inside arrays;
 - `cross-program-link`: `accountLinkNode.program` into `additionalPrograms`,
@@ -36,6 +41,15 @@ Synthetic fixture sets (one node or concern each):
 
 Real-program fixture sets:
 
+- `system`, `compute-budget`: the upstream `solana-program` IDLs, vendored in
+  `vendor/idl/` and copied **without any change** by
+  `oracle/author_core_programs.mjs`, so `rootSha256` equals the upstream file's
+  digest. Display metadata is upstream's. The same script writes the copies and
+  manifest bundled with the Swift package (`bindings/swift/Resources/Srf39Core/`)
+  and derives the scenarios ending in `-mainnet` or `-devnet` from instructions
+  of these programs in the transaction captures already committed for the other
+  fixtures; `provenance.json` lists their signatures. The remaining scenarios
+  are synthetic;
 - `spl-token-transfer-checked`: real Token Program instruction and full Mint
   layout, including trailing bytes and multisig accounts;
 - `spl-token-instructions`: the shared SPL Token IDL and cases used by the
@@ -120,6 +134,7 @@ pnpm --dir conformance/oracle install --frozen-lockfile
 pnpm --dir conformance/oracle test
 pnpm --dir conformance/oracle mainnet:verify
 pnpm --dir conformance/oracle author:verify
+pnpm --dir conformance/oracle author:core:verify
 pnpm --dir conformance/oracle devnet:verify
 ```
 
@@ -137,7 +152,17 @@ pnpm --dir conformance/oracle author:subscriptions
 pnpm --dir conformance/oracle run update
 ```
 
-The authoring command updates the derived IDL, its provenance, the bundled
+To move System or Compute Budget to a newer upstream commit, replace the file
+in `vendor/idl/`, update its digest and commit in `author_core_programs.mjs`,
+then regenerate (also after refreshing a capture that contains their
+instructions):
+
+```bash
+pnpm --dir conformance/oracle author:core
+pnpm --dir conformance/oracle run update
+```
+
+The Subscriptions authoring command updates the derived IDL, its provenance, the bundled
 copy and the manifest digest together. If display labels change, also
 regenerate the SDK's hint goldens with
 `UPDATE_HINTS=1 cargo test hints_match_goldens_for_every_fixture`.

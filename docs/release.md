@@ -73,6 +73,13 @@ no build cache is restored.
   only on the tag, and its manifest points at an asset that becomes downloadable
   when the draft release is published, right after the tag is pushed.
 
+## Bundled IDLs
+
+`bindings/swift/Resources/Srf39Core/` (System and Compute Budget IDLs and their
+manifest) is a SwiftPM resource of the source target. It ships in the tagged
+tree, not in the XCFramework, so it does not affect the binary checksum. CI's
+`author:core:verify` keeps it identical to `vendor/idl/`.
+
 ## Regenerated bindings
 
 `bindings/swift/generated/` is committed. After any change to the Rust FFI

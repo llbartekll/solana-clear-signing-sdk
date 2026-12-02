@@ -1,0 +1,24 @@
+{
+  "capturedScenarios": [
+    {
+      "capture": "conformance/captures/mainnet/Transactions/mint-to-checked.json",
+      "instructionIndex": 2,
+      "name": "mint-to-checked-ix2-mainnet",
+      "signature": "5CKqQj4BenuXHroMVwcPWVx7tD1fyJfdZJeDq7j7fZg5GTAfXn6PJ9cyETTchw5AroLy1e5EMPCvBS3hMyMxkZkZ",
+      "slot": 309625827
+    }
+  ],
+  "idl": {
+    "commit": "7cd1035ddad7bd655a4db69f80be8dd9110b812f",
+    "path": "idl.json",
+    "programVersion": "0.0.1",
+    "repository": "https://github.com/solana-program/system",
+    "sourceSha256": "bb1a83194457a7fc735f9e5a806ecaced94a17276fc7b45f356171810f15b63a",
+    "vendoredCopy": "vendor/idl/system.json"
+  },
+  "notes": [
+    "root.json is the upstream IDL byte for byte: wire layouts and display metadata are upstream’s, with no local additions.",
+    "The scenarios listed here reuse instruction bytes and account metas from transaction captures committed for other fixtures; the remaining scenarios are synthetic."
+  ],
+  "rootSha256": "bb1a83194457a7fc735f9e5a806ecaced94a17276fc7b45f356171810f15b63a"
+}

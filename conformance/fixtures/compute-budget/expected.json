@@ -1,0 +1,181 @@
+{
+  "setComputeUnitLimit": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "200000 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 200000 CUs"
+  },
+  "setComputeUnitLimit-zero": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "0 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 0 CUs"
+  },
+  "setComputeUnitLimit-max": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "4294967295 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 4294967295 CUs"
+  },
+  "setComputeUnitLimit-trailingBytes": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "7 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 7 CUs"
+  },
+  "setComputeUnitLimit-truncated": null,
+  "setComputeUnitLimit-unexpectedAccount": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "200000 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 200000 CUs"
+  },
+  "setComputeUnitPrice": {
+    "fields": [
+      {
+        "label": "CU Price",
+        "value": "25000 micro-lamports/CU"
+      }
+    ],
+    "intent": "Set compute unit price",
+    "interpolatedIntent": "Set the compute unit price to 25000 micro-lamports/CU"
+  },
+  "setComputeUnitPrice-zero": {
+    "fields": [
+      {
+        "label": "CU Price",
+        "value": "0 micro-lamports/CU"
+      }
+    ],
+    "intent": "Set compute unit price",
+    "interpolatedIntent": "Set the compute unit price to 0 micro-lamports/CU"
+  },
+  "setComputeUnitPrice-max": {
+    "fields": [
+      {
+        "label": "CU Price",
+        "value": "18446744073709551615 micro-lamports/CU"
+      }
+    ],
+    "intent": "Set compute unit price",
+    "interpolatedIntent": "Set the compute unit price to 18446744073709551615 micro-lamports/CU"
+  },
+  "setComputeUnitPrice-truncated": null,
+  "requestHeapFrame": {
+    "fields": [
+      {
+        "label": "Heap Size",
+        "value": "262144 bytes"
+      }
+    ],
+    "intent": "Request heap frame",
+    "interpolatedIntent": "Request 262144 bytes of program heap"
+  },
+  "setLoadedAccountsDataSizeLimit": {
+    "fields": [
+      {
+        "label": "Data Size Limit",
+        "value": "65536 bytes"
+      }
+    ],
+    "intent": "Set loaded accounts data size limit",
+    "interpolatedIntent": "Limit loaded accounts data to 65536 bytes"
+  },
+  "requestUnits": {
+    "fields": [
+      {
+        "label": "Requested CUs",
+        "value": "1000 CUs"
+      },
+      {
+        "label": "Additional Fee",
+        "value": "0.000005 SOL"
+      }
+    ],
+    "intent": "Request compute units",
+    "interpolatedIntent": "Request 1000 CUs for a fee of 0.000005 SOL"
+  },
+  "requestUnits-truncated": null,
+  "unknownDiscriminator": null,
+  "empty": null,
+  "mint-to-checked-ix0-mainnet": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "90000 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 90000 CUs"
+  },
+  "mint-to-checked-ix1-mainnet": {
+    "fields": [
+      {
+        "label": "CU Price",
+        "value": "300000 micro-lamports/CU"
+      }
+    ],
+    "intent": "Set compute unit price",
+    "interpolatedIntent": "Set the compute unit price to 300000 micro-lamports/CU"
+  },
+  "transfer-checked-ix0-mainnet": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "20000 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 20000 CUs"
+  },
+  "transfer-checked-ix1-mainnet": {
+    "fields": [
+      {
+        "label": "CU Price",
+        "value": "1 micro-lamports/CU"
+      }
+    ],
+    "intent": "Set compute unit price",
+    "interpolatedIntent": "Set the compute unit price to 1 micro-lamports/CU"
+  },
+  "init-subscription-authority-ix0-devnet": {
+    "fields": [
+      {
+        "label": "CU Price",
+        "value": "375000 micro-lamports/CU"
+      }
+    ],
+    "intent": "Set compute unit price",
+    "interpolatedIntent": "Set the compute unit price to 375000 micro-lamports/CU"
+  },
+  "init-subscription-authority-ix1-devnet": {
+    "fields": [
+      {
+        "label": "CU Limit",
+        "value": "200000 CUs"
+      }
+    ],
+    "intent": "Set compute unit limit",
+    "interpolatedIntent": "Set the compute unit limit to 200000 CUs"
+  }
+}

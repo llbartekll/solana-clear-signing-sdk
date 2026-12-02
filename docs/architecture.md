@@ -96,8 +96,8 @@ Supported shapes include:
 - Field and size discriminators; a single-candidate fallback when no
   discriminator is declared.
 - `u8`, little-endian `u32`/`u64`/`i64`, public keys, `u8` booleans, fixed
-  `u32`-prefixed options, structs, scalar `u8` enums, fixed-size UTF-8 strings
-  and fixed-count arrays.
+  `u32`-prefixed options, structs, scalar `u8`/`u32` enums, fixed-size and
+  `u32`/`u64` size-prefixed UTF-8 strings, and fixed-count arrays.
 - Defined-type links, including additional programs; unresolved or recursive
   type links are rejected during loading.
 - Positional accounts, remaining-account groups, local/cross-program account
@@ -109,8 +109,8 @@ Supported shapes include:
   arrays expand per element; other composite values use the reference's JSON
   representation, preserving declaration order and quoted `u64`/`i64` values.
 
-PDA definitions, errors and account defaults are accepted only in positions
-where the display runtime ignores them; those subtrees are opaque and may use
+PDA definitions, errors, account defaults and instruction `byteDeltas` are
+accepted only in positions where the display runtime ignores them; those subtrees are opaque and may use
 any node kind. Other unsupported node forms fail with a JSON path rather than
 being silently reinterpreted; inside a defined type the path is that of the
 definition. A document that does not have the expected JSON shape (for example,
@@ -118,7 +118,9 @@ a missing required key) fails with the deserializer's message, without a path.
 
 Additional implementation constraints: `ticksPerSecond` must be a positive
 integer when present; enum discriminators must equal variant indexes; strings
-must have a fixed-size wrapper; fixed array counts must be positive. Account,
+must have a fixed-size or size-prefix wrapper; fixed array counts must be
+positive, and option and array items must have a fixed size. A size prefix
+that runs past the data is a decode miss. Account,
 instruction-account, argument and struct-field names must be unique in their
 scope. A field discriminator must be a number that can hold its default. Amount
 decimals must fit `0..=255`: a larger literal is refused at load, and a larger
@@ -157,6 +159,28 @@ structs to make their fields addressable. Undeclared trailing accounts are
 ignored unless a remaining-accounts group exists. Default field order cannot
 express arbitrary preview ordering. These are limitations of the pinned model
 or this implementation, not claims about all future Codama versions.
+
+## System and Compute Budget
+
+The Swift package ships the upstream `solana-program/system` and
+`solana-program/compute-budget` IDLs byte for byte, display metadata included.
+`BundledSrf39IdlSource.solanaCorePrograms()` exposes them as an ordinary pinned
+source; no client uses it unless the host passes it in, so the host still
+chooses every IDL. [Conformance](../conformance/README.md) records the commits.
+
+Their amounts need no account data: lamports carry a literal scale of 9 and the
+unit `SOL`, and the canonical text drops trailing zeros (`0.5 SOL`). Labels and
+sentences are upstream's English; localisation and digit grouping belong to the
+host.
+
+`setComputeUnitPrice` renders the price as authored, in micro-lamports per
+compute unit. The priority fee is that price times the limit set by another
+instruction, or by the runtime default when there is none, so it is a property
+of the transaction and the SDK does not compute it. The amount hint carries the
+raw value for a host that does.
+
+A `*WithSeed` seed is text chosen by the sender and follows the rules for
+decoded strings under [trust boundaries](#trust-boundaries).
 
 ## Demo presentation
 

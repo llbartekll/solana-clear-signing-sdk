@@ -8,6 +8,8 @@
   },
   "packageManager": "pnpm@10.15.1",
   "scripts": {
+    "author:core": "node author_core_programs.mjs",
+    "author:core:verify": "node author_core_programs.mjs --check",
     "author:subscriptions": "node author_subscriptions.mjs",
     "author:verify": "node author_subscriptions.mjs --check",
     "devnet:discover": "node devnet_examples.mjs --discover",

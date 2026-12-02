@@ -1,0 +1,574 @@
+{
+  "transferSol": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.5 SOL"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "To",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": "Transfer 0.5 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+  },
+  "transferSol-oneLamport": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000001 SOL"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "To",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": "Transfer 0.000000001 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+  },
+  "transferSol-zero": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0 SOL"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "To",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": "Transfer 0 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+  },
+  "transferSol-max": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "18446744073.709551615 SOL"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "To",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": "Transfer 18446744073.709551615 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+  },
+  "transferSol-trailingBytes": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000005 SOL"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "To",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": "Transfer 0.000000005 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+  },
+  "transferSol-truncated": null,
+  "transferSol-missingDestination": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000005 SOL"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": null
+  },
+  "transferSol-noAccounts": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000005 SOL"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": null
+  },
+  "transferSol-selfTransfer": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000005 SOL"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "To",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      }
+    ],
+    "intent": "Transfer SOL",
+    "interpolatedIntent": "Transfer 0.000000005 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+  },
+  "createAccount": {
+    "fields": [
+      {
+        "label": "Funding Amount",
+        "value": "0.00203928 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "165 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 0.00203928 SOL"
+  },
+  "createAccount-truncatedOwner": null,
+  "assign": {
+    "fields": [
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      }
+    ],
+    "intent": "Assign account",
+    "interpolatedIntent": "Assign 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to program Stake11111111111111111111111111111111111111"
+  },
+  "createAccountWithSeed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "stake:0"
+      },
+      {
+        "label": "Funding Amount",
+        "value": "1 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "200 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      },
+      {
+        "label": "Base Account",
+        "value": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp"
+      }
+    ],
+    "intent": "Create account with seed",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 1 SOL"
+  },
+  "createAccountWithSeed-withoutBaseAccount": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "stake:0"
+      },
+      {
+        "label": "Funding Amount",
+        "value": "1 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "200 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account with seed",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 1 SOL"
+  },
+  "createAccountWithSeed-emptySeed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": ""
+      },
+      {
+        "label": "Funding Amount",
+        "value": "0.000000001 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "2 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account with seed",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 0.000000001 SOL"
+  },
+  "createAccountWithSeed-unsafeSeed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "a‮b\nc"
+      },
+      {
+        "label": "Funding Amount",
+        "value": "0.000000001 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "2 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account with seed",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 0.000000001 SOL"
+  },
+  "createAccountWithSeed-seedBeyondData": null,
+  "createAccountWithSeed-seedLengthMax": null,
+  "advanceNonceAccount": {
+    "fields": [
+      {
+        "label": "Nonce Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "Nonce Authority",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Advance nonce account",
+    "interpolatedIntent": "Advance nonce account 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+  },
+  "withdrawNonceAccount": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.0015 SOL"
+      },
+      {
+        "label": "Nonce Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "Recipient",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      },
+      {
+        "label": "Nonce Authority",
+        "value": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp"
+      }
+    ],
+    "intent": "Withdraw from nonce account",
+    "interpolatedIntent": "Withdraw 0.0015 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+  },
+  "initializeNonceAccount": {
+    "fields": [
+      {
+        "label": "Nonce Authority",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Nonce Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      }
+    ],
+    "intent": "Initialize nonce account",
+    "interpolatedIntent": "Initialize nonce account 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T with authority Stake11111111111111111111111111111111111111"
+  },
+  "authorizeNonceAccount": {
+    "fields": [
+      {
+        "label": "New Nonce Authority",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Nonce Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "Nonce Authority",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Authorize nonce account",
+    "interpolatedIntent": "Set the authority of nonce account 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to Stake11111111111111111111111111111111111111"
+  },
+  "allocate": {
+    "fields": [
+      {
+        "label": "Space",
+        "value": "1024 bytes"
+      },
+      {
+        "label": "Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      }
+    ],
+    "intent": "Allocate space",
+    "interpolatedIntent": "Allocate 1024 bytes for 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+  },
+  "allocateWithSeed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "s"
+      },
+      {
+        "label": "Space",
+        "value": "10 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "Base Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Allocate space with seed",
+    "interpolatedIntent": "Allocate 10 bytes for 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+  },
+  "assignWithSeed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "s"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "Base Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Assign account with seed",
+    "interpolatedIntent": "Assign 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to program Stake11111111111111111111111111111111111111"
+  },
+  "transferSolWithSeed": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000042 SOL"
+      },
+      {
+        "label": "From Seed",
+        "value": "seed"
+      },
+      {
+        "label": "From Owner",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "From",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "Base Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      },
+      {
+        "label": "To",
+        "value": "GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp"
+      }
+    ],
+    "intent": "Transfer SOL with seed",
+    "interpolatedIntent": "Transfer 0.000000042 SOL from 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T to GDDMwNyyx8uB6zrqwBFHjLLG3TBYk2F8Az4yrQC5RzMp"
+  },
+  "upgradeNonceAccount": {
+    "fields": [
+      {
+        "label": "Nonce Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      }
+    ],
+    "intent": "Upgrade nonce account",
+    "interpolatedIntent": "Upgrade nonce account 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+  },
+  "createAccountAllowPrefund": {
+    "fields": [
+      {
+        "label": "Funding Amount",
+        "value": "0 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "10 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "New Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      }
+    ],
+    "intent": "Create account",
+    "interpolatedIntent": "Create account 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T with 0 SOL"
+  },
+  "createAccountAllowPrefund-withPayer": {
+    "fields": [
+      {
+        "label": "Funding Amount",
+        "value": "0.000000005 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "10 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "New Account",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "Payer",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account",
+    "interpolatedIntent": "Create account 4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T with 0.000000005 SOL"
+  },
+  "unknownDiscriminator": null,
+  "discriminatorHighByteSet": null,
+  "shortDiscriminator": null,
+  "empty": null,
+  "mint-to-checked-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Funding Amount",
+        "value": "0.0014616 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "82 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      {
+        "label": "Payer",
+        "value": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb"
+      },
+      {
+        "label": "New Account",
+        "value": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn"
+      }
+    ],
+    "intent": "Create account",
+    "interpolatedIntent": "Create account Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn with 0.0014616 SOL"
+  }
+}

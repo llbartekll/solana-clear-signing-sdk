@@ -36,9 +36,13 @@ let package = Package(
                 "generated/solana_clearsign.swift",
                 "SolanaClearSigningClient.swift",
                 "Srf39IdlSource.swift",
+                "Srf39CorePrograms.swift",
                 "SolanaPresentation.swift",
                 "SolanaRenderOutcome.swift",
-            ]
+            ],
+            // Upstream System and Compute Budget IDLs, written by
+            // `conformance/oracle/author_core_programs.mjs`.
+            resources: [.copy("Resources/Srf39Core")]
         ),
         .testTarget(
             name: "SolanaClearsignTests",

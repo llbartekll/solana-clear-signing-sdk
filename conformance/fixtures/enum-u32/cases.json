@@ -1,0 +1,56 @@
+{
+  "programAddress": "11111111111111111111111111111111",
+  "dataBase64": "AQEAAAAAAAAA3AUAAAAAAAA=",
+  "accounts": [
+    {
+      "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+      "role": "readonly"
+    }
+  ],
+  "accountData": {
+    "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY": {
+      "programAddress": "11111111111111111111111111111111",
+      "dataBase64": "AQAAAAI="
+    }
+  },
+  "scenarios": [
+    {
+      "name": "labelled"
+    },
+    {
+      "name": "titleCased",
+      "dataBase64": "AQAAAAABAAAA3AUAAAAAAAA="
+    },
+    {
+      "name": "online",
+      "fetchAccounts": true
+    },
+    {
+      "name": "unknownVariant",
+      "dataBase64": "AQIAAAAAAAAA3AUAAAAAAAA="
+    },
+    {
+      "name": "highBytesSet",
+      "dataBase64": "AQEAAAEAAAAA3AUAAAAAAAA="
+    },
+    {
+      "name": "unknownVariantInStruct",
+      "dataBase64": "AQEAAAAAAQAA3AUAAAAAAAA="
+    },
+    {
+      "name": "truncated",
+      "dataBase64": "AQEAAA=="
+    },
+    {
+      "name": "accountUnknownVariant",
+      "fetchAccounts": true,
+      "expectedError": "accountDecode",
+      "accountData": {
+        "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY": {
+          "programAddress": "11111111111111111111111111111111",
+          "dataBase64": "BwAAAAI="
+        }
+      }
+    }
+  ]
+}

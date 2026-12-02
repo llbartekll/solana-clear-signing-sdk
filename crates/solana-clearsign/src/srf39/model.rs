@@ -56,6 +56,7 @@ const SUPPORTED_KINDS: &[&str] = &[
     "publicKeyTypeNode",
     "rootNode",
     "sizeDiscriminatorNode",
+    "sizePrefixTypeNode",
     "stringTypeNode",
     "stringValueNode",
     "structFieldDisplayNode",
@@ -65,12 +66,13 @@ const SUPPORTED_KINDS: &[&str] = &[
 
 /// `(enclosing node kind, key)` pairs whose subtree the reference display
 /// runtime never consults (PDA derivation, program errors, client-side account
-/// defaults). The engine keeps these opaque, so any node kind may appear there.
+/// defaults, account-size deltas). The engine keeps these opaque, so any node kind may appear there.
 const INERT_POSITIONS: &[(&str, &str)] = &[
     ("programNode", "errors"),
     ("programNode", "pdas"),
     ("accountNode", "pda"),
     ("instructionAccountNode", "defaultValue"),
+    ("instructionNode", "byteDeltas"),
 ];
 
 #[derive(Debug, Clone)]
@@ -339,6 +341,14 @@ pub(crate) enum TypeNode {
     /// Variable-size on its own; accepted only inside `fixedSizeTypeNode`.
     #[serde(rename = "stringTypeNode")]
     String { encoding: String },
+    /// A number `prefix` holding the byte length of the value that follows;
+    /// only a UTF-8 string is accepted.
+    #[serde(rename = "sizePrefixTypeNode")]
+    SizePrefix {
+        #[serde(rename = "type")]
+        ty: Box<TypeNode>,
+        prefix: Box<TypeNode>,
+    },
     /// A fixed-count sequence of `item`.
     #[serde(rename = "arrayTypeNode")]
     Array {
@@ -724,6 +734,10 @@ fn check_type_links(
         TypeNode::FixedSize { ty, .. } => {
             check_type_links(root, scope, ty, &format!("{path}.type"))
         }
+        TypeNode::SizePrefix { ty, prefix } => {
+            check_type_links(root, scope, ty, &format!("{path}.type"))?;
+            check_type_links(root, scope, prefix, &format!("{path}.prefix"))
+        }
         TypeNode::Array { item, .. } => {
             check_type_links(root, scope, item, &format!("{path}.item"))
         }
@@ -866,6 +880,10 @@ impl<'a> Inliner<'a> {
             TypeNode::FixedSize { size, ty } => TypeNode::FixedSize {
                 size: *size,
                 ty: child(ty, "type")?,
+            },
+            TypeNode::SizePrefix { ty, prefix } => TypeNode::SizePrefix {
+                ty: child(ty, "type")?,
+                prefix: child(prefix, "prefix")?,
             },
             TypeNode::Array { item, count } => TypeNode::Array {
                 item: child(item, "item")?,
@@ -1503,6 +1521,37 @@ fn validate_type_tree(node: &TypeNode, path: &str, allow_links: bool) -> Result<
                 });
             }
         },
+        TypeNode::SizePrefix { ty, prefix } => {
+            match ty.as_ref() {
+                TypeNode::String { encoding } if encoding == "utf8" => {}
+                TypeNode::String { encoding } => {
+                    return Err(Srf39IdlError::UnsupportedIdlNode {
+                        path: format!("{path}.type"),
+                        kind: format!("stringTypeNode(encoding={encoding})"),
+                    });
+                }
+                _ => {
+                    return Err(Srf39IdlError::UnsupportedIdlNode {
+                        path: path.to_string(),
+                        kind: "sizePrefixTypeNode(non-string)".to_string(),
+                    });
+                }
+            }
+            if !matches!(
+                prefix.as_ref(),
+                TypeNode::Number {
+                    format,
+                    endian,
+                    display: None,
+                } if matches!(format.as_str(), "u32" | "u64")
+                    && endian.as_deref().unwrap_or("le") == "le"
+            ) {
+                return Err(Srf39IdlError::UnsupportedIdlNode {
+                    path: format!("{path}.prefix"),
+                    kind: "sizePrefixTypeNode(prefix other than u32/u64)".to_string(),
+                });
+            }
+        }
         TypeNode::Array { item, count } => {
             let CountNode::Fixed { value } = count;
             if *value == 0 {
@@ -1512,6 +1561,14 @@ fn validate_type_tree(node: &TypeNode, path: &str, allow_links: bool) -> Result<
                 });
             }
             validate_type_tree(item, &format!("{path}.item"), allow_links)?;
+            // The decoder checks an array's whole wire span up front, which
+            // needs every item to have a known size.
+            if !allow_links && fixed_size(item).is_none() {
+                return Err(Srf39IdlError::UnsupportedIdlNode {
+                    path: format!("{path}.item"),
+                    kind: "arrayTypeNode(variable-size item)".to_string(),
+                });
+            }
         }
         TypeNode::Enum { size, variants } => {
             if !matches!(
@@ -1520,11 +1577,12 @@ fn validate_type_tree(node: &TypeNode, path: &str, allow_links: bool) -> Result<
                     format,
                     endian,
                     display: None,
-                } if format == "u8" && endian.as_deref().unwrap_or("le") == "le"
+                } if matches!(format.as_str(), "u8" | "u32")
+                    && endian.as_deref().unwrap_or("le") == "le"
             ) {
                 return Err(Srf39IdlError::UnsupportedIdlNode {
                     path: format!("{path}.size"),
-                    kind: "enumTypeNode(non-u8 size)".to_string(),
+                    kind: "enumTypeNode(size other than u8/u32)".to_string(),
                 });
             }
             if variants.is_empty() {
@@ -1605,7 +1663,7 @@ pub(crate) fn fixed_size(node: &TypeNode) -> Option<usize> {
         TypeNode::DefinedTypeLink { .. } => None,
         TypeNode::Enum { size, .. } => fixed_size(size),
         TypeNode::FixedSize { size, .. } => Some(*size),
-        TypeNode::String { .. } => None,
+        TypeNode::String { .. } | TypeNode::SizePrefix { .. } => None,
         TypeNode::Array { item, count } => {
             let CountNode::Fixed { value } = count;
             fixed_size(item)?.checked_mul(*value)
@@ -1693,14 +1751,14 @@ fn validate_field_display(
 }
 
 /// The reference `resolveDisplayType` for the shapes this engine accepts:
-/// fixed-size wrappers and option types unwrap to their inner type so display
+/// size wrappers and option types unwrap to their inner type so display
 /// metadata attaches to the value inside.
 pub(crate) fn display_type(ty: &TypeNode) -> &TypeNode {
     let mut current = ty;
     loop {
         match current {
             TypeNode::Option { item, .. } => current = item,
-            TypeNode::FixedSize { ty, .. } => current = ty,
+            TypeNode::FixedSize { ty, .. } | TypeNode::SizePrefix { ty, .. } => current = ty,
             _ => return current,
         }
     }

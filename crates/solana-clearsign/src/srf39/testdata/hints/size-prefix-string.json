@@ -1,0 +1,381 @@
+{
+  "accountEmptySymbol": {
+    "accounts": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "consumed": true,
+        "fieldIndex": null,
+        "label": "Profile",
+        "linkedAccount": "profile",
+        "name": "profile"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "decimals",
+          "resolved": 3
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "12345",
+        "unit": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "symbol",
+          "resolved": null
+        }
+      }
+    ],
+    "instructionName": "pay",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "status": {
+          "kind": "fetched",
+          "length": 5,
+          "owner": "11111111111111111111111111111111"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "accountOffline": {
+    "accounts": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Profile",
+        "linkedAccount": "profile",
+        "name": "profile"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "decimals",
+          "resolved": null
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "12345",
+        "unit": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "symbol",
+          "resolved": null
+        }
+      }
+    ],
+    "instructionName": "pay",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "status": {
+          "kind": "missing"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "accountOnline": {
+    "accounts": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "consumed": true,
+        "fieldIndex": null,
+        "label": "Profile",
+        "linkedAccount": "profile",
+        "name": "profile"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "decimals",
+          "resolved": 3
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "12345",
+        "unit": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "symbol",
+          "resolved": "TKN"
+        }
+      }
+    ],
+    "instructionName": "pay",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "status": {
+          "kind": "fetched",
+          "length": 8,
+          "owner": "11111111111111111111111111111111"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "accountStringBeyondData": {
+    "error": "accountDecode"
+  },
+  "accountTrailingBytes": {
+    "accounts": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "consumed": true,
+        "fieldIndex": null,
+        "label": "Profile",
+        "linkedAccount": "profile",
+        "name": "profile"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "decimals",
+          "resolved": 3
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "12345",
+        "unit": {
+          "account": "profile",
+          "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+          "kind": "accountField",
+          "linkedAccount": "profile",
+          "path": "symbol",
+          "resolved": "TKN"
+        }
+      }
+    ],
+    "instructionName": "pay",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [
+      {
+        "address": "86xCnPeV69n6t3DnyGvkKobf9FdN2H9oiVDdaMpo2MMY",
+        "status": {
+          "kind": "fetched",
+          "length": 10,
+          "owner": "11111111111111111111111111111111"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "basic": {
+    "accounts": [],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "150",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "note",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "embeddedNul": {
+    "accounts": [],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "note",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "emptyStrings": {
+    "accounts": [],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "note",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "invalidUtf8": {
+    "accounts": [],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "note",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "leadingBom": {
+    "accounts": [],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "note",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "missingAfterString": null,
+  "multibyte": {
+    "accounts": [],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "note",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "prefixHighWordSet": null,
+  "prefixOneBeyondData": null,
+  "prefixU64Max": null,
+  "secondStringTruncated": null,
+  "trailingBytes": {
+    "accounts": [],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "150",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "note",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "truncatedPrefix": null
+}

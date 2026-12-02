@@ -111,6 +111,67 @@ final class InspectorTests: XCTestCase {
         }
     }
 
+    /// Compute Budget and System instructions next to the example's own
+    /// instruction render from the SDK's bundled IDLs, one by one.
+    func testCoreProgramInstructionsInCapturedTransactionsRender() async throws {
+        let resources = try makeResources()
+        let expected = [
+            "ComputeBudget111111111111111111111111111111": try loadExpectedDisplays(fixture: "compute-budget"),
+            "11111111111111111111111111111111": try loadExpectedDisplays(fixture: "system"),
+        ]
+        let captures: [(repository: ExampleRepository, id: String, cluster: String, core: Int)] = [
+            (try mainnetRepository(), "mint-to-checked", "mainnet", 3),
+            (try mainnetRepository(), "transfer-checked", "mainnet", 2),
+            (try XCTUnwrap(resources.repository(for: "devnet")), "init-subscription-authority", "devnet", 2),
+        ]
+        let client = SolanaClearSigningClient(idlSource: resources.idlSource)
+
+        for capture in captures {
+            let example = try XCTUnwrap(
+                capture.repository.catalog.examples.first { $0.transactionFile == "\(capture.id).json" }, capture.id
+            )
+            let parsed = try TransactionParser.parse(capture.repository.transaction(for: example))
+            var rendered = 0
+            for instruction in parsed.instructions {
+                guard let displays = expected[instruction.input.programId] else { continue }
+                let name = "\(capture.id)-ix\(instruction.id)-\(capture.cluster)"
+                let outcome = try await client.render(instruction: instruction.input)
+                guard case let .rendered(result) = outcome else {
+                    XCTFail("\(name): expected rendered, got \(outcome)")
+                    continue
+                }
+                XCTAssertEqual(result.canonical, try XCTUnwrap(displays[name], name)?.display, name)
+                XCTAssertNotNil(result.canonical.interpolatedIntent, name)
+                XCTAssertTrue(result.idl.digestPinned, name)
+                XCTAssertEqual(result.diagnostics, [], name)
+                XCTAssertEqual(InstructionPreview(rendered: result).explanation, result.canonical.interpolatedIntent, name)
+                rendered += 1
+            }
+            XCTAssertEqual(rendered, capture.core, capture.id)
+        }
+    }
+
+    @MainActor
+    func testEveryTopLevelInstructionOfAnExampleWithComputeBudgetRenders() async throws {
+        let resources = try makeResources()
+        let model = InspectorViewModel(resources: resources, rpc: { _ in nil })
+        let example = try XCTUnwrap(
+            resources.repository(for: "devnet")?.catalog.examples.first {
+                $0.transactionFile == "init-subscription-authority.json"
+            }
+        )
+
+        model.select(example)
+        for _ in 0 ..< 100 where model.isLoading {
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
+
+        XCTAssertNil(model.errorMessage)
+        let inspection = try XCTUnwrap(model.inspection)
+        XCTAssertEqual(inspection.instructions.count, 3)
+        XCTAssertEqual(inspection.renderedCount, 3)
+    }
+
     func testAllSnapshotsReachTheNativeSdk() async throws {
         let repository = try mainnetRepository()
         let idlJSON = try String(

@@ -1,0 +1,59 @@
+{
+  "capturedScenarios": [
+    {
+      "capture": "conformance/captures/mainnet/Transactions/mint-to-checked.json",
+      "instructionIndex": 0,
+      "name": "mint-to-checked-ix0-mainnet",
+      "signature": "5CKqQj4BenuXHroMVwcPWVx7tD1fyJfdZJeDq7j7fZg5GTAfXn6PJ9cyETTchw5AroLy1e5EMPCvBS3hMyMxkZkZ",
+      "slot": 309625827
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/mint-to-checked.json",
+      "instructionIndex": 1,
+      "name": "mint-to-checked-ix1-mainnet",
+      "signature": "5CKqQj4BenuXHroMVwcPWVx7tD1fyJfdZJeDq7j7fZg5GTAfXn6PJ9cyETTchw5AroLy1e5EMPCvBS3hMyMxkZkZ",
+      "slot": 309625827
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/transfer-checked.json",
+      "instructionIndex": 0,
+      "name": "transfer-checked-ix0-mainnet",
+      "signature": "5ofTS1vSSkWo8uKWh5CPwVmgZcu3no9Lvb1HrEZyzvvqGvBXUHEaGf7PnPu92W4vtM5DrS4rEkuWnyxY2fqC4t3z",
+      "slot": 444233115
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/transfer-checked.json",
+      "instructionIndex": 1,
+      "name": "transfer-checked-ix1-mainnet",
+      "signature": "5ofTS1vSSkWo8uKWh5CPwVmgZcu3no9Lvb1HrEZyzvvqGvBXUHEaGf7PnPu92W4vtM5DrS4rEkuWnyxY2fqC4t3z",
+      "slot": 444233115
+    },
+    {
+      "capture": "ios-demo/Resources/DevnetExamples/Transactions/init-subscription-authority.json",
+      "instructionIndex": 0,
+      "name": "init-subscription-authority-ix0-devnet",
+      "signature": "3JBmTUv3dPXHv6U3giZvZSPoe638vNwPpwqswM7fpJfLtiktCf6vZKabHKJ8gehJtfmXyEb7Vo3g5kDDP5HgzTTi",
+      "slot": 492143243
+    },
+    {
+      "capture": "ios-demo/Resources/DevnetExamples/Transactions/init-subscription-authority.json",
+      "instructionIndex": 1,
+      "name": "init-subscription-authority-ix1-devnet",
+      "signature": "3JBmTUv3dPXHv6U3giZvZSPoe638vNwPpwqswM7fpJfLtiktCf6vZKabHKJ8gehJtfmXyEb7Vo3g5kDDP5HgzTTi",
+      "slot": 492143243
+    }
+  ],
+  "idl": {
+    "commit": "1dff7079c5bc549c8190c9d32c0df48e75a16cb4",
+    "path": "idl.json",
+    "programVersion": "0.0.1",
+    "repository": "https://github.com/solana-program/compute-budget",
+    "sourceSha256": "1a2e18158513353622cb6e39c075dc06731af76975af33df1468966d24e1ca95",
+    "vendoredCopy": "vendor/idl/compute-budget.json"
+  },
+  "notes": [
+    "root.json is the upstream IDL byte for byte: wire layouts and display metadata are upstream’s, with no local additions.",
+    "The scenarios listed here reuse instruction bytes and account metas from transaction captures committed for other fixtures; the remaining scenarios are synthetic."
+  ],
+  "rootSha256": "1a2e18158513353622cb6e39c075dc06731af76975af33df1468966d24e1ca95"
+}

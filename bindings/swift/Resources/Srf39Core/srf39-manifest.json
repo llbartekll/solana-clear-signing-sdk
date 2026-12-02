@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "builtin:solana-core",
+  "idls": [
+    {
+      "programId": "11111111111111111111111111111111",
+      "file": "system.json",
+      "sha256": "bb1a83194457a7fc735f9e5a806ecaced94a17276fc7b45f356171810f15b63a",
+      "version": "0.0.1",
+      "reference": "https://github.com/solana-program/system/blob/7cd1035ddad7bd655a4db69f80be8dd9110b812f/idl.json"
+    },
+    {
+      "programId": "ComputeBudget111111111111111111111111111111",
+      "file": "compute-budget.json",
+      "sha256": "1a2e18158513353622cb6e39c075dc06731af76975af33df1468966d24e1ca95",
+      "version": "0.0.1",
+      "reference": "https://github.com/solana-program/compute-budget/blob/1dff7079c5bc549c8190c9d32c0df48e75a16cb4/idl.json"
+    }
+  ]
+}

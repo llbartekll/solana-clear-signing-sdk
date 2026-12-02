@@ -105,11 +105,12 @@ struct ExampleRepository: Sendable {
 }
 
 /// The long-lived sRFC 39 resources shared by every inspection: the pinned
-/// IDL manifest, one curated token registry per cluster, and the catalogs.
+/// IDL manifest followed by the SDK's System and Compute Budget IDLs, one
+/// curated token registry per cluster, and the catalogs.
 final class InspectorResources: Sendable {
     static let catalogSubdirectories = ["DevnetExamples"]
 
-    let idlSource: BundledSrf39IdlSource
+    let idlSource: any Srf39IdlSource
     let catalogs: [ExampleRepository]
     /// Directory holding the manifest, the IDL copies, and the registries.
     let srf39Directory: URL
@@ -121,7 +122,7 @@ final class InspectorResources: Sendable {
             throw ExampleRepositoryError.missingResource("srf39-manifest.json")
         }
         srf39Directory = manifestURL.deletingLastPathComponent()
-        idlSource = try BundledSrf39IdlSource(manifestURL: manifestURL, directory: srf39Directory)
+        idlSource = try Self.idlSource(manifestURL: manifestURL, directory: srf39Directory)
         catalogs = try Self.catalogSubdirectories.map { subdirectory in
             try ExampleRepository(bundle: bundle, subdirectory: subdirectory)
         }
@@ -131,7 +132,7 @@ final class InspectorResources: Sendable {
     /// Test construction: `resourcesRoot` is `ios-demo/Resources`.
     init(resourcesRoot: URL) throws {
         srf39Directory = resourcesRoot.appendingPathComponent("Srf39")
-        idlSource = try BundledSrf39IdlSource(
+        idlSource = try Self.idlSource(
             manifestURL: srf39Directory.appendingPathComponent("srf39-manifest.json"),
             directory: srf39Directory
         )
@@ -156,6 +157,15 @@ final class InspectorResources: Sendable {
             }
         }
         return nil
+    }
+
+    /// The demo's own manifest answers first, so it alone decides which
+    /// document describes the programs it lists.
+    private static func idlSource(manifestURL: URL, directory: URL) throws -> any Srf39IdlSource {
+        Srf39IdlSourceChain([
+            try BundledSrf39IdlSource(manifestURL: manifestURL, directory: directory),
+            try BundledSrf39IdlSource.solanaCorePrograms(),
+        ])
     }
 
     private static func loadRegistries(
