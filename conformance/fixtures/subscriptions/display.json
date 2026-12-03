@@ -3,7 +3,7 @@
   "programId": "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44",
   "notes": [
     "Reviewable display metadata for the Subscriptions & Allowances program, applied by conformance/oracle/author_subscriptions.mjs on top of the pristine IDL after unwrapDefinedTypesVisitor + flattenInstructionDataArgumentsVisitor.",
-    "Delegation approvals have no mint account, and subscribe only carries expectedMint as an argument. Their decimals injection remains unsatisfied in the pinned Codama reference, so the canonical amounts stay raw. Explicit x-solana-clearsign token bindings let the SDK present them: subscribe uses callback metadata for expectedMint; the delegation approvals read subscriptionAuthority.tokenMint (the authority must be program-owned, 106 bytes and the PDA its own user/tokenMint/bump derive) and then the decimals of that Mint account. The transfer instructions pass tokenMint directly and resolve decimals through its linked SPL Mint layout.",
+    "Delegation approvals have no mint account, and subscribe only carries expectedMint as an argument. Their decimals injection remains unsatisfied in the pinned Codama reference, so the canonical amounts stay raw. Explicit x-solana-clearsign token bindings let the SDK present them: subscribe uses callback metadata for expectedMint; the delegation approvals read subscriptionAuthority.tokenMint (the authority must be program-owned, 106 bytes, carry the subscriptionAuthority tag 0 of the upstream accountDiscriminator enum in its first byte, and be the PDA its own user/tokenMint/bump derive) and then the decimals of that Mint account, which must be initialized. The transfer instructions pass tokenMint directly and resolve decimals through its linked SPL Mint layout.",
     "Timestamps use dateTimeNumberDisplayNode; the program's sentinel `0` (never / when the transaction lands) has no representation in the standard, so the label carries it.",
     "expectedPeriodHours counts hours: a fractional ticksPerSecond is outside the engine's subset, so it renders as a plain integer with the unit in the label."
   ],
@@ -38,13 +38,15 @@
             "account": "subscriptionAuthority",
             "accountLink": { "kind": "accountLinkNode", "name": "subscriptionAuthority" },
             "path": "tokenMint",
-            "pda": { "bump": "bump" }
+            "pda": { "bump": "bump" },
+            "expect": [{ "path": "discriminator", "value": 0 }]
           },
           "decimals": {
             "source": "mintAccount",
             "accountLink": { "kind": "accountLinkNode", "name": "mint", "program": { "kind": "programLinkNode", "name": "token" } },
             "path": "decimals",
-            "owners": ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"]
+            "owners": ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"],
+            "expect": [{ "path": "isInitialized", "value": true }]
           }
         }
       ],
@@ -72,13 +74,15 @@
             "account": "subscriptionAuthority",
             "accountLink": { "kind": "accountLinkNode", "name": "subscriptionAuthority" },
             "path": "tokenMint",
-            "pda": { "bump": "bump" }
+            "pda": { "bump": "bump" },
+            "expect": [{ "path": "discriminator", "value": 0 }]
           },
           "decimals": {
             "source": "mintAccount",
             "accountLink": { "kind": "accountLinkNode", "name": "mint", "program": { "kind": "programLinkNode", "name": "token" } },
             "path": "decimals",
-            "owners": ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"]
+            "owners": ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"],
+            "expect": [{ "path": "isInitialized", "value": true }]
           }
         }
       ],

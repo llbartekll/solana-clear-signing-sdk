@@ -154,6 +154,15 @@ pub fn symbol_is_acceptable(symbol: &str) -> bool {
     })
 }
 
+/// The largest scale accepted from run-time data: a mint account's bytes or
+/// the host's token metadata. Token amounts and supplies are `u64` base units
+/// (at most 20 digits), so at 19 decimals the largest possible amount is still
+/// above one whole token and at 20 or more every amount and the entire supply
+/// are below one. A larger scale therefore describes no usable token; it can
+/// only make a large transfer read as a negligible fraction. A literal scale
+/// written in the pinned IDL is the author's and is not limited here.
+pub(crate) const MAX_TOKEN_DECIMALS: u8 = 19;
+
 /// Applies the enrichment rules. Deterministic for equal inputs and equal
 /// provider answers. Emits no `idl_digest_unpinned`: that needs the binding,
 /// which the client owns.
@@ -183,6 +192,15 @@ pub(crate) async fn enrich(
         diagnostics.push(
             Srf39DiagnosticKind::LinkedAccountLayoutMismatch {
                 address: address.clone(),
+            }
+            .diagnostic(),
+        );
+    }
+
+    for source in &hints.altered_text {
+        diagnostics.push(
+            Srf39DiagnosticKind::DecodedTextAltered {
+                source: source.clone(),
             }
             .diagnostic(),
         );
@@ -224,11 +242,25 @@ pub(crate) async fn enrich(
         let DecimalsSource::AccountField {
             account,
             address: Some(address),
+            resolved,
             ..
         } = &amount.decimals
         else {
             continue;
         };
+        // The canonical text keeps the reference's scaling; the overlay does
+        // not present a scale no token amount can use.
+        let out_of_range = resolved.filter(|decimals| *decimals > MAX_TOKEN_DECIMALS);
+        if let Some(decimals) = out_of_range {
+            diagnostics.push(
+                Srf39DiagnosticKind::TokenDecimalsOutOfRange {
+                    address: address.clone(),
+                    decimals,
+                }
+                .diagnostic(),
+            );
+        }
+        let out_of_range = out_of_range.is_some();
         let metadata = cached_metadata(provider, &mut token_cache, &mut diagnostics, address).await;
         let conflict = match &metadata {
             Some(metadata) => metadata_conflict(amount, address, metadata, hints, &mut diagnostics),
@@ -248,7 +280,9 @@ pub(crate) async fn enrich(
                 .as_ref()
                 .is_some_and(|metadata| metadata.decimals.is_some());
         let untrusted_layout = hints.layout_mismatches.contains(address) && !confirmed;
-        if !amount.degraded && (conflict == Some(Conflict::Scale) || untrusted_layout) {
+        if !amount.degraded
+            && (conflict == Some(Conflict::Scale) || untrusted_layout || out_of_range)
+        {
             sentence_conflict = true;
             if let Some(field_index) = amount.field_index.filter(|index| *index < field_count) {
                 token_amounts.push(PresentedTokenAmount {
@@ -259,7 +293,9 @@ pub(crate) async fn enrich(
                 });
             }
         }
-        let Some(metadata) = metadata.filter(|_| conflict.is_none() && !untrusted_layout) else {
+        let Some(metadata) =
+            metadata.filter(|_| conflict.is_none() && !untrusted_layout && !out_of_range)
+        else {
             continue;
         };
         if let Some(field_index) = amount.field_index.filter(|index| *index < field_count) {

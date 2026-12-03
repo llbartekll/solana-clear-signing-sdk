@@ -9,7 +9,7 @@
   "derivation": {
     "codama": "1.10.2",
     "displaySpec": "display.json",
-    "displaySpecSha256": "294c15082cfa2ae1ee0ba40ff408afcac2c94b0519c96945374d806e95604101",
+    "displaySpecSha256": "5ad65e3633de242dc5125994170f88bcbbafa774a885baa9cdc209e38e7f21ed",
     "rootVersion": "1.8.0",
     "rootVersionNote": "Set by @codama/nodes CODAMA_VERSION when visitors rebuild the root; the pristine IDL says 1.0.0.",
     "tool": "conformance/oracle/author_subscriptions.mjs",
@@ -42,5 +42,5 @@
     "The SDK additionally presents the delegation approval amounts by reading subscriptionAuthority.tokenMint and then that Mint account’s decimals. The binding lives in the namespaced extension and does not change the pinned reference output.",
     "No standard accountLink is declared on subscriptionAuthority: nothing in the standard display could use its contents. The extension names the layout itself."
   ],
-  "rootSha256": "5ab6ffa3ad679b5b593bbea74d3e628b28fc87612e9e473d73094b41ae6f9f14"
+  "rootSha256": "f354d79f9c832602dcc04ebeecf56b3922c1b64b61cd0d766ac942dc6e55abee"
 }

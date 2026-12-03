@@ -1457,6 +1457,12 @@
                       "name": "token"
                     }
                   },
+                  "expect": [
+                    {
+                      "path": "isInitialized",
+                      "value": true
+                    }
+                  ],
                   "owners": [
                     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
                     "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
@@ -1470,6 +1476,12 @@
                     "kind": "accountLinkNode",
                     "name": "subscriptionAuthority"
                   },
+                  "expect": [
+                    {
+                      "path": "discriminator",
+                      "value": 0
+                    }
+                  ],
                   "path": "tokenMint",
                   "pda": {
                     "bump": "bump"
@@ -1701,6 +1713,12 @@
                       "name": "token"
                     }
                   },
+                  "expect": [
+                    {
+                      "path": "isInitialized",
+                      "value": true
+                    }
+                  ],
                   "owners": [
                     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
                     "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
@@ -1714,6 +1732,12 @@
                     "kind": "accountLinkNode",
                     "name": "subscriptionAuthority"
                   },
+                  "expect": [
+                    {
+                      "path": "discriminator",
+                      "value": 0
+                    }
+                  ],
                   "path": "tokenMint",
                   "pda": {
                     "bump": "bump"

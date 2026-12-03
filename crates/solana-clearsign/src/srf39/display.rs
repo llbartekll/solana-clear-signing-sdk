@@ -179,6 +179,8 @@ struct RenderContext<'a> {
     account_cache: HashMap<String, Option<AccountData>>,
     decoded_account_cache: HashMap<(String, String), Option<DecodedValue>>,
     layout_mismatches: BTreeSet<String>,
+    /// Arguments and `account.field` paths whose decoded text was altered.
+    altered_text: BTreeSet<String>,
 }
 
 pub(crate) async fn render(
@@ -210,6 +212,11 @@ pub(crate) async fn render(
         account_cache: HashMap::new(),
         decoded_account_cache: HashMap::new(),
         layout_mismatches: BTreeSet::new(),
+        altered_text: data
+            .iter()
+            .filter(|(_, value)| value.has_altered_text())
+            .map(|(name, _)| name.clone())
+            .collect(),
     };
 
     let consumed = context.resolve_consumed_accounts().await?;
@@ -945,6 +952,7 @@ impl<'a> RenderContext<'a> {
             linked_account_reads,
             array_amounts,
             layout_mismatches: self.layout_mismatches.iter().cloned().collect(),
+            altered_text: self.altered_text.iter().cloned().collect(),
         })
     }
 
@@ -1164,8 +1172,13 @@ impl<'a> RenderContext<'a> {
             // The reference decodes a scalar enum field to its index and
             // treats that number like any other.
             DecodedValue::Enum { index } => ResolvedScalar::Number(*index as i128),
-            DecodedValue::PublicKey(address) | DecodedValue::String(address) => {
-                ResolvedScalar::String(address.clone())
+            DecodedValue::PublicKey(address) => ResolvedScalar::String(address.clone()),
+            DecodedValue::String { text, altered } => {
+                if *altered {
+                    self.altered_text
+                        .insert(format!("{account_name}.{field_path}"));
+                }
+                ResolvedScalar::String(text.clone())
             }
             DecodedValue::Boolean(_)
             | DecodedValue::Option(_)
@@ -1390,7 +1403,7 @@ fn raw_value(value: &DecodedValue) -> String {
         DecodedValue::Option(None) => "none".to_string(),
         DecodedValue::PublicKey(address) => address.clone(),
         DecodedValue::Enum { index } => index.to_string(),
-        DecodedValue::String(text) => text.clone(),
+        DecodedValue::String { text, .. } => text.clone(),
         DecodedValue::Array(_) | DecodedValue::Struct(_) => raw_json(value),
     }
 }
@@ -1417,7 +1430,7 @@ fn raw_json(value: &DecodedValue) -> String {
         // The pinned reference decodes scalar enums with `getEnumCodec`, so a
         // nested enum appears as its bare index.
         DecodedValue::Enum { index } => index.to_string(),
-        DecodedValue::String(text) => json_string(text),
+        DecodedValue::String { text, .. } => json_string(text),
         DecodedValue::Array(elements) => {
             let rendered = elements.iter().map(raw_json).collect::<Vec<_>>().join(",");
             format!("[{rendered}]")

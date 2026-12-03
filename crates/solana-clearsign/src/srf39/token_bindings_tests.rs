@@ -387,6 +387,154 @@ fn host_decimals_that_contradict_the_mint_leave_the_amount_raw() {
     assert_eq!(case.amount(), ("50000", Some(2), Some(MINT)));
 }
 
+#[test]
+fn mint_decimals_no_token_amount_can_use_leave_the_amount_raw() {
+    // The host knows the symbol but has no opinion on the scale.
+    let mut silent = usdc();
+    silent.decimals = None;
+    for decimals in [20, 255] {
+        let absurd = with_mint(|account| account.data[44] = decimals);
+        let case = render(RECURRING, Some(absurd), Some(silent.clone()));
+        assert_raw(&case, Some(MINT), &["token_decimals_out_of_range"]);
+    }
+    let largest = with_mint(|account| account.data[44] = 19);
+    let case = render(RECURRING, Some(largest), Some(silent));
+    assert_eq!(
+        case.amount(),
+        ("0.0000000000005", Some(19), Some(MINT)),
+        "19 decimals is the last usable scale"
+    );
+    assert_eq!(case.symbols(), vec![("USDC", true)]);
+}
+
+#[test]
+fn an_account_that_fails_an_expectation_is_not_used() {
+    // Another account type of the program: the PDA check alone still passes.
+    let other_type = with_authority(|account| account.data[0] = 7);
+    let case = render(RECURRING, Some(other_type), Some(usdc()));
+    assert_raw(&case, None, &["token_binding_expectation_failed"]);
+    assert_eq!(case.calls, vec![AUTHORITY], "the mint is never requested");
+    assert!(case
+        .rendered
+        .diagnostics
+        .iter()
+        .any(|diagnostic| diagnostic.message.contains("'discriminator'")));
+
+    let uninitialized = with_mint(|account| account.data[45] = 0);
+    let case = render(RECURRING, Some(uninitialized), Some(usdc()));
+    assert_raw(&case, Some(MINT), &["token_binding_expectation_failed"]);
+    assert!(case
+        .rendered
+        .diagnostics
+        .iter()
+        .any(|diagnostic| diagnostic.message.contains("'isInitialized'")));
+}
+
+#[test]
+fn expectations_are_validated_at_idl_load() {
+    type Edit = fn(&mut serde_json::Value);
+    let rejected: [(Edit, &str); 8] = [
+        (
+            |b| b["mint"]["expect"][0]["path"] = "nothing".into(),
+            "expect 'nothing'",
+        ),
+        (
+            |b| b["mint"]["expect"][0]["value"] = "subscriptionAuthority".into(),
+            "expect 'discriminator'",
+        ),
+        (
+            |b| b["mint"]["expect"][0]["value"] = true.into(),
+            "expect 'discriminator'",
+        ),
+        (
+            |b| b["mint"]["expect"][0]["value"] = 256.into(),
+            "expect 'discriminator'",
+        ),
+        (
+            |b| b["mint"]["expect"][0]["path"] = "tokenMint".into(),
+            "expect 'tokenMint'",
+        ),
+        (
+            |b| b["decimals"]["expect"][0]["value"] = 1.into(),
+            "expect 'isInitialized'",
+        ),
+        (
+            |b| {
+                let again = b["mint"]["expect"][0].clone();
+                b["mint"]["expect"]
+                    .as_array_mut()
+                    .expect("expect")
+                    .push(again);
+            },
+            "more than once",
+        ),
+        (
+            |b| {
+                b["mint"]["expect"] = (0..9)
+                    .map(|_| serde_json::json!({ "path": "discriminator", "value": 0 }))
+                    .collect();
+            },
+            "at most 8",
+        ),
+    ];
+    for (edit, expected) in rejected {
+        let mut root = root();
+        edit(binding(&mut root));
+        let error = load_error(&root);
+        assert!(error.contains(expected), "{expected}: {error}");
+    }
+    for value in [
+        serde_json::json!(-1),
+        serde_json::json!(0.5),
+        serde_json::json!(null),
+    ] {
+        let mut root = root();
+        binding(&mut root)["mint"]["expect"][0]["value"] = value;
+        assert!(Srf39Engine::from_json(&root.to_string()).is_err());
+    }
+    let mut unknown_key = root();
+    binding(&mut unknown_key)["mint"]["expect"][0]["typo"] = true.into();
+    assert!(load_error(&unknown_key).contains("unknown field"));
+
+    // Expectations are optional.
+    let mut without = root();
+    for source in ["mint", "decimals"] {
+        binding(&mut without)[source]
+            .as_object_mut()
+            .expect("source")
+            .remove("expect");
+    }
+    assert!(Srf39Engine::from_json(&without.to_string()).is_ok());
+}
+
+#[test]
+fn an_enum_field_is_expected_by_variant_name() {
+    use super::decode::DecodedValue;
+    use super::model::{expectation_holds, FieldExpectation, TypeNode};
+    let layout: TypeNode = serde_json::from_value(serde_json::json!({
+        "kind": "structTypeNode", "fields": [{ "kind": "structFieldTypeNode", "name": "state",
+            "type": { "kind": "enumTypeNode", "size": { "kind": "numberTypeNode", "format": "u8" },
+                "variants": [
+                    { "kind": "enumEmptyVariantTypeNode", "name": "closed" },
+                    { "kind": "enumEmptyVariantTypeNode", "name": "open" }
+                ] } }]
+    }))
+    .expect("layout");
+    let decoded =
+        DecodedValue::Struct(vec![("state".to_string(), DecodedValue::Enum { index: 1 })]);
+    let expect = |value: serde_json::Value| -> FieldExpectation {
+        serde_json::from_value(serde_json::json!({ "path": "state", "value": value }))
+            .expect("expectation")
+    };
+    assert!(expectation_holds(&layout, &decoded, &expect("open".into())));
+    assert!(!expectation_holds(
+        &layout,
+        &decoded,
+        &expect("closed".into())
+    ));
+    assert!(!expectation_holds(&layout, &decoded, &expect(1.into())));
+}
+
 fn root() -> serde_json::Value {
     let (root_json, _, _) = load_fixture("subscriptions");
     serde_json::from_str(&root_json).expect("root")

@@ -495,7 +495,244 @@
     ],
     "times": []
   },
+  "createAccountWithSeed-bomSeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "2",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 4,
+        "member": null
+      }
+    ],
+    "times": []
+  },
   "createAccountWithSeed-emptySeed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "2",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 4,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccountWithSeed-invalidUtf8Seed": {
+    "accounts": [
+      {
+        "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "New Account",
+        "linkedAccount": null,
+        "name": "newAccount"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Base Account",
+        "linkedAccount": null,
+        "name": "baseAccount"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      },
+      {
+        "argument": "space",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "2",
+        "unit": {
+          "kind": "literal",
+          "value": "bytes"
+        }
+      }
+    ],
+    "instructionName": "createAccountWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "base",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "Stake11111111111111111111111111111111111111",
+        "argument": "programAddress",
+        "element": null,
+        "fieldIndex": 4,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "createAccountWithSeed-nulSeed": {
     "accounts": [
       {
         "address": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T",

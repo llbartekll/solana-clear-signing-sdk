@@ -1552,6 +1552,120 @@ fn unsafe_decoded_text_is_escaped_flagged_and_kept_out_of_the_sentence() {
     assert!(!has_code(&plain, "unsafe_display_text"));
 }
 
+/// The pinned reference scales by whatever the mint account says, so the
+/// canonical text keeps that; the overlay refuses a scale no token can use.
+#[test]
+fn out_of_range_decimals_from_a_linked_account_are_presented_raw() {
+    let root = linked_mint_root(
+        serde_json::json!([argument("amount", amount_type(injected_scale()))]),
+        serde_json::json!({ "kind": "instructionDisplayNode", "interpolatedIntent": "Pay ${data.amount}" }),
+    );
+    for metadata in [None, Some(usdc(None, None)), Some(usdc(Some(255), None))] {
+        let absurd = render_linked_mint(&root, &[1_500_000], &[255], metadata);
+        let canonical = &absurd.canonical.fields[0].value;
+        assert!(
+            canonical.starts_with("0.000") && canonical.ends_with("15") && canonical.len() == 252,
+            "reference parity: {canonical}"
+        );
+        assert!(has_code(&absurd, "token_decimals_out_of_range"));
+        assert!(has_code(&absurd, "interpolated_intent_scale_conflict"));
+        assert_eq!(absurd.presentation.token_amounts[0].value, "1500000 (raw)");
+        assert_eq!(absurd.presentation.token_amounts[0].decimals, None);
+        assert!(absurd.presentation.annotations.is_empty());
+    }
+    let usable = render_linked_mint(&root, &[1_500_000], &[19], Some(usdc(Some(19), None)));
+    assert!(!has_code(&usable, "token_decimals_out_of_range"));
+    assert!(usable.presentation.token_amounts.is_empty());
+    assert_eq!(usable.presentation.annotations.len(), 2);
+}
+
+#[test]
+fn out_of_range_callback_decimals_leave_bound_amounts_raw() {
+    for decimals in [20, 255] {
+        let rendered = render_metadata_amount(
+            &metadata_root(),
+            9_990_000,
+            USDC,
+            &[],
+            metadata_provider(USDC, Some(decimals)),
+        );
+        assert_eq!(
+            rendered.presentation.token_amounts[0].value,
+            "9990000 (raw)"
+        );
+        assert_eq!(rendered.presentation.token_amounts[0].decimals, None);
+        assert!(has_code(&rendered, "token_decimals_out_of_range"));
+        assert!(has_code(&rendered, "amount_scale_unresolved"));
+        assert!(rendered.presentation.annotations.is_empty());
+    }
+    let usable = render_metadata_amount(
+        &metadata_root(),
+        9_990_000,
+        USDC,
+        &[],
+        metadata_provider(USDC, Some(19)),
+    );
+    assert_eq!(usable.presentation.token_amounts[0].decimals, Some(19));
+    assert!(!has_code(&usable, "token_decimals_out_of_range"));
+}
+
+/// The canonical seed is the reference's text; the warning says it is not
+/// what the bytes spell.
+#[test]
+fn text_that_differs_from_its_bytes_is_flagged() {
+    let render = |scenario: &str| {
+        let RenderOutcome::Rendered(rendered) =
+            render_scenario("system", scenario, Arc::new(MapProvider::default()))
+        else {
+            panic!("{scenario} must render");
+        };
+        rendered
+    };
+    for (scenario, seed) in [
+        ("createAccountWithSeed-nulSeed", "ab"),
+        ("createAccountWithSeed-bomSeed", "ab"),
+        ("createAccountWithSeed-invalidUtf8Seed", "\u{FFFD}ab"),
+    ] {
+        let rendered = render(scenario);
+        assert_eq!(rendered.canonical.fields[1].label, "Seed");
+        assert_eq!(rendered.canonical.fields[1].value, seed, "{scenario}");
+        let altered: Vec<_> = rendered
+            .diagnostics
+            .iter()
+            .filter(|diagnostic| diagnostic.code == "decoded_text_altered")
+            .collect();
+        assert_eq!(altered.len(), 1, "{scenario}");
+        assert!(altered[0].message.contains("'seed'"), "{scenario}");
+    }
+    for scenario in [
+        "createAccountWithSeed",
+        "createAccountWithSeed-emptySeed",
+        "createAccountWithSeed-unsafeSeed",
+    ] {
+        assert!(
+            !has_code(&render(scenario), "decoded_text_altered"),
+            "{scenario}"
+        );
+    }
+
+    // A fixed-size string is padded with NULs; only an inner NUL is a change.
+    let root = linked_mint_root(
+        serde_json::json!([argument(
+            "memo",
+            serde_json::json!({
+            "kind": "fixedSizeTypeNode", "size": 8,
+            "type": { "kind": "stringTypeNode", "encoding": "utf8" } })
+        )]),
+        serde_json::json!({ "kind": "instructionDisplayNode" }),
+    );
+    let word = |bytes: &[u8; 8]| u64::from_le_bytes(*bytes);
+    let padded = render_linked_mint(&root, &[word(b"hello\0\0\0")], &[6], None);
+    assert!(!has_code(&padded, "decoded_text_altered"));
+    let inner = render_linked_mint(&root, &[word(b"he\0lo\0\0\0")], &[6], None);
+    assert_eq!(inner.canonical.fields[0].value, "helo");
+    assert!(has_code(&inner, "decoded_text_altered"));
+}
+
 /// The upstream System and Compute Budget IDLs through the high-level client:
 /// literal scales need no token metadata, and a seed chosen by the sender is
 /// escaped like any other decoded text.

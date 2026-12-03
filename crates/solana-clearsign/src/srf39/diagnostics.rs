@@ -72,6 +72,14 @@ pub(crate) enum Srf39DiagnosticKind {
     TokenBindingAccountUndecodable { address: String },
     /// An account read for a token binding is not the PDA its fields derive.
     TokenBindingPdaMismatch { address: String },
+    /// An account read for a token binding holds another value than the
+    /// binding expects in `field`.
+    TokenBindingExpectationFailed { address: String, field: String },
+    /// A scale read at run time is larger than any token amount can use.
+    TokenDecimalsOutOfRange { address: String, decimals: u8 },
+    /// A decoded string is not the text its bytes spell: NULs or a leading
+    /// byte-order mark were dropped, or invalid UTF-8 was replaced.
+    DecodedTextAltered { source: String },
 }
 
 impl Srf39DiagnosticKind {
@@ -95,6 +103,9 @@ impl Srf39DiagnosticKind {
             Self::TokenBindingOwnerMismatch { .. } => "token_binding_owner_mismatch",
             Self::TokenBindingAccountUndecodable { .. } => "token_binding_account_undecodable",
             Self::TokenBindingPdaMismatch { .. } => "token_binding_pda_mismatch",
+            Self::TokenBindingExpectationFailed { .. } => "token_binding_expectation_failed",
+            Self::TokenDecimalsOutOfRange { .. } => "token_decimals_out_of_range",
+            Self::DecodedTextAltered { .. } => "decoded_text_altered",
         }
     }
 
@@ -173,6 +184,15 @@ impl Srf39DiagnosticKind {
             Self::TokenBindingPdaMismatch { address } => format!(
                 "Account {address}, read to resolve a token amount, is not the address its contents derive."
             ),
+            Self::TokenBindingExpectationFailed { address, field } => format!(
+                "Account {address}, read to resolve a token amount, does not hold the expected value in '{field}'."
+            ),
+            Self::TokenDecimalsOutOfRange { address, decimals } => format!(
+                "The scale of {decimals} decimals supplied for {address} is larger than a token amount can use. The amount is shown in base units (raw)."
+            ),
+            Self::DecodedTextAltered { source } => format!(
+                "The text of '{source}' differs from its bytes: NUL bytes or a byte-order mark were dropped, or invalid UTF-8 was replaced."
+            ),
         }
     }
 
@@ -247,6 +267,15 @@ mod tests {
             Srf39DiagnosticKind::TokenBindingPdaMismatch {
                 address: "a".into(),
             },
+            Srf39DiagnosticKind::TokenBindingExpectationFailed {
+                address: "a".into(),
+                field: "b".into(),
+            },
+            Srf39DiagnosticKind::TokenDecimalsOutOfRange {
+                address: "a".into(),
+                decimals: 255,
+            },
+            Srf39DiagnosticKind::DecodedTextAltered { source: "a".into() },
         ]
     }
 
@@ -274,6 +303,9 @@ mod tests {
                 "token_binding_owner_mismatch",
                 "token_binding_account_undecodable",
                 "token_binding_pda_mismatch",
+                "token_binding_expectation_failed",
+                "token_decimals_out_of_range",
+                "decoded_text_altered",
             ]
         );
         for kind in all_kinds() {

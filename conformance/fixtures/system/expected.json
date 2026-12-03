@@ -313,6 +313,108 @@
     "intent": "Create account with seed",
     "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 0.000000001 SOL"
   },
+  "createAccountWithSeed-nulSeed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "ab"
+      },
+      {
+        "label": "Funding Amount",
+        "value": "0.000000001 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "2 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account with seed",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 0.000000001 SOL"
+  },
+  "createAccountWithSeed-bomSeed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "ab"
+      },
+      {
+        "label": "Funding Amount",
+        "value": "0.000000001 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "2 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account with seed",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 0.000000001 SOL"
+  },
+  "createAccountWithSeed-invalidUtf8Seed": {
+    "fields": [
+      {
+        "label": "Base Address",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Seed",
+        "value": "�ab"
+      },
+      {
+        "label": "Funding Amount",
+        "value": "0.000000001 SOL"
+      },
+      {
+        "label": "Space",
+        "value": "2 bytes"
+      },
+      {
+        "label": "Owner Program",
+        "value": "Stake11111111111111111111111111111111111111"
+      },
+      {
+        "label": "Payer",
+        "value": "4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T"
+      },
+      {
+        "label": "New Account",
+        "value": "7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V"
+      }
+    ],
+    "intent": "Create account with seed",
+    "interpolatedIntent": "Create account 7TzvZ2bEZ1wrLLbWxvQbPGqwtNXpsbsMDjxHSm2hfB7V with 0.000000001 SOL"
+  },
   "createAccountWithSeed-seedBeyondData": null,
   "createAccountWithSeed-seedLengthMax": null,
   "advanceNonceAccount": {

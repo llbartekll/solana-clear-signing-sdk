@@ -64,9 +64,13 @@ pub(crate) enum DecodedValue {
     Enum {
         index: usize,
     },
-    /// A fixed-size UTF-8 string after the reference's decoding: lossy,
-    /// leading BOM dropped, every NUL removed.
-    String(String),
+    /// A UTF-8 string after the reference's decoding: lossy, leading BOM
+    /// dropped, every NUL removed. `altered` records that any of those
+    /// happened, so the text is not what the bytes spell.
+    String {
+        text: String,
+        altered: bool,
+    },
     Array(Vec<DecodedValue>),
     /// Struct fields in IDL declaration order, which the reference preserves
     /// when it renders a struct as JSON.
@@ -83,6 +87,19 @@ impl DecodedValue {
             .iter()
             .find(|(field_name, _)| field_name == name)
             .map(|(_, value)| value)
+    }
+}
+
+impl DecodedValue {
+    /// Whether any string in this value was changed by decoding.
+    pub(crate) fn has_altered_text(&self) -> bool {
+        match self {
+            Self::String { altered, .. } => *altered,
+            Self::Option(Some(value)) => value.has_altered_text(),
+            Self::Array(items) => items.iter().any(Self::has_altered_text),
+            Self::Struct(fields) => fields.iter().any(|(_, value)| value.has_altered_text()),
+            _ => false,
+        }
     }
 }
 
@@ -205,7 +222,7 @@ fn decode_type(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<Deco
             (index < variants.len()).then_some(DecodedValue::Enum { index })
         }
         TypeNode::FixedSize { size, ty } => match ty.as_ref() {
-            TypeNode::String { .. } => decode_fixed_utf8(*size, bytes, cursor),
+            TypeNode::String { .. } => decode_utf8(*size, true, bytes, cursor),
             // Validation admits only strings inside a fixed-size wrapper.
             _ => None,
         },
@@ -214,7 +231,7 @@ fn decode_type(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<Deco
                 // A length that does not fit the remaining bytes is a decode
                 // miss; nothing is allocated before the span is checked.
                 let size = usize::try_from(decode_number(prefix, bytes, cursor)?.value).ok()?;
-                decode_fixed_utf8(size, bytes, cursor)
+                decode_utf8(size, false, bytes, cursor)
             }
             // Validation admits only strings inside a size prefix.
             _ => None,
@@ -240,16 +257,37 @@ fn decode_type(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<Deco
 /// prefix yields the same span from a decoded length): exactly
 /// `size` bytes, a WHATWG `TextDecoder` (one leading BOM consumed, invalid
 /// sequences replaced by U+FFFD per maximal subpart), then every NUL removed.
-fn decode_fixed_utf8(size: usize, bytes: &[u8], cursor: &mut usize) -> Option<DecodedValue> {
+///
+/// `padded` marks a fixed-size string, whose trailing NULs are padding. Every
+/// other difference between the bytes and the text is recorded as `altered`:
+/// an inner NUL (or any NUL of a length-prefixed string), a dropped mark, a
+/// replaced invalid sequence. The text itself stays the reference's.
+fn decode_utf8(
+    size: usize,
+    padded: bool,
+    bytes: &[u8],
+    cursor: &mut usize,
+) -> Option<DecodedValue> {
     let end = cursor.checked_add(size)?;
     let slice = bytes.get(*cursor..end)?;
     *cursor = end;
-    let slice = slice.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(slice);
-    let text: String = String::from_utf8_lossy(slice)
+    let unmarked = slice.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(slice);
+    let text: String = String::from_utf8_lossy(unmarked)
         .chars()
         .filter(|character| *character != '\0')
         .collect();
-    Some(DecodedValue::String(text))
+    let written = if padded {
+        let end = slice
+            .iter()
+            .rposition(|byte| *byte != 0)
+            .map_or(0, |last| last + 1);
+        &slice[..end]
+    } else {
+        slice
+    };
+    // Lossless decoding returns exactly the bytes that were written.
+    let altered = text.as_bytes() != written;
+    Some(DecodedValue::String { text, altered })
 }
 
 fn decode_number(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<DecodedNumber> {
@@ -415,19 +453,25 @@ mod tests {
                 encoding: "utf8".to_string(),
             }),
         };
-        let cases: [(&[u8], &str); 6] = [
-            (b"\xEF\xBB\xBFab\0\0\0", "ab"),
-            (b"a\0b\0\0\0\0\0", "ab"),
-            (b"\xFF\xC3a\0\0\0\0\0", "\u{FFFD}\u{FFFD}a"),
-            (b"\xF0\x9F\x98\0a\0\0\0", "\u{FFFD}a"),
-            (b"\xEF\xBB\xBF\xEF\xBB\xBFa\0", "\u{FEFF}a"),
-            (b"\0\0\0\0\0\0\0\0", ""),
+        // Trailing NULs are padding; every other change is recorded.
+        let cases: [(&[u8], &str, bool); 8] = [
+            (b"\xEF\xBB\xBFab\0\0\0", "ab", true),
+            (b"a\0b\0\0\0\0\0", "ab", true),
+            (b"\xFF\xC3a\0\0\0\0\0", "\u{FFFD}\u{FFFD}a", true),
+            (b"\xF0\x9F\x98\0a\0\0\0", "\u{FFFD}a", true),
+            (b"\xEF\xBB\xBF\xEF\xBB\xBFa\0", "\u{FEFF}a", true),
+            (b"\0\0\0\0\0\0\0\0", "", false),
+            (b"ab\0\0\0\0\0\0", "ab", false),
+            (b"\xEF\xBF\xBDa\0\0\0\0", "\u{FFFD}a", false),
         ];
-        for (bytes, expected) in cases {
+        for (bytes, expected, altered) in cases {
             let mut cursor = 0;
             assert_eq!(
                 decode_type(&ty, bytes, &mut cursor),
-                Some(DecodedValue::String(expected.to_string())),
+                Some(DecodedValue::String {
+                    text: expected.to_string(),
+                    altered
+                }),
                 "{bytes:?}"
             );
             assert_eq!(cursor, 8);
@@ -447,13 +491,34 @@ mod tests {
         let mut cursor = 0;
         assert_eq!(
             decode_type(&string("u64"), b"\x03\0\0\0\0\0\0\0abcd", &mut cursor),
-            Some(DecodedValue::String("abc".to_string()))
+            Some(DecodedValue::String {
+                text: "abc".to_string(),
+                altered: false
+            })
         );
+        // A length-prefixed string has no padding: every NUL is a change.
+        for bytes in [
+            &b"\x03\0\0\0a\0b"[..],
+            b"\x02\0\0\0a\0",
+            b"\x04\0\0\0\xEF\xBB\xBFa",
+        ] {
+            let mut cursor = 0;
+            assert!(
+                matches!(
+                    decode_type(&string("u32"), bytes, &mut cursor),
+                    Some(DecodedValue::String { altered: true, .. })
+                ),
+                "{bytes:?}"
+            );
+        }
         assert_eq!(cursor, 11);
         let mut cursor = 0;
         assert_eq!(
             decode_type(&string("u32"), b"\0\0\0\0", &mut cursor),
-            Some(DecodedValue::String(String::new()))
+            Some(DecodedValue::String {
+                text: String::new(),
+                altered: false
+            })
         );
         assert_eq!(cursor, 4);
         // Lengths past the data, including ones that overflow the cursor.

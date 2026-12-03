@@ -528,7 +528,96 @@ pub(crate) enum TokenMintReference {
         account_link: AccountLinkNode,
         path: String,
         pda: Option<PdaCheck>,
+        /// Field values the account must hold before its mint is followed.
+        #[serde(default)]
+        expect: Vec<FieldExpectation>,
     },
+}
+
+/// A top-level field of a decoded account and the value it must hold.
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct FieldExpectation {
+    pub path: String,
+    pub value: ExpectedValue,
+}
+
+/// `true`/`false` for a boolean field, a non-negative integer for a number
+/// field, a variant name for a scalar enum field.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+#[serde(untagged)]
+pub(crate) enum ExpectedValue {
+    Boolean(bool),
+    Number(u64),
+    Variant(String),
+}
+
+/// Expectations per account source.
+pub(crate) const MAX_FIELD_EXPECTATIONS: usize = 8;
+
+/// Load-time check that every expectation names a top-level field whose type
+/// can hold the expected value.
+fn validate_expectations(layout: &TypeNode, expect: &[FieldExpectation]) -> Result<(), String> {
+    if expect.len() > MAX_FIELD_EXPECTATIONS {
+        return Err(format!(
+            "at most {MAX_FIELD_EXPECTATIONS} expect entries are allowed per account"
+        ));
+    }
+    let mut paths = HashSet::new();
+    for expectation in expect {
+        let name = &expectation.path;
+        if !paths.insert(name) {
+            return Err(format!("expect names field '{name}' more than once"));
+        }
+        let fits = match (top_level_field(layout, name), &expectation.value) {
+            (Some(TypeNode::Boolean { .. }), ExpectedValue::Boolean(_)) => true,
+            (Some(TypeNode::Number { format, .. }), ExpectedValue::Number(value)) => {
+                match format.as_str() {
+                    "u8" => u8::try_from(*value).is_ok(),
+                    "u32" => u32::try_from(*value).is_ok(),
+                    "u64" => true,
+                    "i64" => i64::try_from(*value).is_ok(),
+                    _ => false,
+                }
+            }
+            (Some(TypeNode::Enum { variants, .. }), ExpectedValue::Variant(variant)) => {
+                variants.iter().any(|candidate| candidate.name == *variant)
+            }
+            _ => false,
+        };
+        if !fits {
+            return Err(format!(
+                "expect '{name}' must name a top-level boolean, number or enum field and a value of that type"
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// Whether a decoded account holds the expected value. `layout` is the struct
+/// the account was decoded with.
+pub(crate) fn expectation_holds(
+    layout: &TypeNode,
+    decoded: &super::decode::DecodedValue,
+    expectation: &FieldExpectation,
+) -> bool {
+    use super::decode::DecodedValue;
+    match (decoded.field(&expectation.path), &expectation.value) {
+        (Some(DecodedValue::Boolean(actual)), ExpectedValue::Boolean(expected)) => {
+            actual == expected
+        }
+        (Some(DecodedValue::Number(actual)), ExpectedValue::Number(expected)) => {
+            actual.value == i128::from(*expected)
+        }
+        (Some(DecodedValue::Enum { index }), ExpectedValue::Variant(expected)) => {
+            matches!(
+                top_level_field(layout, &expectation.path),
+                Some(TypeNode::Enum { variants, .. })
+                    if variants.get(*index).is_some_and(|variant| variant.name == *expected)
+            )
+        }
+        _ => false,
+    }
 }
 
 /// Requires the account's address to be the PDA its `accountNode` links to,
@@ -550,6 +639,9 @@ pub(crate) enum TokenDecimalsReference {
         path: String,
         #[serde(default)]
         owners: Vec<String>,
+        /// Field values the mint account must hold before its decimals count.
+        #[serde(default)]
+        expect: Vec<FieldExpectation>,
     },
 }
 
@@ -1239,6 +1331,7 @@ fn validate_token_amounts(
                 account_link,
                 path: field,
                 pda,
+                expect,
             } => {
                 account_field_bindings += 1;
                 if account_field_bindings > MAX_ACCOUNT_FIELD_BINDINGS {
@@ -1265,6 +1358,7 @@ fn validate_token_amounts(
                         "the mint path must be a top-level public-key field",
                     ));
                 }
+                validate_expectations(&layout.data, expect).map_err(|reason| invalid(&reason))?;
                 if let Some(check) = pda {
                     let seeds = super::pda::seeds(linked_program, layout)
                         .map_err(|reason| invalid(&reason))?;
@@ -1295,6 +1389,7 @@ fn validate_token_amounts(
             account_link,
             path: field,
             owners,
+            expect,
         }) = &binding.decimals
         {
             let (_, layout) = resolve_binding_link(root, program, account_link)
@@ -1307,6 +1402,7 @@ fn validate_token_amounts(
                     "the decimals path must be a top-level number field",
                 ));
             }
+            validate_expectations(&layout.data, expect).map_err(|reason| invalid(&reason))?;
             if owners.iter().any(|owner| !is_public_key(owner)) {
                 return Err(invalid("owners must be base58 32-byte addresses"));
             }

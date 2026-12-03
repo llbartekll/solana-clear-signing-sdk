@@ -11,7 +11,7 @@ use super::hints::{AmountHint, DecimalsSource, InstructionDisplayHints, TokenHin
 use super::presentation::{
     cached_metadata, metadata_conflict, raw_text, rendered_unit, symbol_is_acceptable,
     AnnotationKind, FieldAnnotation, PresentationMetadataProvider, PresentedTokenAmount,
-    TokenMetadata,
+    TokenMetadata, MAX_TOKEN_DECIMALS,
 };
 use super::token_bindings::{BindingResolution, MintAccountRead};
 
@@ -85,6 +85,14 @@ pub(crate) async fn present(
                 unresolved(amount, diagnostics);
                 return result;
             }
+            if let Some(decimals) = metadata
+                .decimals
+                .filter(|value| *value > MAX_TOKEN_DECIMALS)
+            {
+                out_of_range(address, decimals, diagnostics);
+                unresolved(amount, diagnostics);
+                return result;
+            }
             (metadata.decimals, Some(metadata))
         }
     };
@@ -143,6 +151,10 @@ fn on_chain_decimals(
     diagnostics: &mut Vec<FormatDiagnostic>,
 ) -> Option<u8> {
     let decimals = read.decimals?;
+    if decimals > MAX_TOKEN_DECIMALS {
+        out_of_range(address, decimals, diagnostics);
+        return None;
+    }
     let idl_scale = match &amount.decimals {
         DecimalsSource::ImplicitZero => Some(0),
         DecimalsSource::Literal { value } => Some(*value),
@@ -223,6 +235,16 @@ fn identity_is_usable(
         return false;
     }
     true
+}
+
+fn out_of_range(address: &str, decimals: u8, diagnostics: &mut Vec<FormatDiagnostic>) {
+    diagnostics.push(
+        Srf39DiagnosticKind::TokenDecimalsOutOfRange {
+            address: address.to_string(),
+            decimals,
+        }
+        .diagnostic(),
+    );
 }
 
 fn unresolved(amount: &AmountHint, diagnostics: &mut Vec<FormatDiagnostic>) {

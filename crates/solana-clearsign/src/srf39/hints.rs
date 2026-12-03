@@ -51,6 +51,10 @@ pub struct InstructionDisplayHints {
     /// Addresses whose bytes contradict the linked layout's size discriminator.
     #[serde(skip)]
     pub(crate) layout_mismatches: Vec<String>,
+    /// Arguments (and `account.field` paths) whose decoded text is not what
+    /// their bytes spell, sorted.
+    #[serde(skip)]
+    pub(crate) altered_text: Vec<String>,
 }
 
 /// How one amount argument was presented and where its inputs came from.

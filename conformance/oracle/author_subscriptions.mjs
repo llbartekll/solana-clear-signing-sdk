@@ -298,7 +298,7 @@ function decorate(root, displaySpec) {
  */
 function assertAccountFieldBinding(root, instruction, binding) {
     const { mint, decimals } = binding;
-    assert.deepEqual(Object.keys(mint).sort(), ['account', 'accountLink', 'path', 'pda', 'source']);
+    assert.deepEqual(Object.keys(mint).sort(), ['account', 'accountLink', 'expect', 'path', 'pda', 'source']);
     assert.ok(instruction.accounts.some(account => account.name === mint.account), 'unknown binding account');
     assert.equal(mint.accountLink.kind, 'accountLinkNode');
     assert.equal(mint.accountLink.program, undefined, 'the intermediate account belongs to this program');
@@ -315,7 +315,15 @@ function assertAccountFieldBinding(root, instruction, binding) {
             assert.ok(fields.has(seed.name), `PDA seed ${seed.name} must be a field of the account`);
         }
     }
-    assert.deepEqual(Object.keys(decimals).sort(), ['accountLink', 'owners', 'path', 'source']);
+    // The account's first byte must be the tag the program writes for this
+    // account type; the upstream IDL lists the tags in `accountDiscriminator`.
+    const tags = root.program.definedTypes.find(type => type.name === 'accountDiscriminator');
+    const tag = tags?.type.variants.find(variant => variant.name === layout.name);
+    assert.ok(tag && Number.isInteger(tag.discriminator), 'the upstream IDL must tag the binding account');
+    assert.equal(fields.get('discriminator')?.format, 'u8');
+    assert.deepEqual(mint.expect, [{ path: 'discriminator', value: tag.discriminator }]);
+    assert.deepEqual(Object.keys(decimals).sort(), ['accountLink', 'expect', 'owners', 'path', 'source']);
+    assert.deepEqual(decimals.expect, [{ path: 'isInitialized', value: true }]);
     assert.equal(decimals.source, 'mintAccount');
     assert.deepEqual(decimals.accountLink, {
         kind: 'accountLinkNode', name: 'mint', program: { kind: 'programLinkNode', name: 'token' },

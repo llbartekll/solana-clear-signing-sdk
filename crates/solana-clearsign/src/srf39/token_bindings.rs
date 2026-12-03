@@ -15,8 +15,8 @@ use super::diagnostics::{FormatDiagnostic, Srf39DiagnosticKind};
 use super::display::fetch_cached;
 use super::hints::{InstructionDisplayHints, LinkedAccountRead, LinkedAccountStatus};
 use super::model::{
-    fixed_size, DiscriminatorNode, InstructionNode, LoadedSrf39Idl, PdaCheck, ProgramNode,
-    TokenDecimalsReference, TokenMintReference,
+    expectation_holds, fixed_size, DiscriminatorNode, FieldExpectation, InstructionNode,
+    LoadedSrf39Idl, PdaCheck, ProgramNode, TokenDecimalsReference, TokenMintReference, TypeNode,
 };
 use super::pda;
 
@@ -98,11 +98,13 @@ pub(crate) async fn resolve(
                 account_link,
                 path,
                 pda,
+                expect,
             } => {
                 let link = Link {
                     account_link,
                     path,
                     pda: pda.as_ref(),
+                    expect,
                 };
                 match context.account_addresses.get(account) {
                     Some(address) => {
@@ -117,6 +119,7 @@ pub(crate) async fn resolve(
             account_link,
             path,
             owners,
+            expect,
         }) = &binding.decimals
         {
             let mut read = MintAccountRead::default();
@@ -125,6 +128,7 @@ pub(crate) async fn resolve(
                     account_link,
                     path,
                     owners,
+                    expect,
                 };
                 read_decimals(
                     &context,
@@ -154,12 +158,33 @@ struct Link<'a> {
     account_link: &'a super::model::AccountLinkNode,
     path: &'a str,
     pda: Option<&'a PdaCheck>,
+    expect: &'a [FieldExpectation],
 }
 
 struct DecimalsSource<'a> {
     account_link: &'a super::model::AccountLinkNode,
     path: &'a str,
     owners: &'a [String],
+    expect: &'a [FieldExpectation],
+}
+
+/// The first expectation the decoded account does not meet, as a diagnostic.
+fn failed_expectation(
+    address: &str,
+    layout: &TypeNode,
+    decoded: &DecodedValue,
+    expect: &[FieldExpectation],
+) -> Option<FormatDiagnostic> {
+    let failed = expect
+        .iter()
+        .find(|expectation| !expectation_holds(layout, decoded, expectation))?;
+    Some(
+        Srf39DiagnosticKind::TokenBindingExpectationFailed {
+            address: address.to_string(),
+            field: failed.path.clone(),
+        }
+        .diagnostic(),
+    )
 }
 
 async fn fetch(
@@ -230,6 +255,12 @@ async fn read_mint_field(
             .push(Srf39DiagnosticKind::TokenBindingAccountUndecodable { address }.diagnostic());
         return None;
     };
+    // A failed expectation means this is not the account the binding
+    // describes, so the mint it names is never requested.
+    if let Some(diagnostic) = failed_expectation(&address, &layout.data, &decoded, link.expect) {
+        diagnostics.push(diagnostic);
+        return None;
+    }
     if let Some(check) = link.pda {
         let derived = pda::seeds(program, layout)
             .is_ok_and(|seeds| pda::matches(&address, program, &seeds, &decoded, &check.bump));
@@ -284,6 +315,10 @@ async fn read_decimals(
             .push(Srf39DiagnosticKind::TokenBindingAccountUndecodable { address }.diagnostic());
         return;
     };
+    if let Some(diagnostic) = failed_expectation(&address, &layout.data, &decoded, source.expect) {
+        diagnostics.push(diagnostic);
+        return;
+    }
     if !sizes_match(&layout.discriminators, account.data.len()) {
         diagnostics.push(Srf39DiagnosticKind::LinkedAccountLayoutMismatch { address }.diagnostic());
         read.layout_mismatch = true;

@@ -5,7 +5,7 @@
     {
       "programId": "De1egAFMkMWZSN5rYXRj9CAdheBamobVNubTsi9avR44",
       "file": "subscriptions-root.json",
-      "sha256": "5ab6ffa3ad679b5b593bbea74d3e628b28fc87612e9e473d73094b41ae6f9f14",
+      "sha256": "f354d79f9c832602dcc04ebeecf56b3922c1b64b61cd0d766ac942dc6e55abee",
       "version": "0.1.0",
       "reference": "https://github.com/solana-program/subscriptions/blob/594316da4fd2b7d998f2c2086b3cc6741aba0508/idl/subscriptions.json"
     }

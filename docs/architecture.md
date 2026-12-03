@@ -223,13 +223,20 @@ partially rendered instructions.
 Token bindings that read accounts are stricter than the strict engine, because
 nothing in the reference vouches for them. The intermediate account must be
 owned by the program whose layout decodes it and have exactly that layout's
-size. When the binding asks for it, the address must also be the PDA that the
+size. The binding may list field values the account must hold (`expect`), such
+as its account-type tag; a mismatch stops the read before the mint is
+requested. When the binding asks for it, the address must also be the PDA that the
 account's own fields derive (SHA-256 over the declared seeds, the stored bump
 and the program id), so a provider cannot substitute another mint without
 changing the address the user is signing. The check does not test that the
 address is off the curve. The mint account must be owned by a program the
-binding lists; its decimals are still whatever the provider returned, checked
-against host metadata when there is any. A mint with an unexpected size
+binding lists and satisfy the binding's `expect` entries (Subscriptions
+requires `isInitialized`); its decimals are still whatever the provider
+returned, checked against host metadata when there is any and refused above 19,
+the largest scale at which a `u64` amount can still reach one whole token. The
+same limit applies to host-supplied decimals and, in the overlay only, to a
+scale the strict renderer read from a linked account: the canonical value there
+stays the reference's. A mint with an unexpected size
 (Token-2022 extensions, for example) is used only when host metadata confirms
 its decimals. Accounts are read at render time: an authority created earlier in
 the same transaction does not exist yet, so its delegation stays raw.
@@ -246,7 +253,12 @@ Strings decoded from instruction or account bytes are attacker-controlled. The
 canonical field keeps the reference's exact text (which drops NUL bytes), so it
 may contain newlines, bidi controls or invisible characters. Such a field is
 reported as `unsafe_display_text` with an escaped form in the overlay, and a
-sentence that would include such text is withheld. Host-supplied token names,
+sentence that would include such text is withheld. Decoding itself can also
+change the text: NUL bytes and a leading byte-order mark disappear and invalid
+UTF-8 becomes U+FFFD, so a seed of `a\0b` is displayed as `ab`. The canonical
+text stays the reference's, and `decoded_text_altered` names the argument (or
+`account.field`) whose text is not what its bytes spell. The trailing NULs that
+pad a fixed-size string are not reported. Host-supplied token names,
 labels and label sources with such characters, over 128 characters, or (labels)
 reading as another address are dropped with a diagnostic.
 
