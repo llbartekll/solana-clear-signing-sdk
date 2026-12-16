@@ -316,3 +316,40 @@ fn any_node_kind_is_accepted_in_inert_positions_only() {
         json!({ "kind": "payerValueNode" });
     assert!(load(&idl).is_err());
 }
+
+#[test]
+fn instruction_plugins_are_accepted_with_opaque_payloads() {
+    let mut idl = root(vec![], instruction(vec![]));
+    idl["program"]["instructions"][0]["plugins"] = json!([
+        { "kind": "pluginNode", "name": "srfc41.valueFlow", "payload": {
+            "version": 2,
+            "inputs": [{ "kind": "valueFlowPortNode", "account": "source" }],
+            "outputs": []
+        } },
+        { "kind": "pluginNode", "name": "noPayload" }
+    ]);
+    load(&idl).expect("plugin payloads are opaque");
+
+    idl["program"]["instructions"][0]["plugins"][1] = json!({ "kind": "valueFlowPortNode" });
+    assert_eq!(
+        load(&idl).expect_err("only plugin nodes belong in plugins"),
+        Srf39IdlError::UnsupportedIdlNode {
+            path: "$.program.instructions[0].plugins[1]".to_string(),
+            kind: "valueFlowPortNode".to_string(),
+        }
+    );
+}
+
+#[test]
+fn plugin_nodes_are_refused_in_modelled_positions() {
+    let plugin = json!({ "kind": "pluginNode", "name": "p", "payload": {} });
+    load(&root(
+        vec![],
+        instruction(vec![argument("value", plugin.clone())]),
+    ))
+    .expect_err("a plugin is not a type");
+
+    let mut idl = root(vec![], instruction(vec![]));
+    idl["program"]["instructions"][0]["display"] = plugin;
+    load(&idl).expect_err("a plugin is not a display");
+}

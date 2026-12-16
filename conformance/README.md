@@ -16,7 +16,8 @@ Synthetic fixture sets (one node or concern each):
 - `transfer-checked`: minimal linked-account and online/offline example;
 - `struct-argument`: unflattened struct arguments as declaration-ordered JSON,
   `bigint` quoting, option shapes, and the reference `titleCase`;
-- `inert-nodes`: PDA, error, and account-default nodes the display ignores;
+- `inert-nodes`: PDA, error, account-default, byte-delta and plugin nodes the
+  display ignores;
 - `defined-types`: `definedTypeLinkNode` inlining, including a link into an
   additional program's defined type;
 - `signed-numbers`: `i64` arguments, scaling, and `i64` account fields;

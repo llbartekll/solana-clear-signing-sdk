@@ -50,6 +50,7 @@ const SUPPORTED_KINDS: &[&str] = &[
     "numberTypeNode",
     "numberValueNode",
     "optionTypeNode",
+    "pluginNode",
     "programLinkNode",
     "programNode",
     "providedNode",
@@ -66,13 +67,16 @@ const SUPPORTED_KINDS: &[&str] = &[
 
 /// `(enclosing node kind, key)` pairs whose subtree the reference display
 /// runtime never consults (PDA derivation, program errors, client-side account
-/// defaults, account-size deltas). The engine keeps these opaque, so any node kind may appear there.
+/// defaults, account-size deltas, plugin payloads). The engine keeps these
+/// opaque, so any node kind may appear there. Only a plugin's `payload` is
+/// inert, so another node kind listed in `plugins` is still rejected.
 const INERT_POSITIONS: &[(&str, &str)] = &[
     ("programNode", "errors"),
     ("programNode", "pdas"),
     ("accountNode", "pda"),
     ("instructionAccountNode", "defaultValue"),
     ("instructionNode", "byteDeltas"),
+    ("pluginNode", "payload"),
 ];
 
 #[derive(Debug, Clone)]

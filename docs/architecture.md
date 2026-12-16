@@ -116,6 +116,11 @@ being silently reinterpreted; inside a defined type the path is that of the
 definition. A document that does not have the expected JSON shape (for example,
 a missing required key) fails with the deserializer's message, without a path.
 
+Instruction `plugins` load, but the SDK does not read them: a `pluginNode`
+payload is opaque and never changes the rendered output. This includes the
+draft sRFC 41 value-flow plugin. Its merge and hide rules are not applied and
+its payload is not validated, so each instruction still renders on its own.
+
 Additional implementation constraints: `ticksPerSecond` must be a positive
 integer when present; enum discriminators must equal variant indexes; strings
 must have a fixed-size or size-prefix wrapper; fixed array counts must be

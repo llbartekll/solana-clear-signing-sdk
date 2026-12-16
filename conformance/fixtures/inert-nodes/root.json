@@ -225,6 +225,34 @@
             },
             "withHeader": true
           }
+        ],
+        "plugins": [
+          {
+            "kind": "pluginNode",
+            "name": "srfc41.valueFlow",
+            "payload": {
+              "version": 2,
+              "inputs": [
+                {
+                  "kind": "valueFlowPortNode",
+                  "valueKind": "splToken",
+                  "account": "owner",
+                  "amount": {
+                    "kind": "argumentAmountNode",
+                    "argument": "amount"
+                  },
+                  "token": {
+                    "kind": "accountMintTokenNode"
+                  }
+                }
+              ],
+              "outputs": []
+            }
+          },
+          {
+            "kind": "pluginNode",
+            "name": "withoutPayload"
+          }
         ]
       }
     ]
