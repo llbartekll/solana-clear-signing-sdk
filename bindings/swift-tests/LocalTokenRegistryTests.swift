@@ -27,6 +27,21 @@ final class LocalTokenRegistryTests: XCTestCase {
         XCTAssertEqual(label, SolanaAddressLabel(label: "SPL Token Program", source: "app-curated"))
     }
 
+    func testHostPresentationDetailsSurviveRegistryLookup() async throws {
+        let json = Self.registryJSON.replacingOccurrences(
+            of: #""symbol": "USDC""#,
+            with: #""symbol": "USDC", "isVerified": true, "iconURL": "https://example.org/usdc.png""#
+        )
+        let registry = try LocalTokenRegistry(data: Data(json.utf8))
+        let known = await registry.tokenMetadata(for: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v")
+        XCTAssertEqual(known?.iconURL?.absoluteString, "https://example.org/usdc.png")
+        XCTAssertEqual(known?.isVerified, true)
+        let other = await registry.tokenMetadata(for: "PAWSxhjTWVhgKmdoF1HbmSQjbPgu4uYCpZHYb4Nvttf")
+        XCTAssertNil(other?.iconURL)
+        XCTAssertNil(other?.isVerified)
+        XCTAssertEqual(SolanaTokenMetadata(symbol: "TEST", isVerified: false).isVerified, false)
+    }
+
     func testRejectsDuplicateMint() {
         let json = Self.registryJSON.replacingOccurrences(
             of: "\"PAWSxhjTWVhgKmdoF1HbmSQjbPgu4uYCpZHYb4Nvttf\"",

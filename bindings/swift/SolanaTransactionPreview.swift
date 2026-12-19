@@ -157,6 +157,22 @@ public struct SolanaTransactionPreview: Sendable, Equatable {
     public let requiredAccounts: [String]
     public let missingAccounts: [String]
 
+    /// Mints explicitly bound to amounts or transfers. Hosts can batch a
+    /// metadata lookup without sending unrelated accounts to a token service.
+    /// Supplemental swap routes can expose additional mints.
+    public var tokenMints: Set<String> {
+        var mints = Set<String>()
+        for case let .rendered(step) in instructions {
+            mints.formUnion(step.tokenMints)
+        }
+        for intent in summary?.intents ?? [] {
+            for port in intent.inputs + intent.outputs where port.valueKind == .splToken {
+                if let mint = port.mint { mints.insert(mint) }
+            }
+        }
+        return mints
+    }
+
     public var unsupportedIndices: [Int] {
         instructions.indices.filter { if case .unsupported = instructions[$0] { return true }; return false }
     }

@@ -16,17 +16,26 @@ public struct SolanaTokenMetadata: Sendable, Equatable {
     public let decimals: UInt8?
     /// Cross-checks the fetched owner or the program required by a checked instruction.
     public let tokenProgram: String?
+    /// Presentation hints for the wallet. The SDK never loads the URL.
+    public let iconURL: URL?
+    /// Host assertion about the mint only. nil means the status is unknown.
+    /// Neither the token account nor the transaction is authenticated by it.
+    public let isVerified: Bool?
 
     public init(
         symbol: String,
         name: String? = nil,
         decimals: UInt8? = nil,
-        tokenProgram: String? = nil
+        tokenProgram: String? = nil,
+        iconURL: URL? = nil,
+        isVerified: Bool? = nil
     ) {
         self.symbol = symbol
         self.name = name
         self.decimals = decimals
         self.tokenProgram = tokenProgram
+        self.iconURL = iconURL
+        self.isVerified = isVerified
     }
 }
 
@@ -97,7 +106,9 @@ public final class LocalTokenRegistry: SolanaPresentationMetadataProvider, Senda
                 symbol: token.symbol,
                 name: token.name,
                 decimals: token.decimals,
-                tokenProgram: token.tokenProgram
+                tokenProgram: token.tokenProgram,
+                iconURL: token.iconURL,
+                isVerified: token.isVerified
             )
         }
         var labels: [String: SolanaAddressLabel] = [:]
@@ -141,6 +152,8 @@ public final class LocalTokenRegistry: SolanaPresentationMetadataProvider, Senda
         let name: String?
         let decimals: UInt8?
         let tokenProgram: String?
+        let iconURL: URL?
+        let isVerified: Bool?
     }
 
     private struct Label: Decodable {

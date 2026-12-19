@@ -39,6 +39,7 @@ final class TransactionPreviewTests: XCTestCase {
         let summary = try XCTUnwrap(result.summary)
         XCTAssertEqual(result.inputs, instructions)
         XCTAssertEqual(result.instructions.count, 3)
+        XCTAssertTrue(result.tokenMints.isEmpty)
         XCTAssertEqual(summary.intents.map(\.instructionIndices), [[0], [1,2]])
         let intent = summary.intents[1]
         XCTAssertEqual(intent.inputs.first?.account, sender)
@@ -117,6 +118,8 @@ final class TransactionPreviewTests: XCTestCase {
         guard case let .rendered(first) = preview.instructions[0],
               case let .rendered(second) = preview.instructions[1] else { return XCTFail("No transfer") }
         let details = try XCTUnwrap(first.transfer)
+        XCTAssertEqual(first.tokenMints, [details.mint])
+        XCTAssertEqual(preview.tokenMints, [details.mint])
         XCTAssertEqual(first.diagnostics.filter { $0.code == "token_metadata_not_found" }.count, 1)
         XCTAssertEqual(details.fee, 7_500)
         XCTAssertFalse(details.feeIsEstimate)

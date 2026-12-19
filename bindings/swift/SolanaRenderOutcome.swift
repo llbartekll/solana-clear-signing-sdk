@@ -24,6 +24,16 @@ public struct SolanaRenderedInstruction: Sendable, Equatable {
     /// Omitted if a scale, unsafe text or diagnostic contradicts the sentence.
     public let reliableSentence: String?
     public let transfer: SolanaTokenTransfer?
+
+    /// Mint addresses explicitly linked to this instruction's token amounts.
+    /// No inference from account positions, names, ticker symbols or labels.
+    public var tokenMints: Set<String> {
+        var mints = Set(hints.amounts.compactMap { $0.token?.mint })
+        mints.formUnion(presentation.tokenAmounts.compactMap(\.mint))
+        if let transfer { mints.insert(transfer.mint) }
+        return mints
+    }
+
     /// In emission order. Branch on `code`, never on `message`.
     public let diagnostics: [SolanaDiagnostic]
 }
