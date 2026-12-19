@@ -218,12 +218,25 @@ account addresses as keys:
 }
 ```
 
-A custom presentation provider can use a cache or RPC-backed lookup instead.
-Return `SolanaTokenMetadata(symbol:name:decimals:tokenProgram:)` for known
-mints, `SolanaAddressLabel(label:source:)` for local names, or `nil` when unknown.
-Metadata and aliases do not attest to a token issuer or address ownership.
-A `tokenMint` annotation only says that the provider knows the address as a mint;
-`tokenAmount` alone ties a token to an amount.
+A wallet can supply its own provider. Return a
+`SolanaTokenMetadata` for known mints, a `SolanaAddressLabel` for local
+names, or `nil` for an unknown address. Both the Swift initializer and JSON
+registry accept optional `iconURL` and `isVerified` fields. A missing status
+means unknown. These two fields stay in the host's Swift metadata. The SDK
+does not fetch icons or impose a trust policy on the host.
+
+For a network-backed registry, resolve the transaction locally first. Collect
+`preview.tokenMints` from the explicit bindings and value-flow ports. Add
+the resolved input and output mints from `preview.jupiterRoutes(accounts:)`
+when reviewing swaps. Batch only those mints in the wallet. Supply the
+resulting immutable metadata provider to the client and reuse the original
+account snapshot and preview options. Display icons and verification from
+that same map. See the [demo's policy](jupiter.md#token-identity).
+
+The SDK may ask the provider whether an arbitrary account is a known mint.
+Avoid issuing HTTP requests inside the callback. A `tokenMint` annotation
+identifies a mint. Only `tokenAmount` links a token to a particular amount.
+A label cannot establish account ownership or authenticate a transaction.
 
 Names, labels and label sources must be non-empty, at most 128 characters and
 free of control, bidi and invisible characters, and a label must not read as an

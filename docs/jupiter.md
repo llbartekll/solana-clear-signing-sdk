@@ -104,12 +104,34 @@ remaining DEX accounts, inspect inner calls or verify attestations. An
 unrecognized or malformed call produces no route. The supplemental decoder
 never promotes generic Jupiter instructions to complete sRFC 39 coverage.
 
+## Token identity
+
+The [iOS demo](../ios-demo/Sources/JupiterTokens.swift) calls the
+[Jupiter Tokens v2 search endpoint](https://developers.jup.ag/docs/api-reference/tokens/search)
+by full mainnet mint address. It uses [keyless access](https://developers.jup.ag/docs/portal/setup)
+in batches of up to 40 mints. It sends neither serialized transactions
+nor lists of wallet accounts to the token service. The Swift SDK receives
+[host-supplied metadata](integration.md#token-metadata-and-local-labels).
+
+The app caches up to 256 records in memory and the system caches directory.
+Listings expire after an hour and misses after five minutes. Network errors
+are retryable. The app checks icon hashes and dimensions before creating
+thumbnails from Jupiter's CDN. A missing icon falls back to initials.
+Offline imports never initiate requests. The Previews tab bundles a dated
+[snapshot](../ios-demo/Resources/TokenExamples/tokens.json) and eight icons
+so its output stays reproducible. Devnet uses a separate registry.
+
 The demo pins mainnet mint keys for
 [WSOL](https://solana.com/developers/docs/tokens/basics/sync-native),
 [USDC](https://developers.circle.com/stablecoins/usdc-contract-addresses),
 [USDT](https://tether.to/en/supported-protocols/) and
 [RENDER](https://know.rendernetwork.com/general-render-network/rndr-to-render-what-you-need-to-know).
-Other assets keep their mint identifiers. These labels belong to the demo.
+It displays wrapped SOL as WSOL. The app compares each listing with the
+available decimals and token program. A listing cannot set a route's scale.
+A verified badge requires a positive Jupiter verification status. Unverified
+tokens keep a visible mint identifier, and suspicious listings lose their
+branding. The badge provides no assurance about the account, lookup tables,
+slippage, destination or execution.
 
 Match tokens by full mint key and token program. Check the source, final
 destination, any intermediate destination and the owners. The transfer

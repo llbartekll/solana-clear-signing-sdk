@@ -1,8 +1,9 @@
 # Solana previews through v0.5.0
 
-Implementation and verification report, 2026-12-18. This is the scope of
-the local changes. No release has been published. The Swift release tag
-and Rust crate version are [independent](release.md#versioning).
+This report records the checks for [Swift 0.5.0](https://github.com/llbartekll/solana-clear-signing-sdk/releases/tag/0.5.0)
+as of 2026-12-18. See [token identity](jupiter.md#token-identity) for the later
+demo integration. Swift release tags and Rust crate versions are
+[independent](release.md#versioning).
 
 ## Coverage
 

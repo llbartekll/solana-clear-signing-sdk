@@ -66,7 +66,7 @@ no build cache is restored.
   add the Git URL with an exact version:
 
 ```swift
-.package(url: "https://github.com/llbartekll/solana-clear-signing-sdk.git", exact: "0.5.0")
+.package(url: "https://github.com/llbartekll/solana-clear-signing-sdk.git", exact: "0.6.0")
 ```
 
 - CI runs on branch pushes and pull requests only. The release commit exists

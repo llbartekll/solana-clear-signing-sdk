@@ -27,8 +27,9 @@ this example and its tests.
 
 **Jupiter quote and result** replays a finalized mainnet message from
 [Appendix A of sRFC 41](https://github.com/solana-foundation/SRFCs/discussions/12).
-Compare the quote in the message with the actual change in the destination
-balance. This replay uses a single route description pinned to the sample.
+The message quotes **8.121885 Pepe** and the destination received **8.121822 Pepe**.
+The replay uses a pinned route description and a dated local copy of token
+names and icons. Synthetic assets carry a **DEMO** label.
 For general Jupiter v6 routes use **Inspect**. The SDK has a separate
 [route decoder](docs/jupiter.md) alongside the seven Codama programs.
 
@@ -48,10 +49,16 @@ quote with the change in the endpoint accounts across the whole transaction.
 
 To preview a swap before signing, choose **Base64 → Load unsigned Jupiter
 example → Resolve on mainnet**. The example uses a historical message with
-empty signature slots. Resolution only shares public table, token account
-and mint addresses with the RPC. Expand **Route plan** or **Mints and
-accounts** to inspect the split, venues, full keys and destination.
-Check additional transfers, burns and approvals above the quote.
+empty signature slots. Resolution sends public table, token account
+and mint addresses to the RPC. Expand **Route plan** or **Mints and accounts**
+to inspect the split, venues, full keys and destination. Check additional
+transfers, burns and approvals above the quote.
+
+**Resolve on mainnet** and opening a finalized transaction also let the
+iOS app look up token mints through [Jupiter Tokens](docs/jupiter.md#token-identity).
+The token service receives a list of mints. The app fetches icons by content
+hash. **Preview offline** uses the local cache only. A badge refers to the
+mint alone. Always check the amount, destination and warnings.
 
 **Simulate on mainnet** asks for separate confirmation. It shares the full
 message with the public RPC after clearing outer signatures. Embedded
@@ -196,8 +203,8 @@ pnpm --dir conformance/oracle mainnet:verify
 
 After generating the demo project, use **Product → Test** in Xcode on a
 Simulator. The default suite includes the bundled captures.
-Set `TEST_RUNNER_RUN_MAINNET_READS=1` for the optional read-only history
-and address table tests. Set `TEST_RUNNER_RUN_MAINNET_SIMULATION=1` to simulate
+Set `TEST_RUNNER_RUN_MAINNET_READS=1` for the optional read-only history,
+address table and token metadata tests. Set `TEST_RUNNER_RUN_MAINNET_SIMULATION=1` to simulate
 the bundled unsigned sample. These checks require no key or balance.
 
 Live Devnet tests are opt-in: two of the three submit transactions, paid by a
