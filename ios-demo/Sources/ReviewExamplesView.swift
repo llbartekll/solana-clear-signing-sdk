@@ -129,13 +129,13 @@ struct ReviewContent: View {
             }
         }
         ForEach(result.routes, id: \.instructionIndex) { route in
-            JupiterReview(route: route, history: result.historicalTokens)
+            JupiterReview(route: route, history: result.historicalTokens, tokens: result.tokens)
         }
         if !result.routes.isEmpty {
             if let effects = result.effects, !effects.failed {
-                BalanceEffectsView(effects: effects, routes: result.routes, simulated: false)
+                BalanceEffectsView(effects: effects, routes: result.routes, tokens: result.tokens, simulated: false)
             } else if let packet = result.simulation {
-                SimulationView(packet: packet, routes: result.routes, minSlot: result.snapshotSlot ?? 0)
+                SimulationView(packet: packet, routes: result.routes, tokens: result.tokens, minSlot: result.snapshotSlot ?? 0)
             }
         }
         if let slot = result.snapshotSlot {
@@ -144,13 +144,16 @@ struct ReviewContent: View {
         }
         if showAll {
             ForEach(preview.inputs.indices, id: \.self) { i in
-                InstructionInspectionCard(item: inspected(i))
+                InstructionInspectionCard(item: inspected(i), tokens: result.tokens)
             }
         } else if let summary = preview.summary {
             WarningList(preview: preview)
             if let comparison = result.comparison {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Swap \(comparison.sent)").font(.headline)
+                    if let token = comparison.token {
+                        TokenIdentityView(token: token)
+                    }
                     Text("Quoted output").font(.subheadline).foregroundStyle(.secondary)
                     Text(comparison.quoted).font(.title2.bold()).monospacedDigit()
                         .accessibilityIdentifier("swapQuote")
@@ -166,15 +169,15 @@ struct ReviewContent: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
             }
-            IntentReview(summary: summary, preview: preview)
+            IntentReview(summary: summary, preview: preview, tokens: result.tokens, comparison: result.comparison)
         } else {
             ForEach(preview.instructions.indices, id: \.self) { index in
                 if case let .rendered(instruction) = preview.instructions[index] {
                     if let transfer = instruction.transfer {
-                        TransferReview(transfer: transfer, symbol: result.symbol)
+                        TransferReview(transfer: transfer, token: instruction.transferToken(in: result.tokens))
                     }
                     WarningList(preview: preview, instruction: index)
-                    ReviewFields(instruction: instruction)
+                    ReviewFields(instruction: instruction, tokens: result.tokens)
                 } else {
                     InstructionInspectionCard(item: inspected(index))
                 }
@@ -234,18 +237,27 @@ struct CoverageWarning: View {
 struct TransferReview: View {
     @Environment(\.dynamicTypeSize) private var textSize
     let transfer: SolanaTokenTransfer
-    let symbol: String?
+    let token: ReviewToken?
     var instructionIndex: Int?
 
+    private var symbol: String? {
+        guard let token, token.canLabelAmount, transfer.decimals != nil else { return nil }
+        return token.metadata.symbol
+    }
+
     private var amount: String {
-        guard let value = transfer.displayRecipientAmount else { return "Unknown" }
-        guard let symbol, transfer.decimals != nil else { return value }
+        labelled(transfer.displayRecipientAmount) ?? "Cannot estimate"
+    }
+
+    private func labelled(_ value: String?) -> String? {
+        guard let value, let symbol else { return value }
         return "\(value) \(symbol)"
     }
 
     var body: some View {
         let caution = transfer.recipientAmount == nil || transfer.recipientAmount == 0
         VStack(alignment: .leading, spacing: 14) {
+            if let token { TokenIdentityView(token: token) }
             HStack(alignment: .firstTextBaseline) {
                 Label(transfer.feeIsEstimate ? "Estimated recipient amount" : "Recipient amount",
                       systemImage: "arrow.down.left.circle.fill")
@@ -260,12 +272,12 @@ struct TransferReview: View {
                 .font(.system(textSize.isAccessibilitySize ? .title2 : .largeTitle, design: .rounded).bold())
                 .fixedSize(horizontal: false, vertical: true)
                 .monospacedDigit()
-                .foregroundStyle(caution ? Color.orange : Color.primary)
+                .foregroundStyle(caution ? Color.reviewCaution : Color.primary)
                 .textSelection(.enabled)
                 .accessibilityIdentifier("recipientAmount")
             Divider()
             amountRow("Sent", transfer.displayGross)
-            amountRow(transfer.feeIsEstimate ? "Estimated fee" : "Transfer fee", transfer.displayFee ?? "Unknown")
+            amountRow(transfer.feeIsEstimate ? "Estimated fee" : "Transfer fee", transfer.displayFee)
             if let estimate = transfer.uiAmountEstimate {
                 amountRow("Wallet display ≈", estimate)
             }
@@ -278,14 +290,15 @@ struct TransferReview: View {
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
     }
 
-    private func amountRow(_ label: String, _ amount: String) -> some View {
+    private func amountRow(_ label: String, _ amount: String?) -> some View {
         let layout = textSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
         return layout {
             Text(label).foregroundStyle(.secondary)
             if !textSize.isAccessibilitySize { Spacer(minLength: 0) }
-            Text(amount).monospacedDigit().fontWeight(.semibold)
+            Text(labelled(amount) ?? "Unavailable")
+                .monospacedDigit().fontWeight(.semibold)
                 .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
         }
         .font(.subheadline)
@@ -305,7 +318,7 @@ struct WarningList: View {
                 ForEach(Array(warnings.enumerated()), id: \.offset) { _, item in
                     let prefix = preview.inputs.count > 1 ? "#\(item.instructionIndex + 1)  " : ""
                     let text = item.diagnostic.code == "token_metadata_not_found"
-                        ? "No token metadata is available. Verify the mint address."
+                        ? "No trusted token label. Check the mint address before signing."
                         : item.diagnostic.message
                     ReviewText(value: prefix + text, style: .subheadline, monospaced: false)
                 }
@@ -319,6 +332,7 @@ struct WarningList: View {
 
 private struct ReviewFields: View {
     let instruction: SolanaRenderedInstruction
+    let tokens: ReviewTokens
 
     var body: some View {
         let display = InstructionPreview(rendered: instruction)
@@ -327,7 +341,10 @@ private struct ReviewFields: View {
             if instruction.transfer != nil {
                 TransferAccounts(instruction: instruction)
             } else {
-                ForEach(display.fields) { field in PreviewValueRow(field: field) }
+                InstructionTokens(instruction: instruction, tokens: tokens)
+                ForEach(display.fields) { field in
+                    PreviewValueRow(field: field, unit: display.unit(for: field))
+                }
             }
         }
         .padding()
@@ -357,6 +374,8 @@ private struct TransferAccounts: View {
 struct IntentReview: View {
     let summary: SolanaIntentSummary
     let preview: SolanaTransactionPreview
+    let tokens: ReviewTokens
+    let comparison: MainnetSwap.Comparison?
 
     /// Surface a single receipt before the setup details, keeping every
     /// intent in message order. Never pick a favorite of multiple transfers.
@@ -374,8 +393,9 @@ struct IntentReview: View {
 
     var body: some View {
         let featured = receipt
-        if let featured {
-            TransferReview(transfer: featured.transfer, symbol: nil, instructionIndex: featured.index)
+        if let featured, case let .rendered(step) = preview.instructions[featured.index] {
+            TransferReview(transfer: featured.transfer, token: step.transferToken(in: tokens),
+                           instructionIndex: featured.index)
         }
         ForEach(summary.intents, id: \.survivorIndex) { intent in
             VStack(alignment: .leading, spacing: 12) {
@@ -388,11 +408,19 @@ struct IntentReview: View {
                 if case let .rendered(instruction) = preview.instructions[intent.survivorIndex],
                    let transfer = instruction.transfer {
                     if featured?.index != intent.survivorIndex {
-                        TransferReview(transfer: transfer, symbol: nil)
+                        TransferReview(transfer: transfer, token: instruction.transferToken(in: tokens))
                     }
                     TransferAccounts(instruction: instruction)
                 } else {
-                    if let sentence = intent.sentence {
+                    // The pinned replay has its own headline and amount.
+                    // Keep the canonical instruction and all other fields intact.
+                    let quote = comparison.flatMap { value in
+                        intent.survivorIndex == value.survivorIndex && intent.outputs.first?.mint == value.mint ? value : nil
+                    }
+                    if quote == nil, case let .rendered(step) = preview.instructions[intent.survivorIndex] {
+                        InstructionTokens(instruction: step, tokens: tokens)
+                    }
+                    if let sentence = intent.sentence, quote == nil {
                         ReviewText(value: sentence, style: .callout, monospaced: false)
                     }
                     let amounts = Set((intent.inputs + intent.outputs).map(\.displayAmount))
@@ -400,7 +428,9 @@ struct IntentReview: View {
                         if amounts.contains(field.value) {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text(field.label).font(.caption.weight(.medium)).foregroundStyle(.secondary)
-                                Text(field.value).font(.title3.weight(.semibold))
+                                Text(field.value == intent.outputs.first?.displayAmount
+                                     ? quote?.quoted ?? field.value : field.value)
+                                    .font(.title3.weight(.semibold))
                                     .monospacedDigit().textSelection(.enabled)
                             }
                         } else {

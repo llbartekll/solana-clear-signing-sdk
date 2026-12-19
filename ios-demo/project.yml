@@ -29,6 +29,9 @@ targets:
         buildPhase: resources
       - path: ../conformance/captures/token-2022/token-2022-snapshots.json
         buildPhase: resources
+      - path: Resources/TokenExamples
+        type: folder
+        buildPhase: resources
       - path: Resources/jupiter-unsigned.txt
         buildPhase: resources
       - path: ../conformance/captures/mainnet-replays.json

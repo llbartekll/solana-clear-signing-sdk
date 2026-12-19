@@ -160,7 +160,7 @@ struct TransactionInspectorView: View {
             WarningList(preview: inspection.preview)
             if let summary = inspection.preview.summary,
                !summary.hiddenIndices.isEmpty || summary.intents.contains(where: { $0.instructionIndices.count > 1 }) {
-                IntentReview(summary: summary, preview: inspection.preview)
+                IntentReview(summary: summary, preview: inspection.preview, tokens: ReviewTokens(), comparison: nil)
             }
             if inspection.primaryInstructions.isEmpty {
                 Text("No top-level Subscriptions instruction was found. Expand the other instructions to inspect this transaction.")
@@ -213,10 +213,11 @@ struct TransactionInspectorView: View {
 
 struct InstructionInspectionCard: View {
     let item: InspectedInstruction
+    var tokens = ReviewTokens()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            ClearSigningPanel(result: item.result)
+            ClearSigningPanel(result: item.result, tokens: tokens)
             DisclosureGroup("Technical details") {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Instruction #\(item.id + 1)")
@@ -291,6 +292,7 @@ private struct RawInstructionPanel: View {
 
 private struct ClearSigningPanel: View {
     let result: InstructionRenderResult
+    let tokens: ReviewTokens
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -318,7 +320,7 @@ private struct ClearSigningPanel: View {
         Text(rendered.canonical.intent)
             .font(.title3.weight(.semibold))
         if let transfer = rendered.transfer {
-            TransferReview(transfer: transfer, symbol: nil)
+            TransferReview(transfer: transfer, token: rendered.transferToken(in: tokens))
         } else if let explanation = preview.compactExplanation {
             ReviewText(value: explanation, style: .subheadline, monospaced: false, secondary: true)
         }
@@ -354,6 +356,7 @@ private struct ClearSigningPanel: View {
 
 struct PreviewValueRow: View {
     let field: InstructionPreview.Field
+    var unit: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -389,7 +392,7 @@ struct PreviewValueRow: View {
                     addressText(field.value, fullAddress: address)
                 }
             } else {
-                Text(field.value)
+                Text(unit.map { "\(field.value) \($0)" } ?? field.value)
                     .font(field.isAmount ? .title2.weight(.semibold) : .body)
                     .foregroundStyle(field.isRaw ? Color.orange : .primary)
                     .textSelection(.enabled)

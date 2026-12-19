@@ -4,6 +4,7 @@ import SwiftUI
 struct SimulationView: View {
     let packet: SimulationPacket
     let routes: [JupiterRoute]
+    let tokens: ReviewTokens
     let minSlot: UInt64
 
     @State private var confirm = false
@@ -19,7 +20,7 @@ struct SimulationView: View {
                           systemImage: "exclamationmark.triangle.fill").foregroundStyle(Color.reviewCaution)
                         .accessibilityIdentifier("simulationFailed")
                 } else {
-                    BalanceEffectsView(effects: effects, routes: routes, simulated: true)
+                    BalanceEffectsView(effects: effects, routes: routes, tokens: tokens, simulated: true)
                 }
             }
             if let error { Text(error).font(.footnote).foregroundStyle(Color.reviewCaution) }
@@ -63,7 +64,15 @@ struct SimulationView: View {
 struct BalanceEffectsView: View {
     let effects: BalanceEffects
     let routes: [JupiterRoute]
+    let tokens: ReviewTokens
     let simulated: Bool
+
+    private func missingBalance(_ asset: JupiterAsset) -> String {
+        let display = SwapAssetDisplay(asset, history: effects.tokens, tokens: tokens)
+        if display.conflict { return "Conflicting token data" }
+        if effects.tokens[asset.account] == nil { return "No balance record for \(display.label)" }
+        return "Incomplete balance data for \(display.label)"
+    }
 
     private var endpoints: [JupiterAsset] {
         var seen = Set<String>()
@@ -79,7 +88,7 @@ struct BalanceEffectsView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(asset.account.prefix(6))…\(asset.account.suffix(5))")
                         .font(.caption.monospaced()).foregroundStyle(.secondary)
-                    Text(effects.delta(asset) ?? "Change unavailable")
+                    Text(effects.delta(asset, metadata: tokens) ?? missingBalance(asset))
                         .font(.body.weight(.medium)).monospacedDigit()
                 }
             }

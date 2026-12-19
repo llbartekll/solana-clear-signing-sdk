@@ -12,6 +12,7 @@ final class JupiterReviewTests: XCTestCase {
                 let outputAmount: UInt64
                 let inputMint: String
                 let outputMint: String
+                let unresolvedInputMint: Bool?
                 let slippageBps: UInt16
                 let platformFeeBps: UInt16
             }
@@ -150,6 +151,76 @@ final class JupiterReviewTests: XCTestCase {
         wrong = route.input
         wrong.mint = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1w"
         XCTAssertFalse(SwapAssetDisplay(wrong, history: [:]).amount(100).contains("USDC"))
+    }
+
+    func testOfflineIdentitiesRespectMissingAndConflictingRouteAccounts() async throws {
+        try await checkMainnetRoutes(corpus(), listings: .offline)
+    }
+
+    func testLiveTokenListingsAcrossMainnetCorpus() async throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["RUN_MAINNET_READS"] == "1")
+        let data = try corpus()
+        let mints = Set(data.cases.flatMap { $0.routes.flatMap { [$0.inputMint, $0.outputMint] } })
+        let listings = await JupiterTokens(directory: nil).lookup(mints, online: true)
+        XCTAssertEqual(mints.count, 50)
+        XCTAssertTrue(Set(listings.entries.keys).isSubset(of: mints))
+        XCTAssertTrue(JupiterToken.known.keys.allSatisfy { listings[$0] != nil })
+        print("Mainnet API returned \(listings.entries.count)/\(mints.count) listings")
+        try await checkMainnetRoutes(data, listings: listings)
+    }
+
+    private func checkMainnetRoutes(_ data: Corpus, listings: ReviewTokens) async throws {
+        let client = SolanaClearSigningClient(idlSource: try BundledSrf39IdlSource.solanaCorePrograms())
+        var total = 0
+        var unresolved = 0
+        var conflicts = 0
+        for packet in data.cases {
+            let review: ReviewResult
+            if let history = packet.historical {
+                let parsed = try TransactionParser.parse(history)
+                let preview = try await client.preview(parsed.instructions.map(\.input))
+                review = ReviewResult(preview: preview, signature: packet.signature, epoch: nil, mintSlot: nil,
+                                      routes: preview.jupiterRoutes(), effects: BalanceEffects(transaction: history))
+            } else {
+                review = try await PreviewWire.review(packet.wire.base64EncodedString(), reader: data)
+            }
+            XCTAssertEqual(review.routes.count, packet.routes.count, packet.signature)
+            for (route, expected) in zip(review.routes, packet.routes) {
+                total += 1
+                for (asset, mint) in [(route.input, expected.inputMint), (route.output, expected.outputMint)] {
+                    let display = SwapAssetDisplay(asset, history: review.historicalTokens, tokens: listings)
+                    if asset == route.input, expected.unresolvedInputMint == true {
+                        // This source account closed. Do not recover its mint
+                        // from the historical oracle or from a token listing.
+                        unresolved += 1
+                        XCTAssertNil(display.mint)
+                        XCTAssertNil(display.token)
+                        XCTAssertNil(display.decimals)
+                        XCTAssertFalse(review.requestedMints.contains(mint))
+                        continue
+                    }
+                    XCTAssertTrue(review.requestedMints.contains(mint), packet.signature)
+                    XCTAssertEqual(display.mint, mint, packet.signature)
+                    if let row = review.historicalTokens[asset.account], row.mint != mint {
+                        // One leg declares USDC but selects a WSOL account.
+                        conflicts += 1
+                        XCTAssertTrue(display.conflict)
+                        XCTAssertNil(display.token)
+                        XCTAssertNil(display.decimals)
+                        XCTAssertFalse(display.amount(1).contains("USDC"))
+                        continue
+                    }
+                    XCTAssertFalse(display.conflict, packet.signature)
+                    XCTAssertEqual(display.token?.mint, listings[mint]?.mint, packet.signature)
+                    if display.token?.canLabelAmount == false {
+                        XCTAssertTrue(display.amount(1).contains(try XCTUnwrap(display.token).shortMint))
+                    }
+                }
+            }
+        }
+        XCTAssertEqual(total, 102)
+        XCTAssertEqual(unresolved, 1)
+        XCTAssertEqual(conflicts, 1)
     }
 
     func testLiveUnsignedSwapWithoutSendingTransaction() async throws {

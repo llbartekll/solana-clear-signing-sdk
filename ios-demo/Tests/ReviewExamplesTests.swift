@@ -11,6 +11,20 @@ final class ReviewExamplesTests: XCTestCase {
             XCTAssertEqual(preview.inputs.count, preview.instructions.count)
             XCTAssertEqual(preview.coverage, example == .partial ? .partial : .complete, example.id)
             XCTAssertFalse(preview.warnings.contains { $0.diagnostic.code == "idl_digest_unpinned" })
+            XCTAssertFalse(preview.warnings.contains { $0.diagnostic.code == "token_metadata_not_found" }, example.id)
+            for case let .rendered(instruction) in preview.instructions {
+                guard let transfer = instruction.transfer else { continue }
+                let identity = try XCTUnwrap(result.tokens[transfer.mint], example.id)
+                XCTAssertTrue(instruction.accepts(identity), example.id)
+                if [.signedFee, .recipientATA, .hook].contains(example) {
+                    XCTAssertEqual(identity.source, .demo)
+                    XCTAssertNil(identity.metadata.isVerified)
+                    XCTAssertNil(ReviewTokens.offline[transfer.mint])
+                } else {
+                    XCTAssertEqual(identity.metadata.symbol, example == .scaled ? "AAPLx" : "BERN")
+                    XCTAssertEqual(identity.metadata.isVerified, true)
+                }
+            }
         }
     }
 
@@ -57,8 +71,10 @@ final class ReviewExamplesTests: XCTestCase {
         XCTAssertTrue(swap.fields.contains { $0.label == "Platform fee" && $0.value == "0.96 %" })
         XCTAssertEqual(result.comparison?.sent, "0.0001 SOL")
         XCTAssertEqual(result.comparison?.mint, route.accounts[5].pubkey)
-        XCTAssertEqual(result.comparison?.quoted, "8.121885 tokens")
-        XCTAssertEqual(result.comparison?.credited, "8.121822 tokens")
+        XCTAssertTrue(preview.tokenMints.contains(route.accounts[5].pubkey))
+        XCTAssertEqual(result.tokens[result.comparison?.mint]?.metadata.symbol, "Pepe")
+        XCTAssertEqual(result.comparison?.quoted, "8.121885 Pepe")
+        XCTAssertEqual(result.comparison?.credited, "8.121822 Pepe")
         XCTAssertEqual(preview.inputs[2].accounts[3].pubkey, "So11111111111111111111111111111111111111112")
         XCTAssertFalse(preview.inputs[2].accounts[3].isWritable)
         XCTAssertTrue(route.accounts[12].isWritable)

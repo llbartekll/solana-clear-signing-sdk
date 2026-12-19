@@ -9,23 +9,18 @@ struct SwapAssetDisplay {
     let owner: String?
     let decimals: UInt8?
     let label: String
+    let token: ReviewToken?
     let conflict: Bool
     let verifiedAccount: Bool
 
-    init(_ asset: JupiterAsset, history: [String: RPCTokenBalance]) {
+    init(_ asset: JupiterAsset, history: [String: RPCTokenBalance], tokens: ReviewTokens = ReviewTokens()) {
         self.asset = asset
         let balance = history[asset.account]
         let key = asset.mint ?? balance?.mint
         mint = key
         owner = asset.owner ?? balance?.owner
-        let known: (String, UInt8)?
-        switch key {
-        case "So11111111111111111111111111111111111111112": known = ("WSOL", 9)
-        case "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": known = ("USDC", 6)
-        case "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": known = ("USDT", 6)
-        case "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof": known = ("RENDER", 8)
-        default: known = nil
-        }
+        let known = key.flatMap { JupiterToken.known[$0] }
+        let candidate = tokens[key]
         let scales = Set(history.values.filter { $0.mint == key }.map { $0.uiTokenAmount.decimals })
         let scale = asset.decimals ?? scales.first
         let mismatch = asset.source == .conflict || scales.count > 1
@@ -37,16 +32,29 @@ struct SwapAssetDisplay {
             || (known != nil && (asset.tokenProgram ?? balance?.programId).map {
                 $0 != "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
             } == true)
-        conflict = mismatch
-        verifiedAccount = !mismatch && (asset.source == .tokenAccount || balance != nil)
-        decimals = mismatch ? nil : (scale ?? known?.1).flatMap { $0 <= 19 ? $0 : nil }
-        if mismatch { label = "Unverified" }
+        let consistent = candidate?.matches(decimals: scale, program: asset.tokenProgram ?? balance?.programId) ?? true
+        conflict = mismatch || !consistent
+        token = conflict ? nil : candidate
+        verifiedAccount = !conflict && (asset.source == .tokenAccount || balance != nil)
+        decimals = conflict ? nil : (scale ?? known?.1).flatMap { $0 <= 19 ? $0 : nil }
+        if conflict { label = "Unverified" }
+        else if let token, token.unit == nil { label = token.shortMint }
+        else if let token, token.canLabelAmount { label = token.metadata.symbol }
         else if let known { label = known.0 }
+        else if let token { label = "\(token.metadata.symbol) · \(token.shortMint)" }
         else if let key { label = "\(key.prefix(6))…\(key.suffix(5))" }
         else { label = "Unknown mint" }
     }
 
-    func amount(_ raw: UInt64) -> String {
+    func amount(_ raw: UInt64) -> String { format(raw, label: label) }
+
+    /// The adjacent identity row already shows the mint and verification.
+    func headline(_ raw: UInt64) -> String {
+        guard let unit = token?.unit else { return amount(raw) }
+        return format(raw, label: unit)
+    }
+
+    private func format(_ raw: UInt64, label: String) -> String {
         guard let decimals else { return "\(raw) base units · \(label)" }
         return "\(Self.scale(raw, places: Int(decimals))) \(label)"
     }
@@ -87,7 +95,7 @@ extension ReviewResult {
             if system { return "\(title) · \(SwapAssetDisplay.scale(raw, places: 9)) SOL" }
             guard name != "amountToUiAmount" else { return nil }
             if let asset = assets.first(where: { $0.account == ix.accounts.first?.pubkey }) {
-                let display = SwapAssetDisplay(asset, history: historicalTokens)
+                let display = SwapAssetDisplay(asset, history: historicalTokens, tokens: tokens)
                 if let mint = hint.token?.mint, mint != display.mint {
                     return "\(title) · \(raw) base units · Check mint"
                 }
@@ -103,10 +111,10 @@ struct JupiterReview: View {
     let input: SwapAssetDisplay
     let output: SwapAssetDisplay
 
-    init(route: JupiterRoute, history: [String: RPCTokenBalance]) {
+    init(route: JupiterRoute, history: [String: RPCTokenBalance], tokens: ReviewTokens = ReviewTokens()) {
         self.route = route
-        input = SwapAssetDisplay(route.input, history: history)
-        output = SwapAssetDisplay(route.output, history: history)
+        input = SwapAssetDisplay(route.input, history: history, tokens: tokens)
+        output = SwapAssetDisplay(route.output, history: history, tokens: tokens)
     }
 
     private var exactOut: Bool { route.mode == .exactOut }
@@ -151,19 +159,32 @@ struct JupiterReview: View {
     }
 
     private var amounts: some View {
-        VStack(alignment: .leading, spacing: 5) {
+        VStack(alignment: .leading, spacing: 6) {
+            identity(input)
             Text(exactOut ? "Quoted input" : cycle ? "Route input" : "Swap input").font(.caption).foregroundStyle(.secondary)
             Text(exactOut && route.inputAmount == 0 ? "No quote · \(input.label)"
-                : route.inputAmount.map(input.amount) ?? "Variable · \(input.label)")
+                : route.inputAmount.map(input.headline) ?? "Variable · \(input.label)")
                 .font(.title3.bold()).monospacedDigit().accessibilityIdentifier("swapInput")
+            Divider().padding(.vertical, 5)
+            identity(output)
             Text(exactOut ? "Requested output" : "Quoted output").font(.caption).foregroundStyle(.secondary)
-            Text(!exactOut && route.outputAmount == 0 ? "No quote · \(output.label)" : output.amount(route.outputAmount))
+            Text(!exactOut && route.outputAmount == 0 ? "No quote · \(output.label)" : output.headline(route.outputAmount))
                 .font(.title3.bold()).monospacedDigit().accessibilityIdentifier("swapOutput")
             if let bound = route.estimatedThreshold, !input.conflict, !output.conflict {
                 Text((exactOut ? "Estimated maximum input " : "Estimated minimum output ")
                     + (exactOut ? input : output).amount(bound))
                     .font(.subheadline.weight(.medium)).monospacedDigit().accessibilityIdentifier("swapLimit")
             }
+        }
+    }
+
+    @ViewBuilder private func identity(_ display: SwapAssetDisplay) -> some View {
+        if let token = display.token {
+            TokenIdentityView(token: token)
+        } else if let mint = display.mint, !display.conflict {
+            Label("Verification unavailable · \(InstructionPreview.shortAddress(mint))",
+                  systemImage: "questionmark.circle")
+                .font(.caption.weight(.medium)).foregroundStyle(Color.reviewCaution)
         }
     }
 

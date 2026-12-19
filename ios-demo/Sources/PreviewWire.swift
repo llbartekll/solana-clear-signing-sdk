@@ -32,19 +32,20 @@ enum PreviewWire {
         let tx = try SolanaTransactionWire.resolve(data, tables: tables.accounts, contextSlot: tables.slot)
         let client = SolanaClearSigningClient(idlSource: try BundledSrf39IdlSource.solanaCorePrograms())
         let preview = try await client.preview(tx.inputs)
-        var review = ReviewResult(preview: preview, signature: nil, symbol: nil, epoch: nil, mintSlot: nil)
+        var review = ReviewResult(preview: preview, signature: nil, epoch: nil, mintSlot: nil)
         review.lookupCount = keys.count
         review.snapshotSlot = keys.isEmpty ? nil : tables.slot
         review.priorityFee = tx.config.map { $0.priorityFee ?? 0 }
         review.routes = preview.jupiterRoutes()
-        guard !review.routes.isEmpty else { return review }
-        review.simulation = try SimulationPacket(data, resolved: tx)
+        if !review.routes.isEmpty { review.simulation = try SimulationPacket(data, resolved: tx) }
         guard let reader else { return review }
+        let tokenState = review.tokenStateAddresses
+        guard !review.routes.isEmpty || !tokenState.isEmpty else { return review }
 
         do {
             // A direct v1 route omits its input mint. If it is discovered
             // from the source account, refetch the whole set at a single slot.
-            var addresses = Set(review.routes.flatMap(\.accountAddresses))
+            var addresses = Set(review.routes.flatMap(\.accountAddresses)).union(tokenState)
             var state = try await reader.snapshot(addresses, minSlot: tables.slot)
             try Task.checkCancellation()
             let discovered = preview.jupiterRoutes(accounts: state.accounts)
@@ -56,6 +57,14 @@ enum PreviewWire {
             }
             review.routes = preview.jupiterRoutes(accounts: state.accounts)
             review.snapshotSlot = state.slot
+            if !tokenState.isEmpty {
+                let accounts = ReviewAccounts(state.accounts)
+                let withState = SolanaClearSigningClient(
+                    idlSource: try BundledSrf39IdlSource.solanaCorePrograms(), accountDataProvider: accounts
+                )
+                review.preview = try await withState.preview(tx.inputs)
+                review.accounts = accounts
+            }
         } catch {
             try Task.checkCancellation()
             // Never mix partial RPC results. The signed route remains useful

@@ -21,14 +21,15 @@ enum ReviewExample: String, CaseIterable, Identifiable {
         case .authority: return "Change close authority"
         case .scaled: return "Scaled balance and delegate"
         case .hook: return "Transfer hook"
-        case .missingState: return "Missing mint data"
+        case .missingState: return "Missing on-chain fee data"
         case .partial: return "Unknown instruction"
         }
     }
 
     var source: String {
         switch self {
-        case .bern, .tiny, .authority, .missingState: return "Mainnet instruction"
+        case .bern, .tiny, .authority: return "Mainnet instruction"
+        case .missingState: return "Mainnet replay · Mint state omitted"
         case .quote: return "Mainnet replay · sRFC 41"
         case .signedFee, .recipientATA: return "Synthetic example"
         default: return "Simulated example"
@@ -39,10 +40,11 @@ enum ReviewExample: String, CaseIterable, Identifiable {
         let data = try SnapshotFile.load(bundle)
         let core = try BundledSrf39IdlSource.solanaCorePrograms()
         var sources: [any Srf39IdlSource] = [core]
-        var state = ReviewState()
+        var state: ReviewAccounts?
+        var mintSlot: UInt64?
         var options = SolanaPreviewOptions()
         var signature: String?
-        var symbol: String?
+        var tokens = ReviewTokens.offline
         let inputs: [SolanaInstructionInput]
         switch self {
         case .recipientATA:
@@ -50,6 +52,10 @@ enum ReviewExample: String, CaseIterable, Identifiable {
                 $0.family == "token-2022" && $0.index == 1
             }) else { throw CocoaError(.fileReadCorruptFile) }
             inputs = try example.inputs()
+            guard let transfer = inputs.last, transfer.accounts.count > 1 else {
+                throw CocoaError(.fileReadCorruptFile)
+            }
+            tokens = .demo(mint: transfer.accounts[1].pubkey, decimals: 2)
             options = .init(signer: inputs.first?.feePayer)
         case .quote:
             return try await MainnetSwap.load(bundle, core: core)
@@ -74,10 +80,8 @@ enum ReviewExample: String, CaseIterable, Identifiable {
             bytes.append(Data(repeating: 0, count: 32))
             bytes.append(contentsOf: Base58.decode(ExampleKeys.extra))
             let mint = ExampleKeys.outputMint
-            let snapshot = SnapshotFile.Mint(label: "DEMO", programAddress: data.programAddress,
-                                             dataBase64: bytes, slot: 0)
-            state = ReviewState(mint: mint, snapshot: snapshot)
-            symbol = snapshot.label
+            state = ReviewAccounts([mint: .init(owner: data.programAddress, data: bytes)])
+            tokens = .demo(mint: mint, decimals: 6)
             inputs = [ExampleKeys.input(4, [12, 96, 227, 22, 0, 0, 0, 0, 0, 6],
                                         [ExampleKeys.source, mint, ExampleKeys.destination, ExampleKeys.wallet,
                                          ExampleKeys.extra])]
@@ -89,8 +93,8 @@ enum ReviewExample: String, CaseIterable, Identifiable {
             inputs = [ExampleKeys.input(4, [12, 0, 225, 245, 5, 0, 0, 0, 0, 8],
                                         [ExampleKeys.source, mint, ExampleKeys.destination, ExampleKeys.wallet])]
             options = .init(epoch: snapshot.slot / 432_000, unixTimestamp: 1_797_421_123)
-            state = ReviewState(mint: mint, snapshot: snapshot)
-            symbol = snapshot.label
+            state = ReviewAccounts([mint: snapshot.account])
+            mintSlot = snapshot.slot
         case .bern, .tiny, .authority, .signedFee, .missingState:
             let name: String
             switch self {
@@ -115,27 +119,30 @@ enum ReviewExample: String, CaseIterable, Identifiable {
                             unixTimestamp: capture.source.blockTime)
             if self != .missingState, scenario.accounts.count > 1 {
                 let mint = scenario.accounts[1].address
-                if let snapshot = data.mints[mint] {
-                    state = ReviewState(mint: mint, snapshot: snapshot)
-                    symbol = snapshot.label
+                if self == .signedFee {
+                    tokens = .demo(mint: mint, decimals: 2)
+                } else if let snapshot = data.mints[mint] {
+                    state = ReviewAccounts([mint: snapshot.account])
+                    mintSlot = snapshot.slot
                 }
             }
         }
         let client = SolanaClearSigningClient(
             idlSource: Srf39IdlSourceChain(sources),
             accountDataProvider: state,
-            presentationProvider: state
+            presentationProvider: tokens
         )
         let preview = try await client.preview(inputs, options: options)
-        return ReviewResult(preview: preview, signature: signature, symbol: symbol,
-                            epoch: options.epoch, mintSlot: self == .hook ? nil : state.snapshot?.slot)
+        return ReviewResult(preview: preview, signature: signature, tokens: tokens,
+                            epoch: options.epoch, mintSlot: mintSlot)
     }
 }
 
 struct ReviewResult {
-    let preview: SolanaTransactionPreview
+    var preview: SolanaTransactionPreview
     let signature: String?
-    let symbol: String?
+    var tokens = ReviewTokens()
+    var accounts: ReviewAccounts?
     let epoch: UInt64?
     let mintSlot: UInt64?
     var comparison: MainnetSwap.Comparison?
@@ -233,6 +240,7 @@ private struct SnapshotFile: Decodable {
         let programAddress: String
         let dataBase64: Data
         let slot: UInt64
+        var account: SolanaAccountData { .init(owner: programAddress, data: dataBase64) }
     }
 
     static func load(_ bundle: Bundle) throws -> Self {
@@ -241,26 +249,4 @@ private struct SnapshotFile: Decodable {
         }
         return try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
     }
-}
-
-private final class ReviewState: SolanaAccountDataProvider, SolanaPresentationMetadataProvider, Sendable {
-    let mint: String?
-    let snapshot: SnapshotFile.Mint?
-
-    init(mint: String? = nil, snapshot: SnapshotFile.Mint? = nil) {
-        self.mint = mint
-        self.snapshot = snapshot
-    }
-
-    func accountData(for address: String) async -> SolanaAccountData? {
-        guard address == mint, let snapshot else { return nil }
-        return SolanaAccountData(owner: snapshot.programAddress, data: snapshot.dataBase64)
-    }
-
-    func tokenMetadata(for mint: String) async -> SolanaTokenMetadata? {
-        guard mint == self.mint, let snapshot else { return nil }
-        return SolanaTokenMetadata(symbol: snapshot.label, tokenProgram: snapshot.programAddress)
-    }
-
-    func addressLabel(for address: String) async -> SolanaAddressLabel? { nil }
 }

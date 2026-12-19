@@ -87,14 +87,14 @@ struct BalanceEffects: Sendable {
         return balances
     }
 
-    func delta(_ asset: JupiterAsset) -> String? {
+    func delta(_ asset: JupiterAsset, metadata: ReviewTokens = ReviewTokens()) -> String? {
         let key = asset.account
         guard !failed, let row = tokens[key] else { return nil }
         if let end = after[key] {
             guard row.mint == end.mint, row.owner == end.owner, row.programId == end.programId,
                   row.uiTokenAmount.decimals == end.uiTokenAmount.decimals else { return nil }
         }
-        let display = SwapAssetDisplay(asset, history: tokens)
+        let display = SwapAssetDisplay(asset, history: tokens, tokens: metadata)
         guard !display.conflict else { return nil }
         let a = before[key].flatMap { UInt64($0.uiTokenAmount.amount) }
         let b = after[key].flatMap { UInt64($0.uiTokenAmount.amount) }

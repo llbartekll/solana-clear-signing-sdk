@@ -48,6 +48,17 @@ struct InstructionPreview {
         }
     }
 
+    /// Use a ticker as a unit only when the SDK ties it to this scaled value.
+    func unit(for field: Field) -> String? {
+        guard field.isAmount, !field.isRaw, field.address == nil,
+              rendered.presentation.tokenAmount(for: field.id)?.decimals != nil else { return nil }
+        let symbols = Set(rendered.presentation.annotations(for: field.id).compactMap { item -> String? in
+            if case let .tokenAmount(symbol, _, _, true) = item.kind { return symbol }
+            return nil
+        })
+        return symbols.count == 1 ? symbols.first : nil
+    }
+
     private func addressLabel(at index: Int) -> SolanaAddressLabel? {
         for annotation in rendered.presentation.annotations(for: index) {
             if case let .addressLabel(label, source) = annotation.kind {

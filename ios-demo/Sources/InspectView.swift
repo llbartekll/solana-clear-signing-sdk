@@ -40,6 +40,8 @@ struct InspectView: View {
     @State private var showAll = false
     @State private var job: Task<Void, Never>?
     @State private var opened = false
+    @State private var resolved = false
+    private let resolveNotice = "Resolve sends public table and token addresses to mainnet RPC and token mints to Jupiter."
     @State private var generation = UUID()
 
     var body: some View {
@@ -59,8 +61,9 @@ struct InspectView: View {
                             Spacer()
                             Button("Edit") { reset() }
                         }
-                        if mode == .preview, result.snapshotSlot == nil || result.lookupWarning != nil, !result.routes.isEmpty {
-                            Text("Resolve shares only public table and token addresses with mainnet RPC.")
+                        if mode == .preview, !resolved || result.lookupWarning != nil,
+                           !result.routes.isEmpty || !result.requestedMints.isEmpty || !result.tokenStateAddresses.isEmpty {
+                            Text(resolveNotice)
                                 .font(.footnote).foregroundStyle(.secondary)
                             resolveButton
                         }
@@ -120,7 +123,7 @@ struct InspectView: View {
             .lineLimit(1...3).textFieldStyle(.roundedBorder)
             .textInputAutocapitalization(.never).autocorrectionDisabled().font(.footnote.monospaced())
         if mode == .preview {
-            Text("No signing or signature checks. Resolve shares only public table and token addresses with mainnet RPC.")
+            Text("No signing or signature checks. \(resolveNotice)")
                 .font(.footnote).foregroundStyle(.secondary)
             if text.isEmpty {
                 Button("Load unsigned Jupiter example") {
@@ -140,7 +143,7 @@ struct InspectView: View {
             Button("Preview offline") { start(mode, text) }
                 .buttonStyle(.bordered).disabled(text.isEmpty || job != nil)
         } else {
-            Text("Read only · Sends this public value to api.mainnet-beta.solana.com when you tap below.")
+            Text("Read only · Sends this public value to api.mainnet-beta.solana.com. Opening a transaction shares its token mints with Jupiter.")
                 .font(.footnote).foregroundStyle(.secondary)
             Button(mode == .account ? "Load recent transactions" : "Load transaction") { start(mode, text) }
                 .buttonStyle(.borderedProminent).disabled(text.isEmpty || job != nil)
@@ -157,6 +160,7 @@ struct InspectView: View {
         history = nil
         result = nil
         showAll = false
+        resolved = false
     }
 
     private func start(_ action: InspectRequest, _ input: String, keepHistory: Bool = false, resolve: Bool = false) {
@@ -171,7 +175,7 @@ struct InspectView: View {
                 try Task.checkCancellation()
                 guard let endpoint = URL(string: "https://api.mainnet-beta.solana.com") else { return }
                 let rpc = SolanaRPCClient(endpoint: endpoint)
-                let review: ReviewResult
+                var review: ReviewResult
                 let title: String
                 switch action {
                 case .preview:
@@ -191,11 +195,14 @@ struct InspectView: View {
                     title = (parsed.succeeded ? "Finalized" : "Failed · Attempted instructions") + " · Slot \(parsed.slot)"
                     let client = SolanaClearSigningClient(idlSource: try BundledSrf39IdlSource.solanaCorePrograms())
                     let preview = try await client.preview(parsed.instructions.map(\.input))
-                    review = ReviewResult(preview: preview, signature: value, symbol: nil, epoch: nil, mintSlot: nil,
+                    review = ReviewResult(preview: preview, signature: value, epoch: nil, mintSlot: nil,
                                           routes: preview.jupiterRoutes(), effects: BalanceEffects(transaction: tx),
                                           priorityFee: tx.transaction.message.transactionConfig.map { $0.priorityFee ?? 0 })
                 }
+                try await review.enrichTokens(online: resolve || action == .transaction)
                 try Task.checkCancellation()
+                guard current == generation else { return }
+                resolved = resolve
                 details = title
                 result = review
                 previous = history
