@@ -1,34 +1,83 @@
 # Solana Clear Signing SDK
 
-Native Rust and Swift SDK that turns raw Solana instructions into readable
-actions, amounts and addresses using enriched Codama IDLs and the
-[sRFC 39 clear-signing model](https://github.com/solana-foundation/SRFCs/discussions/4).
-It is intended for integration between a wallet's transaction parser and its
-signing UI.
+Turn Solana instructions into readable actions, amounts and addresses in
+Rust and Swift. A wallet supplies the ordered top-level instructions and the
+data sources it trusts. The SDK renders each step with enriched Codama IDLs
+using the [sRFC 39 model](https://github.com/solana-foundation/SRFCs/discussions/4).
+It can also reduce a supported sequence into a traceable summary using the
+[draft sRFC 41 value-flow plugin](https://github.com/solana-foundation/SRFCs/discussions/12).
 
-The runtime is Rust → UniFFI → Swift. JavaScript is used only by the test oracle.
+The runtime is Rust → UniFFI → Swift. JavaScript runs only during descriptor
+authoring and conformance testing.
 
-## Subscriptions demo
+## iOS demo
 
-The iOS app demonstrates **Subscriptions & Allowances on Devnet**:
+Open **Previews** to review twelve offline examples. Compare the signed debit,
+fee and estimated receipt for a captured Token-2022 transfer. Try the
+one-unit transfer, missing mint data, a change of close authority, a hook,
+a scaled balance or an unlimited approval. An unsupported instruction keeps
+the review incomplete. **Create recipient account and send** replays
+a synthetic legacy message, including the compute limit, the other
+wallet's associated token account and the explicit transfer fee.
 
-- Enable Subscriptions, authorize recurring spending, and revoke a delegation.
-- Additional examples for merchant subscriptions, collecting a recurring
-  payment, fixed delegations, and revoking the program's token access.
-- Readable previews with locally resolved address labels and token metadata;
-  raw instructions, account metas, diagnostics and IDL provenance in details.
+**Wrap and swap SOL** is a simulated route. The overview keeps the minimum
+output and platform fee. **Instructions (5)** shows the original setup,
+transfer, wrap, mock swap and close. The mock program is available only in
+this example and its tests.
 
-Examples are separate historical transactions, not one continuous subscription
-lifecycle. The app tries public RPC first and falls back to committed snapshots
-for known examples. No API key or funded wallet is needed. Manual signature
-lookups require RPC access. The app does not create or sign transactions.
+**Jupiter quote and result** replays a finalized mainnet message from
+[Appendix A of sRFC 41](https://github.com/solana-foundation/SRFCs/discussions/12).
+Compare the quote in the message with the actual change in the destination
+balance. This replay uses a single route description pinned to the sample.
+For general Jupiter v6 routes use **Inspect**. The SDK has a separate
+[route decoder](docs/jupiter.md) alongside the seven Codama programs.
 
-Compute Budget and System instructions in those transactions render from the
-upstream IDLs bundled with the SDK (`Set the compute unit limit to 200000 CUs`,
-`Transfer 0.5 SOL from … to …`).
+**Subscriptions** replays separate historical Devnet transactions, including
+recurring spending, fixed delegations and revocations. It tries public RPC
+first and falls back to local snapshots for known examples. Looking up
+another signature requires RPC access. No tab signs or submits anything.
 
-The same engine is also tested against SPL Token mainnet captures; those
-examples are not bundled in the demo.
+## Inspect a transaction
+
+In **Inspect**, paste a public Solana address for the last ten finalized
+mainnet signatures or paste a signature directly. Tap Load to share that
+value with the public Solana RPC. The RPC supplies historical loaded
+addresses. Results include attempted instructions from failed transactions.
+For a successful Jupiter swap the history view compares the instruction
+quote with the change in the endpoint accounts across the whole transaction.
+
+To preview a swap before signing, choose **Base64 → Load unsigned Jupiter
+example → Resolve on mainnet**. The example uses a historical message with
+empty signature slots. Resolution only shares public table, token account
+and mint addresses with the RPC. Expand **Route plan** or **Mints and
+accounts** to inspect the split, venues, full keys and destination.
+Check additional transfers, burns and approvals above the quote.
+
+**Simulate on mainnet** asks for separate confirmation. It shares the full
+message with the public RPC after clearing outer signatures. Embedded
+instruction data remains visible. Use public test data only. The RPC
+replaces the blockhash and simulates against current state. The estimate
+can differ from both the quote and the historical result. No action signs
+or broadcasts the transaction.
+
+For a browser wallet run `python3 -m http.server 8080 --bind 127.0.0.1 --directory examples/wallet-standard`
+and open [the local page](http://127.0.0.1:8080) in a browser with a
+Solana Wallet Standard wallet. Connect and open the public address on the
+same device or copy it to the simulator. The page requests account access
+only. An account connection cannot monitor another dApp's pending requests.
+
+For an offline preview use **Base64** or have the originating dApp offer an
+explicit link using [previewTransaction(bytes)](examples/wallet-standard/wallet.mjs).
+Pass a serialized legacy, v0 or v1 transaction including signature slots.
+Zero signatures are fine. The demo needs **Resolve on mainnet** for a v0
+message with address lookups. A wallet can supply trusted table snapshots
+to [the SDK](docs/jupiter.md#resolve-a-message) offline.
+The browser helper clears outer signatures on a copy. Custom URL schemes are
+public and other apps may register them. Use only
+non-sensitive test data. Never pass private keys. The demo accepts
+`solanaclear://account?address=…`, `solanaclear://transaction?signature=…`
+and `solanaclear://preview?transaction=…` with percent-encoded base64.
+It does not authenticate the sending app or verify imported signatures.
 
 ## Build and test
 
@@ -55,7 +104,7 @@ open ios-demo/ClearsignDemo.xcodeproj
 ```
 
 Select **ClearsignDemo**, choose an iOS Simulator and Run. Simulator builds
-need no signing team. Start with **Enable Subscriptions** in the picker.
+need no signing team. Start with **Transfer with a fee** in the example picker.
 
 The SDK supports iOS 15+ and macOS 13+; the demo requires iOS 16+.
 Tagged releases are consumable directly from SwiftPM: the release commit points
@@ -73,48 +122,51 @@ See [integration](docs/integration.md) for setup details and callbacks, and
 
 ## Use the SDK
 
-Supply an IDL source, optional raw account-data provider, and optional
-presentation metadata provider:
+For the seven bundled programs, supply the opt-in source and the providers
+your wallet uses for account bytes and local metadata.
 
 ```swift
 let client = SolanaClearSigningClient(
-    idlSource: try BundledSrf39IdlSource(manifestURL: manifestURL),
+    idlSource: try BundledSrf39IdlSource.solanaCorePrograms(),
     accountDataProvider: accountProvider,
     presentationProvider: try LocalTokenRegistry(url: registryURL)
 )
 
-switch try await client.render(instruction: instruction) {
-case let .rendered(result):
-    // Use result.canonical, result.presentation and result.diagnostics
-    // to build the preview; retain the original instruction for inspection.
-    print(result.canonical.intent)
-case let .unsupported(reason):
-    // Keep the raw instruction available to the user.
-    print(reason)
+let preview = try await client.preview(
+    inputs,
+    options: .init(signer: signingPublicKey, epoch: executionEpoch)
+)
+for warning in preview.warnings {
+    print(warning.instructionIndex, warning.diagnostic.code)
+}
+if let summary = preview.summary {
+    for intent in summary.intents {
+        print(intent.instructionIndices, intent.intent, intent.fields)
+    }
 }
 ```
 
-Canonical fields come from the IDL and instruction/account data. Token metadata
-and address labels are a separate presentation overlay. See
-[integration](docs/integration.md) for amount formatting, manifest examples,
-result semantics and fallback handling.
+Keep every entry in `preview.inputs` and `preview.instructions` inspectable,
+including unsupported and hidden steps. A missing summary calls for a
+per-instruction review. Use `render(instruction:)` for a single instruction.
+[Integration](docs/integration.md#transaction-previews) covers field selection,
+balance evidence, fee estimates and fallback handling.
 
 ## Scope and trust
 
-- Implements an explicit **subset of Codama v1**, tested against a pinned
-  reference implementation; not a claim of full sRFC 39 compatibility.
-- Verifies program binding and pinned IDL bytes. The host wallet decides
-  whether the IDL, account sources and transaction are trustworthy.
-- The `x-solana-clearsign` amount/mint binding is an **SDK extension**.
-  `subscribe` can use callback decimals; delegation approvals read the mint
-  through `subscriptionAuthority` and scale by that Mint account's decimals.
-- Local labels and token symbols are app-supplied metadata, not identity or
-  issuer attestations. Missing scale information stays visible as raw units.
-- Renders individual top-level instructions. It does not infer a transaction's
-  overall intent, render CPI instructions, or authorize a signature. A compute
-  unit price is shown as authored; the priority fee is not derived from it.
-- System and Compute Budget IDLs are bundled as an opt-in source. Programs
-  without an IDL from the host still come back as unsupported.
+- The supported Codama v1 subset is tested against a pinned reference.
+  The wallet chooses the IDLs, RPC sources and signing policy. A digest
+  verifies descriptor bytes, without attesting to the author's claims.
+- The opt-in source covers System, Compute Budget, Associated Token Account,
+  SPL Token and a [defined subset of Token-2022](docs/implementation-status.md).
+  Unrecognized programs, opaque batches and unsupported layouts remain visible
+  through raw inputs and unsupported results.
+- The `x-solana-clearsign` overlay uses explicit mint bindings and security
+  rules. Local labels and symbols are host-supplied. Keep raw amounts when
+  evidence is missing or contradictory.
+- A summary covers top-level instructions. It cannot simulate CPI, predict
+  execution, prove account ownership or authorize a signature. A compute unit
+  price is displayed independently of any total priority fee.
 
 [Architecture](docs/architecture.md) explains the supported model, trust
 boundaries and current limitations.
@@ -128,11 +180,13 @@ cargo clippy --all-features --all-targets -- -D warnings
 cargo test --all-features
 ```
 
-The JavaScript oracle needs Node.js and npm (CI pins Node **20.18.0**):
+The JavaScript checks use Node.js and pnpm. CI pins Node **20.18.0**.
 
 ```bash
 npm install --global pnpm@10.15.1
 pnpm --dir conformance/oracle install --frozen-lockfile
+node --test examples/wallet-standard/*.test.mjs conformance/oracle/*.test.mjs
+node conformance/oracle/jupiter.mjs
 pnpm --dir conformance/oracle test
 pnpm --dir conformance/oracle author:verify
 pnpm --dir conformance/oracle author:core:verify
@@ -142,6 +196,9 @@ pnpm --dir conformance/oracle mainnet:verify
 
 After generating the demo project, use **Product → Test** in Xcode on a
 Simulator. The default suite includes the bundled captures.
+Set `TEST_RUNNER_RUN_MAINNET_READS=1` for the optional read-only history
+and address table tests. Set `TEST_RUNNER_RUN_MAINNET_SIMULATION=1` to simulate
+the bundled unsigned sample. These checks require no key or balance.
 
 Live Devnet tests are opt-in: two of the three submit transactions, paid by a
 committed, publicly known Devnet-only key that may need a faucet top-up. A plain
@@ -160,6 +217,8 @@ intentional regeneration commands. See [integration](docs/integration.md#build-a
 for command-line iOS tests and setup troubleshooting.
 
 ## Documentation and license
+
+See the [v0.5.0 implementation report](docs/implementation-status.md) for coverage, comparisons and exclusions.
 
 - [Integration](docs/integration.md): Swift API, providers, IDL and registry setup.
 - [Architecture](docs/architecture.md): runtime, supported schema and trust boundaries.

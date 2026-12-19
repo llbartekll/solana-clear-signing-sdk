@@ -9,8 +9,12 @@ already has instruction data and resource URLs.
 
 Construct `SolanaInstructionInput` from the program ID, raw instruction `Data`
 and ordered `SolanaAccountMeta` values. Preserve account order, duplicates,
-signer/writable flags and trailing metas. The SDK renders one instruction;
-transaction parsing and deciding what to sign are the host's responsibility.
+effective signer/writable flags and trailing metas. Preserve the fee payer.
+For serialized legacy, v0 or v1 packets, the [wire API](jupiter.md#resolve-a-message)
+parses the message and resolves table indexes against host-supplied data.
+The host selects the trusted snapshots and decides what to sign.
+Pass a single instruction to `render` or the entire ordered message to
+[`preview`](#transaction-previews).
 
 The high-level client accepts three providers:
 
@@ -29,14 +33,14 @@ let client = SolanaClearSigningClient(
 let outcome = try await client.render(instruction: instruction)
 ```
 
-A rendered result contains `canonical`, `idl`, `hints`, `presentation` and
-`diagnostics`. Keep the original instruction available and handle errors per
+A rendered result contains `canonical`, `idl`, `hints`, `presentation`,
+`diagnostics`, `reliableSentence` and optional Token-2022 `transfer` details. Keep the original instruction available and handle errors per
 instruction. `invalidate(programId:)` / `invalidateAll()` let the host discard
 cached engines, rejected IDLs and "not found" answers when its source changes;
 a source that returned `nil` is not asked again about that program until then.
 IDLs passed to `init(idlJSON:)` are kept.
 
-Cancelling the calling task ends `render`, `display` and `requiredAccounts` with
+Cancelling the calling task ends `render`, `preview`, `display` and `requiredAccounts` with
 `CancellationError`. Provider callbacks that are already running continue, so
 providers should bound their own latency.
 
@@ -83,11 +87,11 @@ verification. For updated demo IDLs, use the reproducible authoring process in
 [conformance](../conformance/README.md#running-the-checks), which updates the
 IDL and manifest together.
 
-## System and Compute Budget IDLs
+## Bundled core IDLs
 
-Most transactions carry Compute Budget instructions and many carry System
-ones. The package bundles the upstream IDLs for both, pinned by digest, as an
-opt-in source. Put it behind your own sources with `Srf39IdlSourceChain`:
+`solanaCorePrograms()` is an opt-in source for System, Compute Budget, ATA,
+SPL Token and Token-2022. Every bundled file is pinned by digest. Put your
+own sources first to keep control of the programs they cover.
 
 ```swift
 let idlSource = Srf39IdlSourceChain([
@@ -104,6 +108,87 @@ SOL amounts render from the IDL alone (`0.5 SOL`). The compute unit price
 renders as `25000 micro-lamports/CU`; the SDK does not multiply it by the unit
 limit of another instruction. See
 [architecture](architecture.md#system-and-compute-budget).
+
+## Transaction previews
+
+Supply complete top-level instruction inputs in message order, including
+programs your wallet cannot display. Set `signer` to the public key for the
+signature your wallet is reviewing. The fee payer may be a different key.
+
+```swift
+let options = SolanaPreviewOptions(
+    signer: signingPublicKey,
+    epoch: executionEpoch,
+    unixTimestamp: chainTime,
+    tokenAccounts: verifiedAccounts
+)
+let review = try await client.preview(inputs, options: options)
+for entry in review.warnings {
+    print(entry.instructionIndex, entry.diagnostic.code)
+}
+for index in review.unsupportedIndices {
+    print(index, review.inputs[index].programId)
+}
+if let summary = review.summary {
+    for intent in summary.intents {
+        print(intent.instructionIndices, intent.intent, intent.fields)
+        for port in intent.outputs {
+            print(port.account, port.displayAmount, port.mint ?? "unknown")
+        }
+    }
+}
+```
+
+All option values have defaults. `try await client.preview(inputs)` needs
+no additional state. For a trusted snapshot, each `SolanaTokenAccountState`
+holds an address and optional mint, owner, token pre-balance in base units
+and native pre-balance in lamports. For wrapped SOL the latter is the
+unsynced excess above the rent reserve and the already wrapped balance.
+Missing evidence stays `nil`. Supply zero only after checking that the
+balance really is zero. Duplicate state records or contradictory bindings
+fail the preview. Neither labels nor ownership establish signing authority.
+
+- `coverage` measures top-level decoding. `.complete` still requires review
+  of warnings, unknown effects and program trust. Keep original bytes and
+  account metas accessible for every instruction. For `.partial` or
+  `.unsupported`, identify the uncovered steps explicitly.
+- `inputs`, `instructions`, `unsupportedIndices` and warning indices share
+  zero-based message order. In a summary, `survivorIndex` selects the IDL
+  display. `instructionIndices` includes every absorbed instruction and the
+  survivor. `hiddenIndices` lists separate setup or cleanup steps. Warnings
+  always refer to the original instructions.
+- Show the original results if `summary` is absent. Otherwise use the intent's
+  own fields and optional sentence. Never reuse the survivor's original
+  sentence for a merged action. Ports keep full addresses and base units.
+  A `nil` port `amount` denotes a whole balance. Keep the token mint visible
+  when presenting quantities without an authenticated ticker. The descriptor
+  determines what the amount means. An output can be a quote, a minimum or
+  an exact amount. Retain its label. Never treat a generic output port as
+  proof of a recipient's final balance change.
+- `requiredAccounts` includes the canonical read plan plus actual binding
+  lookups. `missingAccounts` records unanswered reads. Successful and missing
+  account bytes are cached for this preview only. The wallet supplies slot
+  consistency. A thrown error means the preview did not complete.
+- Resolve `.rendered` using `reliableSentence`, the presentation overlay and
+  diagnostics. Keep `canonical` in technical details. Even a transaction
+  summary can include an unmerged checked transfer. Use
+  `instructions[intent.survivorIndex]` to retrieve its transfer details.
+
+### Checked transfers and fees
+
+For a checked Token-2022 transfer, `gross` is the signed debit. The fee comes
+out of that debit. Show `displayGross`, `displayFee` and
+`displayRecipientAmount`. A missing fee or recipient amount is unknown.
+Zero is a real result. For example, a debit of 52.32797 BERN with a fee of
+1.40763 leaves an estimated receipt of 50.92034 BERN.
+
+`feeIsEstimate` distinguishes mint-based calculations from an explicit
+`TransferCheckedWithFee` fee. An epoch is required to select the applicable
+schedule. A valid mint without a fee extension gives a zero estimate.
+`uiAmountEstimate` is a secondary time-dependent display of the gross debit.
+Keep it separate from the signed units. Inspect `transferHook`,
+`permanentDelegate`, the full mint and any additional accounts. A transfer
+hook may run other code. No estimate guarantees execution or receipt.
 
 ## Token metadata and local labels
 
@@ -209,7 +294,7 @@ Subscriptions delegation approval:
 | Field | Meaning |
 | --- | --- |
 | `mint.account` | The instruction account to read. |
-| `mint.accountLink` | The `accountNode` layout that decodes it. It must have a fixed size, and the account must be owned by that layout's program and have exactly that size. |
+| `mint.accountLink` | The `accountNode` layout that decodes it. Check the owner and fixed base layout. Token-2022 permits validated extension records after its base layout. |
 | `mint.path` | A top-level public-key field holding the mint. |
 | `mint.pda` (optional) | Requires the account's address to be the PDA its `accountNode` links to. Variable seeds are read from the account's fields of the same names and the bump from the named `u8` field. Constant seeds may be UTF-8 strings, public keys, the program id or numbers. |
 | `decimals` | Required with `accountField`, optional with the other sources. `mintAccount` reads the top-level number field `path` from the mint account, decoded with `accountLink`. |
@@ -233,12 +318,12 @@ what was requested. `hints.amounts[].token.source` records the binding; for
 
 With a `mintAccount` source the mint's bytes supply the decimals, and
 `tokenMetadata(for:)` supplies the symbol and a cross-check. A token the host
-does not know is still scaled, without a symbol. A mint account whose size
-contradicts its layout, such as a Token-2022 mint with extensions, is scaled
-only when host metadata confirms the decimals.
+does not know is still scaled, without a symbol. Valid extended Token-2022 mints are recognized by owner, type and
+TLV framing. Malformed extension data fails the binding. For a conventional
+linked layout with an unexpected size, the host must confirm the scale.
 
-Decimals read at run time, from a mint account or from `tokenMetadata(for:)`,
-are accepted up to 19. Token amounts and supplies are `u64` base units, so at
+Decimals from mint bytes, host metadata and instructions are accepted up to
+19 in the presentation layer. Token amounts and supplies are `u64` base units, so at
 20 or more decimals every possible amount, and the whole supply, is below one
 token; such a scale can only make a large amount look negligible. The amount is
 then presented raw with `token_decimals_out_of_range`. For an amount the
@@ -247,6 +332,16 @@ keeps the reference's scaling, because the pinned reference has no limit; the
 overlay supplies the raw form in `tokenAmounts` and the IDL sentence is flagged
 with `interpolated_intent_scale_conflict`. A literal scale written in the
 pinned IDL is not limited.
+
+A `decimals` binding with `source: "argument"` names the same argument
+that the IDL uses to scale the checked amount. The overlay checks this value
+against supplied metadata and any available SPL Token or Token-2022 mint
+bytes. The original program requires the 82-byte initialized mint layout.
+A registry that names the wrong token program cannot supply a ticker or
+a scale. Without conflicting evidence a checked amount keeps its signed
+scale, even if the host has no metadata. Sender
+text supplied as an amount unit is always removed from the presented amount.
+Only host metadata can provide a token annotation.
 
 Without a `decimals` source, the `tokenMetadata(for:)` callback provides the
 decimals and symbol. For example, raw `9990000` with six decimals produces `9.99`; the SDK uses
@@ -265,8 +360,9 @@ let value = amount?.value
 For explicitly bound fields, `tokenAmounts` provides either a complete scaled
 numeric value or the raw fallback. Callback decimals must agree with any
 explicit IDL literal or resolved account scale. Existing token-program owner,
-symbol and unit checks still apply. Missing metadata/decimals, rejected symbols
-or conflicts keep the presented amount raw. Malformed linked account bytes
+symbol and unit checks still apply. A failed scale check leaves the amount
+raw. When a scale is independently established, a missing or rejected
+symbol need not prevent displaying the number. Malformed linked account bytes
 still fail the render.
 
 An amount scaled through an account link gets an entry too, with the raw value,
@@ -291,7 +387,7 @@ while `interpolated_intent_unavailable` still describes the canonical sentence.
 | IDL source failure | Throws `idlSourceFailed(detail:retryable:)`; not cached. |
 | Missing linked account or unsatisfied injected scale | Rendered with the applicable raw fallback; dependent sentences may be suppressed. |
 | Malformed linked account | Throws `accountDecode`. |
-| Unknown token, rejected symbol or metadata conflict | Token annotation omitted; explicitly bound amount falls back to raw, unless its decimals come from the mint account and are not contradicted. |
+| Unknown token, rejected symbol or metadata conflict | Omit the token annotation. An uncontradicted scale from mint bytes or a checked instruction can still be used. Conflicting evidence leaves the amount raw. |
 | Token binding account missing, owned by an unexpected program, of the wrong size, undecodable, not the PDA its fields derive or failing an `expect` entry | Rendered; the bound amount stays raw and the mint is not followed. |
 | Decimals above 19 from a mint account or from `tokenMetadata(for:)` | Rendered; the presented amount stays raw with `token_decimals_out_of_range` and gets no symbol. |
 | A decoded string that lost NUL bytes or a leading byte-order mark, or had invalid UTF-8 replaced | Rendered with the reference's text and `decoded_text_altered`. |
@@ -299,24 +395,19 @@ while `interpolated_intent_unavailable` still describes the canonical sentence.
 | Decoded text with control, bidi or invisible characters | Canonical value kept; `escapedTexts` carries the visible form; dependent sentences are suppressed. |
 | Out-of-range date or negative duration | Bare integer; `hints.times[i].formatted == false`. |
 
-Use `SolanaDiagnostic.code`, not its free-text message, for application logic:
+Use `SolanaDiagnostic.code` for policy decisions. Messages are intended for
+people and may change. `interpolated_intent_unavailable` is informational.
+The remaining diagnostics are warnings.
 
-- `linked_account_unavailable`, `amount_scale_unresolved`;
-- `linked_account_layout_mismatch`, `unsafe_display_text`;
-- `interpolated_intent_unavailable`, `interpolated_intent_scale_conflict`;
-- `token_metadata_not_found`, `token_symbol_rejected`, `token_name_rejected`;
-- `address_label_rejected`;
-- `token_registry_decimals_mismatch`, `token_registry_owner_mismatch`;
-- `token_amount_scale_conflict`;
-- `token_binding_owner_mismatch`, `token_binding_account_undecodable`,
-  `token_binding_pda_mismatch`, `token_binding_expectation_failed`;
-- `token_decimals_out_of_range`;
-- `decoded_text_altered`;
-- `unit_literal_conflicts_with_metadata`, `idl_digest_unpinned`.
-
-`interpolated_intent_unavailable` is informational; the other codes above are
-warnings. An unavailable sentence need not invalidate independently rendered
-fields. Diagnostics stay available even when a preview can explain the value.
+| Subject | Codes |
+| --- | --- |
+| Display and trust | `idl_digest_unpinned`, `missing_required_account`, `unsafe_display_text`, `decoded_text_altered`, `interpolated_intent_unavailable`, `interpolated_intent_scale_conflict` |
+| Scale and units | `amount_scale_unresolved`, `amount_unit_from_instruction`, `unit_literal_conflicts_with_metadata`, `instruction_decimals_out_of_range`, `token_instruction_decimals_mismatch`, `token_decimals_out_of_range`, `token_amount_scale_conflict` |
+| Account bytes | `linked_account_unavailable`, `linked_account_layout_mismatch`, `token_binding_owner_mismatch`, `token_binding_account_undecodable`, `token_binding_pda_mismatch`, `token_binding_expectation_failed`, `invalid_mint`, `mint_state_may_change` |
+| Local metadata | `token_metadata_not_found`, `token_symbol_rejected`, `token_name_rejected`, `address_label_rejected`, `token_registry_decimals_mismatch`, `token_registry_owner_mismatch` |
+| Control and spending | `token_approval`, `unlimited_approval`, `authority_change`, `entire_balance`, `recipient_not_authority`, `recipient_not_signer`, `cpi_guard_disabled`, `self_transfer` |
+| Fee and receipt | `possible_transfer_fee`, `transfer_fee`, `transfer_fee_mismatch`, `zero_recipient_amount` |
+| Token-2022 features | `transfer_hook`, `additional_transfer_accounts`, `permanent_delegate`, `permissioned_burn`, `mint_frozen`, `token_paused`, `non_transferable`, `scaled_amount`, `interest_bearing`, `unknown_extension` |
 
 ## Build and test notes
 

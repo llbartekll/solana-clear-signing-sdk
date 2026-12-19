@@ -1,10 +1,12 @@
 # Architecture
 
-The SDK renders one Solana instruction. It takes an enriched IDL, program
+The SDK can render one Solana instruction or review a sequence of them.
+Each render takes an enriched IDL, program
 address, raw instruction bytes, ordered account metas and optional account
 bytes. It returns canonical display fields plus SDK hints, presentation
-metadata and diagnostics. Transaction parsing and signing policy belong to
-the host.
+metadata and diagnostics. The host supplies parsed instructions or uses
+the [offline transaction parser](jupiter.md#resolve-a-message). The host
+controls account data and signing policy.
 
 For API examples see [integration](integration.md); for executable compatibility
 and provenance see [conformance](../conformance/README.md).
@@ -12,7 +14,7 @@ and provenance see [conformance](../conformance/README.md).
 ## Runtime
 
 ```text
-Host transaction parser
+Host or SDK transaction parser
   → program id + instruction bytes + ordered account metas
   → Srf39Client: resolve IDL, parse, verify binding, cache
   → Srf39Engine: identify → decode → resolve account links / provide / inject
@@ -20,10 +22,13 @@ Host transaction parser
   → SDK token bindings: account reads the pinned model cannot express
   → presentation provider: token metadata and local labels
   → RenderOutcome + diagnostics
+  → optional transaction reduction over the original decoded arguments
   → host preview and signing policy
 ```
 
-The core contains no networking or program-specific decoder branches. Swift
+The core performs no networking. IDLs drive canonical decoding. The SDK
+adds SPL-specific validation and transfer analysis in the presentation
+layer and uses the sRFC 41 plugin for transaction composition. Swift
 exposes domain types and maps errors. The generated UniFFI types are compiled
 into the same module and are therefore public symbols, but they are not a
 supported API: use the handwritten types only.
@@ -95,13 +100,15 @@ Supported shapes include:
 
 - Field and size discriminators; a single-candidate fallback when no
   discriminator is declared.
-- `u8`, little-endian `u32`/`u64`/`i64`, public keys, `u8` booleans, fixed
-  `u32`-prefixed options, structs, scalar `u8`/`u32` enums, fixed-size and
+- `u8`/`i8`, little-endian `u16`/`i16`/`u32`/`u64`/`i64`, public keys,
+  `u8` booleans, fixed and variable `u8`/`u32`-prefixed options, zeroable
+  options, structs, scalar `u8`/`u32` enums, fixed-size and
   `u32`/`u64` size-prefixed UTF-8 strings, and fixed-count arrays.
 - Defined-type links, including additional programs; unresolved or recursive
   type links are rejected during loading.
 - Positional accounts, remaining-account groups, local/cross-program account
-  links, provided/injected values, literals and top-level account-field reads.
+  links, provided/injected values including `argumentValueNode` for scales
+  and units, literals and top-level account-field reads.
 - Amount, date-time, duration and enum displays; `always`, `never` and
   `whenInjected` skipping; one-level struct flattening on top-level arguments.
 - Flat `${data.name}` and `${accounts.name}` interpolation. Fallback fields
@@ -109,17 +116,20 @@ Supported shapes include:
   arrays expand per element; other composite values use the reference's JSON
   representation, preserving declaration order and quoted `u64`/`i64` values.
 
-PDA definitions, errors, account defaults and instruction `byteDeltas` are
+PDA definitions, errors, account and argument defaults, instruction
+`extraArguments` and instruction `byteDeltas` are
 accepted only in positions where the display runtime ignores them; those subtrees are opaque and may use
 any node kind. Other unsupported node forms fail with a JSON path rather than
 being silently reinterpreted; inside a defined type the path is that of the
 definition. A document that does not have the expected JSON shape (for example,
 a missing required key) fails with the deserializer's message, without a path.
 
-Instruction `plugins` load, but the SDK does not read them: a `pluginNode`
-payload is opaque and never changes the rendered output. This includes the
-draft sRFC 41 value-flow plugin. Its merge and hide rules are not applied and
-its payload is not validated, so each instruction still renders on its own.
+The loader recognizes the version 2 `srfc41.valueFlow` instruction plugin.
+It validates account names and amount paths against the inlined types. A
+duplicate plugin, unsupported version, dangling reference, nonzero literal
+port, invalid condition or malformed scope rejects the descriptor. Other
+plugin payloads stay opaque. No plugin changes the canonical instruction
+display. The reduction stage is described [below](#transaction-reduction).
 
 Additional implementation constraints: `ticksPerSecond` must be a positive
 integer when present; enum discriminators must equal variant indexes; strings
@@ -167,11 +177,10 @@ or this implementation, not claims about all future Codama versions.
 
 ## System and Compute Budget
 
-The Swift package ships the upstream `solana-program/system` and
-`solana-program/compute-budget` IDLs byte for byte, display metadata included.
-`BundledSrf39IdlSource.solanaCorePrograms()` exposes them as an ordinary pinned
-source; no client uses it unless the host passes it in, so the host still
-chooses every IDL. [Conformance](../conformance/README.md) records the commits.
+The opt-in Swift source `BundledSrf39IdlSource.solanaCorePrograms()` includes
+the original Compute Budget IDL and a System IDL enriched with transaction
+flows. The original System fields and sentences are unchanged.
+[Conformance](../conformance/README.md) records the inputs and derivations.
 
 Their amounts need no account data: lamports carry a literal scale of 9 and the
 unit `SOL`, and the canonical text drops trailing zeros (`0.5 SOL`). Labels and
@@ -195,14 +204,14 @@ metas, duplicates and top-level instruction order. It ignores CPI instructions.
 Each instruction has its own rendered, unsupported or failed result; the UI
 does not label an entire transaction as clear-signed.
 
-The preview preserves canonical field order and labels and displays the canonical
-interpolated sentence when available. It uses SDK-presented amounts, local
-address labels and canonical date/duration strings without interpreting
-instruction names or mint addresses. Diagnostic messages and severity come
-straight from Rust; Swift does not infer missing token identities or scales.
-There are no program/digest-specific display rules in Swift. Hidden fields and
-business descriptions belong to the IDL's display
-metadata; unsupported descriptions are omitted rather than invented by the UI.
+**Previews** exercises the high-level transaction API on offline examples.
+**Subscriptions** uses the same API with parsed Devnet messages. In both
+tabs the UI uses SDK amounts, labels, warnings and `reliableSentence`.
+Addresses abbreviated in prose also have expandable full values. The demo
+shows the signed amount separately from any fee, recipient estimate and
+time-dependent wallet balance. An incomplete review identifies the affected
+instruction numbers.
+
 Technical details retain canonical values, raw bytes, account metas, diagnostics
 and IDL provenance. Zero timestamps stay canonical, without inferred meanings
 such as “no expiry”.
@@ -241,9 +250,10 @@ returned, checked against host metadata when there is any and refused above 19,
 the largest scale at which a `u64` amount can still reach one whole token. The
 same limit applies to host-supplied decimals and, in the overlay only, to a
 scale the strict renderer read from a linked account: the canonical value there
-stays the reference's. A mint with an unexpected size
-(Token-2022 extensions, for example) is used only when host metadata confirms
-its decimals. Accounts are read at render time: an authority created earlier in
+stays the reference's. A valid extended Token-2022 layout is recognized by owner, account
+type and framing. A malformed extension layout fails the binding. For a
+conventional linked layout with an unexpected length the host must confirm
+the scale. Accounts are read at render time: an authority created earlier in
 the same transaction does not exist yet, so its delegation stays raw.
 
 The strict engine decodes linked account bytes using the selected layout; it
@@ -269,8 +279,8 @@ reading as another address are dropped with a diagnostic.
 
 Token symbols and names are host-curated metadata with no issuer attestation.
 A readable render is not a transaction-validation or authorization verdict.
-On-chain IDL discovery, Token-2022 metadata parsing, remote token lists,
-transaction-level intent composition and signing controls are outside this MVP.
+The SDK leaves IDL discovery, remote token lists, CPI simulation and signing
+controls to the host. It ignores on-chain token names for identity.
 
 ## Extending the engine
 
@@ -279,3 +289,96 @@ meaningful decode/error cases. Preserve existing public semantics. Features
 that the pinned model cannot represent should remain explicit presentation
 extensions or be proposed upstream; do not silently reinterpret canonical
 output.
+
+## Token programs and transaction previews
+
+The bundled Associated Token Account, original SPL Token and Token-2022
+documents are derived from pinned sources. The [coverage table](implementation-status.md)
+lists the exclusions. `x-solana-clearsign` describes the mint, decimal
+source and warning rules. A checked amount can read the sender's decimal
+argument. The presentation layer compares it with available mint and host
+data. It falls back to raw base units on contradictions or a runtime scale
+above 19. A sender-controlled ticker is removed even if it matches the local
+symbol. Canonical display stays independently inspectable.
+
+The Token-2022 overlay verifies the owner, initialized base layout, account
+kind, zero padding and TLV framing. It excludes the 355-byte multisig layout,
+duplicate records and truncated payloads. A structurally valid but unknown
+extension produces a warning and disables estimates. The parser reads only
+the extension fields used by the preview. It does not validate every byte of
+opaque metadata. Token account initialization can also warn about the mint's
+default frozen state.
+
+For a checked transfer the signed integer debit is `gross`. A signed fee
+takes precedence over an estimate. Given a valid mint, the execution epoch
+selects the fee schedule. Its integer fee is
+`min(ceil(gross × basis_points / 10000), cap)` with a widening multiply.
+Without a fee extension the estimate is zero. Without evidence the fee and
+net amount stay unknown. A contradictory explicit fee, self-transfer,
+paused or non-transferable mint suppresses the net. A mint writable by an
+earlier step cannot supply a reliable estimate. The hook and permanent
+delegate keys come from the supplied mint bytes. A secondary UI estimate
+uses the host's timestamp for scaled or interest-bearing amounts. Interest
+uses the same `libm` exponential as the pinned SPL Token-2022 interface.
+These floating-point estimates never enter signing amounts or value-flow
+arithmetic.
+
+## Transaction reduction
+
+`Srf39Client::preview` and `preview_with_options` retain top-level order,
+one outcome per input, and account-read information. Swift `preview` also
+retains the original inputs. Warnings are derived from all outcomes. The
+client uses one IDL answer per program and caches raw account reads, including
+misses, for just one message. The host chooses how to obtain a consistent
+snapshot across addresses. Coverage measures decoding only.
+
+The reducer implements a conservative subset of the
+[draft sRFC 41](https://github.com/solana-foundation/SRFCs/discussions/12).
+It uses the same decoded arguments and presentation overlays as the
+individual instructions. No summary is offered for incomplete coverage,
+missing required metas, invalid account keys, an unpinned external IDL, more
+than 256 steps or a transaction without any flow declarations. Explicit
+inline descriptors are a host trust decision.
+
+1. **Annotate in order.** Resolve optional accounts, active conditions, mint
+   and owner associations, explicit amounts and whole balances. A false
+   predicate excludes the port. An unresolved amount, token or predicate
+   keeps the instruction visible. A negative signed value cannot become a
+   positive transfer. The host must provide the user's signing key explicitly.
+   Owner bindings never confer signing privileges.
+2. **Track evidence.** Balance knowledge is keyed by account, value kind and
+   mint. Native excess excludes rent and already wrapped SOL. A conditional
+   reset needs an explicit zero for its own domain. Writes invalidate known
+   amounts across domains before new resets take effect. Scoped resets
+   constrain the consumer, including the witness account and intervening
+   writes. A contradictory binding fails the preview.
+3. **Merge left to right.** Match ordered ports, token identities and equal
+   numeric amounts, or guard every symbolic junction and far-side balance.
+   A writable barrier, another possible deposit, a mixed junction or an
+   asymmetric consumed item prevents an unsafe fold. Preserve the transformer
+   and carry the concrete far-side addresses into its display. Never relay
+   a Token-2022 checked debit as an exact or minimum credit. A whole-balance
+   slot without an amount field cannot absorb a nonzero numeric amount. A wrapped-SOL
+   close needs evidence for both balances. Security warnings prevent folding.
+4. **Hide lifecycle steps.** Evaluate alternative groups of conditions in
+   order and recheck them in reverse to retract hides that lost their
+   witness. A merged survivor stays visible. Never return an empty review.
+5. **Present.** Keep zero-based original indices, amounts in base units,
+   display values, full addresses and any unaffected fields. Re-evaluate the
+   survivor's template only when its variables still have unambiguous values.
+   A single shared amount field can split into separate debit and credit
+   fields. All raw results remain available, including warnings from hidden
+   steps.
+
+The host can omit account state. The consequence is fewer symbolic merges.
+Only the supplied signing key can satisfy `isSigner`. The SDK does not label
+token accounts as belonging to the signer or verify that an address is a
+canonical ATA. The synthetic swap and single-plan Jupiter sRFC 41 descriptors
+are scoped to their demo examples. A hash binds the latter to the finalized
+message and its resolved address table.
+
+The [Jupiter v6 decoder](jupiter.md) separately reads top-level route
+arguments, account bindings and optional token state. It preserves the
+original instruction indices and leaves sRFC 39 coverage unchanged. The demo
+can compare these routes with finalized or simulated balances. Those
+observations never enter the reducer.

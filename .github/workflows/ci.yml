@@ -7,14 +7,25 @@ on:
     branches: ['**']
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   reference-oracle:
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20.18.0
+      - run: node --test examples/wallet-standard/*.test.mjs conformance/oracle/*.test.mjs
+      - name: Check pinned Jupiter v6 route layouts
+        run: node conformance/oracle/jupiter.mjs
       - name: Install pinned pnpm
         run: npm install --global pnpm@10.15.1
       - name: Install oracle dependencies
@@ -25,12 +36,13 @@ jobs:
         run: pnpm --dir conformance/oracle mainnet:verify
       - name: Verify the Subscriptions IDL derivation is reproducible
         run: pnpm --dir conformance/oracle author:verify
-      - name: Verify the bundled System and Compute Budget IDLs are the pinned upstream files
+      - name: Verify all seven core IDLs against pinned sources and derived descriptors
         run: pnpm --dir conformance/oracle author:core:verify
       - name: Verify committed devnet snapshots
         run: pnpm --dir conformance/oracle devnet:verify
 
   rust:
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,10 +53,12 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Lint
         run: cargo clippy --locked --all-features --all-targets -- -D warnings
+      - run: cargo test --locked
       - name: Test
         run: cargo test --locked --all-features
 
   apple:
+    timeout-minutes: 50
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4

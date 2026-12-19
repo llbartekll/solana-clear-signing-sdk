@@ -66,7 +66,7 @@ no build cache is restored.
   add the Git URL with an exact version:
 
 ```swift
-.package(url: "https://github.com/llbartekll/solana-clear-signing-sdk.git", exact: "0.1.0")
+.package(url: "https://github.com/llbartekll/solana-clear-signing-sdk.git", exact: "0.5.0")
 ```
 
 - CI runs on branch pushes and pull requests only. The release commit exists
@@ -75,10 +75,11 @@ no build cache is restored.
 
 ## Bundled IDLs
 
-`bindings/swift/Resources/Srf39Core/` (System and Compute Budget IDLs and their
-manifest) is a SwiftPM resource of the source target. It ships in the tagged
-tree, not in the XCFramework, so it does not affect the binary checksum. CI's
-`author:core:verify` keeps it identical to `vendor/idl/`.
+SwiftPM includes `bindings/swift/Resources/Srf39Core/` as a source resource.
+It contains System, Compute Budget, Associated Token Account, SPL Token,
+Token-2022, Stake and Memo descriptors plus their manifest. These files stay outside the
+XCFramework checksum. CI runs `author:core:verify` to check each upstream
+digest, deterministic derivation, bundled copy and manifest digest.
 
 ## Regenerated bindings
 
