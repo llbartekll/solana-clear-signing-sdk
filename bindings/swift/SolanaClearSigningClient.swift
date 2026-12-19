@@ -273,7 +273,7 @@ private final class CancellationRace<T: Sendable>: @unchecked Sendable {
     }
 }
 
-private extension SolanaInstructionInput {
+extension SolanaInstructionInput {
     var ffi: Srf39InstructionInputFfi {
         Srf39InstructionInputFfi(
             programId: programId,
@@ -366,6 +366,28 @@ private extension SolanaClearSigningError {
             self = .accountDecode(account: account, detail: detail)
         case let .Internal(detail):
             self = .internalFailure(detail: detail)
+        }
+    }
+}
+
+extension SolanaClearSigningClient {
+    /// Provide every top-level instruction in message order, with address tables resolved.
+    public func preview(
+        _ inputs: [SolanaInstructionInput], options: SolanaPreviewOptions = .init()
+    ) async throws -> SolanaTransactionPreview {
+        do {
+            let result = try await cancellable { [client] in
+                try await client.preview(inputs: inputs.map { $0.ffi }, options: options.ffi)
+            }
+            return SolanaTransactionPreview(
+                inputs: inputs,
+                summary: result.summary.map(SolanaIntentSummary.init),
+                instructions: result.instructions.map(SolanaRenderOutcome.init),
+                requiredAccounts: result.requiredAccounts,
+                missingAccounts: result.missingAccounts
+            )
+        } catch let error as RenderFailureFfi {
+            throw SolanaClearSigningError(error)
         }
     }
 }

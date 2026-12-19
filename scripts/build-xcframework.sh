@@ -48,6 +48,10 @@ rm -rf "$GEN" && mkdir -p "$GEN"
 cargo run --release --features bindgen --bin uniffi-bindgen -- \
   generate --library "target/release/$DYLIB" --language swift --out-dir "$GEN"
 
+# UniFFI 0.29 emits trailing spaces in Swift and C. Normalize both copies
+# before packaging the same headers that we keep in source control.
+sed -i '' -e 's/[[:blank:]]*$//' "$GEN"/*.swift "$GEN"/*.h
+
 echo "▸ headers + modulemap"
 HDR=target/ios-headers
 # One directory named after the module: Xcode copies the headers of every static

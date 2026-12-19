@@ -288,7 +288,12 @@ final class SubscriptionsFixtureTests: XCTestCase {
         XCTAssertEqual(rendered.canonical.fields, [])
         XCTAssertNil(rendered.canonical.interpolatedIntent)
         XCTAssertTrue(rendered.hints.interpolatedIntentSuppressed)
-        XCTAssertEqual(rendered.diagnostics.map(\.code), ["interpolated_intent_unavailable"])
+        XCTAssertNil(rendered.reliableSentence)
+        XCTAssertEqual(rendered.diagnostics.map(\.code), ["interpolated_intent_unavailable", "missing_required_account"])
+        XCTAssertEqual(rendered.diagnostics.map(\.severity), [.info, .warning])
+        let preview = try await client.preview([input(fixture: fixture, scenario: scenario)])
+        XCTAssertNil(preview.summary)
+        XCTAssertEqual(preview.warnings.map { $0.diagnostic.code }, ["missing_required_account"])
     }
 
     func testSubscribeMetadataCallbackControlsScaleAndMissingDecimalsStayRaw() async throws {

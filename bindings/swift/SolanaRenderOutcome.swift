@@ -21,6 +21,9 @@ public struct SolanaRenderedInstruction: Sendable, Equatable {
     public let hints: SolanaDisplayHints
     /// Annotations and presented token amounts; canonical text remains available.
     public let presentation: SolanaPresentationOverlay
+    /// Omitted if a scale, unsafe text or diagnostic contradicts the sentence.
+    public let reliableSentence: String?
+    public let transfer: SolanaTokenTransfer?
     /// In emission order. Branch on `code`, never on `message`.
     public let diagnostics: [SolanaDiagnostic]
 }
@@ -117,6 +120,7 @@ public enum SolanaDecimalsSource: Sendable, Equatable {
     /// The scale comes from `path` of the instruction account `account`
     /// (bound to `address`), decoded through `linkedAccount`.
     case accountField(account: String, address: String?, linkedAccount: String?, path: String, resolved: UInt8?)
+    case argument(name: String, resolved: UInt8?)
     case unsatisfied
 }
 
@@ -124,6 +128,7 @@ public enum SolanaUnitSource: Sendable, Equatable {
     case absent
     case literal(String)
     case accountField(account: String, address: String?, linkedAccount: String?, path: String, resolved: String?)
+    case argument(name: String, resolved: String?)
     case unsatisfied
 }
 
@@ -284,6 +289,8 @@ extension SolanaUnsupportedReason {
 extension SolanaRenderedInstruction {
     init(_ ffi: RenderedInstructionFfi) {
         canonical = InstructionDisplay(ffi.canonical)
+        reliableSentence = ffi.reliableSentence
+        transfer = ffi.transfer.map(SolanaTokenTransfer.init)
         idl = Srf39IdlBinding(ffi.idl)
         hints = SolanaDisplayHints(ffi.hints)
         presentation = SolanaPresentationOverlay(
@@ -439,6 +446,8 @@ extension SolanaDecimalsSource {
                 path: path,
                 resolved: resolved
             )
+        case let .argument(name, resolved):
+            self = .argument(name: name, resolved: resolved)
         case .unsatisfied:
             self = .unsatisfied
         }
@@ -460,6 +469,8 @@ extension SolanaUnitSource {
                 path: path,
                 resolved: resolved
             )
+        case let .argument(name, resolved):
+            self = .argument(name: name, resolved: resolved)
         case .unsatisfied:
             self = .unsatisfied
         }

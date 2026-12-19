@@ -1,18 +1,19 @@
 import Foundation
 
 extension BundledSrf39IdlSource {
-    /// Programs covered by `solanaCorePrograms()`: System and Compute Budget.
+    /// Programs covered by `solanaCorePrograms()`: System, Compute Budget, ATA, SPL Token Token-2022, Stake and Memo.
     public static let solanaCoreProgramIds: [String] = [
         "11111111111111111111111111111111",
         "ComputeBudget111111111111111111111111111111",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+        "Stake11111111111111111111111111111111111111",
+        "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
     ]
 
-    /// The System and Compute Budget IDLs shipped with the SDK.
-    ///
-    /// Both are the upstream `solana-program` documents byte for byte, display
-    /// metadata included, pinned by digest in the bundled manifest. Nothing
-    /// uses this source unless the host passes it to a client, usually behind
-    /// its own sources in an `Srf39IdlSourceChain`.
+    /// Pinned program descriptions, including derived token IDLs.
+    /// Place this source after custom sources to prefer application overrides.
     public static func solanaCorePrograms() throws -> BundledSrf39IdlSource {
         guard let manifestURL = Bundle.module.url(
             forResource: "srf39-manifest", withExtension: "json", subdirectory: "Srf39Core"

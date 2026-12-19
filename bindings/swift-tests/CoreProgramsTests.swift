@@ -8,11 +8,15 @@ final class CoreProgramsTests: XCTestCase {
 
     func testBundledIdlsRenderEveryFixtureScenarioWithPinnedDigests() async throws {
         let client = SolanaClearSigningClient(idlSource: try BundledSrf39IdlSource.solanaCorePrograms())
-        for fixtureName in ["system", "compute-budget"] {
+        for fixtureName in ["system", "compute-budget", "associated-token-account", "token", "token-2022", "stake", "memo"] {
             let fixture = try loadFixture(fixtureName)
             let expected = try loadExpected(fixtureName)
             let provenance = try loadProvenance(fixtureName)
-            XCTAssertEqual(provenance.rootSha256, provenance.idl.sourceSha256, fixtureName)
+            if fixtureName == "compute-budget" {
+                XCTAssertEqual(provenance.rootSha256, provenance.idl.sourceSha256, fixtureName)
+            } else {
+                XCTAssertNotEqual(provenance.rootSha256, provenance.idl.sourceSha256, fixtureName)
+            }
             for scenario in fixture.scenarios {
                 let name = "\(fixtureName)/\(scenario.name)"
                 let outcome = try await client.render(instruction: fixture.input(scenario))
@@ -29,6 +33,48 @@ final class CoreProgramsTests: XCTestCase {
                 XCTAssertEqual(rendered.idl.provenance.origin, .bundled, name)
                 XCTAssertEqual(rendered.idl.provenance.sourceId, "builtin:solana-core", name)
                 XCTAssertFalse(rendered.diagnostics.contains { $0.code == "idl_digest_unpinned" }, name)
+            }
+        }
+    }
+
+    func testMemoNeverPromotesUntrustedTextToASentence() async throws {
+        let client = SolanaClearSigningClient(idlSource: try BundledSrf39IdlSource.solanaCorePrograms())
+        let fixture = try loadFixture("memo")
+        for scenario in fixture.scenarios {
+            let input = fixture.input(scenario)
+            let preview = try await client.preview([input])
+            guard case let .rendered(step) = preview.instructions.first else { return XCTFail(scenario.name) }
+            XCTAssertNil(step.reliableSentence)
+            XCTAssertEqual(preview.inputs, [input])
+            if ["invalid", "nul"].contains(scenario.name) {
+                XCTAssertTrue(step.diagnostics.contains { $0.code == "decoded_text_altered" }, scenario.name)
+            }
+            if scenario.name == "bidi" { XCTAssertFalse(preview.warnings.isEmpty) }
+        }
+    }
+
+    func testStakeLegacyAuthorityPositions() async throws {
+        let client = SolanaClearSigningClient(idlSource: try BundledSrf39IdlSource.solanaCorePrograms())
+        let fixture = try loadFixture("stake")
+        for (name, index, count) in [("delegateStake", 2, 3), ("authorizeChecked", 1, 1), ("withdraw", 2, 2)] {
+            let scenario = try XCTUnwrap(fixture.scenarios.first { $0.name == name })
+            let modern = fixture.input(scenario)
+            var accounts = modern.accounts
+            let sysvars = ["SysvarC1ock11111111111111111111111111111111",
+                           "SysvarStakeHistory1111111111111111111111111",
+                           "StakeConfig11111111111111111111111111111111"]
+            accounts.insert(contentsOf: sysvars.prefix(count).map {
+                SolanaAccountMeta(pubkey: $0, isSigner: false, isWritable: false)
+            }, at: index)
+            let legacy = SolanaInstructionInput(programId: modern.programId, instructionData: modern.instructionData,
+                                                accounts: accounts, feePayer: modern.feePayer)
+            let preview = try await client.preview([modern, legacy])
+            XCTAssertEqual(preview.inputs, [modern, legacy])
+            guard case let .rendered(a) = preview.instructions[0], case let .rendered(b) = preview.instructions[1]
+            else { return XCTFail(name) }
+            XCTAssertEqual(a.canonical, b.canonical, name)
+            if name == "authorizeChecked" {
+                XCTAssertTrue(b.diagnostics.contains { $0.code == "authority_change" })
             }
         }
     }
@@ -59,15 +105,34 @@ final class CoreProgramsTests: XCTestCase {
         XCTAssertEqual(priced.diagnostics, [])
     }
 
+    func testTransactionPreviewPreservesUnknownInstructionsAndWarnings() async throws {
+        let client = SolanaClearSigningClient(idlSource: try BundledSrf39IdlSource.solanaCorePrograms())
+        func input(_ program: String, _ name: String) throws -> SolanaInstructionInput {
+            let fixture = try loadFixture(program)
+            return fixture.input(try XCTUnwrap(fixture.scenarios.first { $0.name == name }))
+        }
+        let approval = try input("token", "approveMax")
+        let transfer = try input("token-2022", "transferChecked")
+        let unknown = try input("associated-token-account", "unknown")
+        let preview = try await client.preview([approval, unknown, transfer, transfer])
+        XCTAssertEqual(preview.coverage, .partial)
+        XCTAssertEqual(preview.unsupportedIndices, [1])
+        XCTAssertEqual(preview.instructions.count, 4)
+        XCTAssertEqual(preview.missingAccounts, [transfer.accounts[1].pubkey])
+        XCTAssertTrue(preview.warnings.contains { $0.instructionIndex == 0 && $0.diagnostic.code == "unlimited_approval" })
+        XCTAssertTrue(preview.warnings.contains { $0.instructionIndex == 2 && $0.diagnostic.code == "possible_transfer_fee" })
+        XCTAssertNil(token2022TransferFee(owner: transfer.programId, data: Data(), gross: 1, epoch: 0))
+    }
+
     func testCoreProgramsAreOptIn() async throws {
-        XCTAssertEqual(BundledSrf39IdlSource.solanaCoreProgramIds, [systemProgram, computeBudget])
+        XCTAssertEqual(BundledSrf39IdlSource.solanaCoreProgramIds, [systemProgram, computeBudget, "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL", "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", "Stake11111111111111111111111111111111111111", "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"])
         let core = try BundledSrf39IdlSource.solanaCorePrograms()
         for programId in BundledSrf39IdlSource.solanaCoreProgramIds {
             let document = try await core.idl(for: programId)
             XCTAssertEqual(document?.programId, programId)
             XCTAssertNotNil(document?.provenance.expectedSHA256)
         }
-        let other = try await core.idl(for: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")
+        let other = try await core.idl(for: "So11111111111111111111111111111111111111112")
         XCTAssertNil(other)
     }
 

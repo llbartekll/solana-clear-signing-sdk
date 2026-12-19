@@ -5,7 +5,7 @@
     {
       "programId": "11111111111111111111111111111111",
       "file": "system.json",
-      "sha256": "bb1a83194457a7fc735f9e5a806ecaced94a17276fc7b45f356171810f15b63a",
+      "sha256": "058c4e312292a201e271c6e9fcd5ebc7e90fc96de418631a0a154e3dd3fbbb8e",
       "version": "0.0.1",
       "reference": "https://github.com/solana-program/system/blob/7cd1035ddad7bd655a4db69f80be8dd9110b812f/idl.json"
     },
@@ -15,6 +15,41 @@
       "sha256": "1a2e18158513353622cb6e39c075dc06731af76975af33df1468966d24e1ca95",
       "version": "0.0.1",
       "reference": "https://github.com/solana-program/compute-budget/blob/1dff7079c5bc549c8190c9d32c0df48e75a16cb4/idl.json"
+    },
+    {
+      "programId": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "file": "associated-token-account.json",
+      "sha256": "3cf8b5590d784ca86475674fe3cc94bbb821adca52653b987548ae5917fe85c3",
+      "version": "0.1.0",
+      "reference": "https://github.com/solana-program/associated-token-account/blob/efac70a21530802adc55b61259469d8c309b5d09/idl.json"
+    },
+    {
+      "programId": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "file": "token.json",
+      "sha256": "fa2c8590187cea7adcf0a5e9def0a993e4c458dab6de7bad8589780bca87a3d4",
+      "version": "3.3.0",
+      "reference": "https://github.com/solana-program/token/blob/a33cf713bb4372a7fdfd530deb43d72db6c5b939/idl.json"
+    },
+    {
+      "programId": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "file": "token-2022.json",
+      "sha256": "8bedce657a8d9f2c6b99e5f5522136510e254767f57a5d83a0ed09e641d6ba8a",
+      "version": "3.0.1",
+      "reference": "https://github.com/solana-program/token-2022/blob/2b687f193bfa3c985bdcbf68de410eaae3089a9b/idl.json"
+    },
+    {
+      "programId": "Stake11111111111111111111111111111111111111",
+      "file": "stake.json",
+      "sha256": "f3d9183b6e5632d599d2313b3329996138ae8056a8d0758041c31c21132f1120",
+      "version": "5.1.1",
+      "reference": "https://github.com/solana-program/stake/blob/5df06a81c8d4021def9f7771edd350aad8d51269/idl.json"
+    },
+    {
+      "programId": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "file": "memo.json",
+      "sha256": "aca11d5b5f7d5ab3e52f31cd6bbc8813282dc201422060bf0d8a9b3a3e50cfe3",
+      "version": "4.0.0",
+      "reference": "https://github.com/solana-program/memo/blob/f6519e42edd155e48f40d8b6a5f735d41f4c747f/idl.json"
     }
   ]
 }

@@ -14,7 +14,7 @@ public struct SolanaTokenMetadata: Sendable, Equatable {
     public let name: String?
     /// Scales explicitly bound token amounts; otherwise only cross-checks the IDL scale.
     public let decimals: UInt8?
-    /// Cross-check only: compared with the fetched account owner.
+    /// Cross-checks the fetched owner or the program required by a checked instruction.
     public let tokenProgram: String?
 
     public init(

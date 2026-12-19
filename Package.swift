@@ -39,8 +39,10 @@ let package = Package(
                 "Srf39CorePrograms.swift",
                 "SolanaPresentation.swift",
                 "SolanaRenderOutcome.swift",
+                "SolanaTransactionPreview.swift",
+                "SolanaTransactionWire.swift",
             ],
-            // Upstream System and Compute Budget IDLs, written by
+            // Pinned core-program IDLs (including derived token IDLs), written by
             // `conformance/oracle/author_core_programs.mjs`.
             resources: [.copy("Resources/Srf39Core")]
         ),
