@@ -1,0 +1,170 @@
+{
+  "source": "https://github.com/solana-foundation/SRFCs/discussions/12",
+  "commitment": "finalized",
+  "slot": 334092668,
+  "version": 0,
+  "blockTime": 1744906464,
+  "transaction": {
+    "message": {
+      "accountKeys": [
+        "9JqWf5BVD2hEw6pHGcy4u3rFgSguxhjM5R33UZyDj5Vj",
+        "4AC6JSdH9biUFSqXRXdgnDFwpLwGbiBNEZZnEBMXYDSA",
+        "E32WduVTqEuDZHMC4n9ggvKghjHk4P9fQ8w4evLxFWrP",
+        "9hCLuXrQrHCU9i7y648Nh7uuWKHUsKDiZ5zyBHdZPWtG",
+        "DYgKiAnyGubfe4tu7EEXDxWMXK49jXarqZqbdCW8iyiu",
+        "Gn8EMpP9mpMHatcDTcujkEp7F7WUAJFyqmZaRk57jQsq",
+        "9tBq9FUaxDTA6yKArbTTX9HTmeDNk4w8DMEmd1wcnuaa",
+        "ComputeBudget111111111111111111111111111111",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "11111111111111111111111111111111",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+        "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B",
+        "D8cy77BBepLMngZx6ZukaTff5hCt1HrWyKk3Hnd9oitf"
+      ],
+      "addressTableLookups": [
+        {
+          "accountKey": "QNwFYFbPBo3X9BGMKBKX64sdEFWSNvNsyVq85TbHRHv",
+          "readonlyIndexes": [
+            104,
+            77,
+            112
+          ],
+          "writableIndexes": [
+            110,
+            151,
+            154,
+            157,
+            153
+          ]
+        }
+      ],
+      "header": {
+        "numReadonlySignedAccounts": 0,
+        "numReadonlyUnsignedAccounts": 7,
+        "numRequiredSignatures": 1
+      },
+      "instructions": [
+        {
+          "accounts": [],
+          "data": "JGHE5u",
+          "programIdIndex": 7,
+          "stackHeight": 1
+        },
+        {
+          "accounts": [],
+          "data": "3NGfDWER2zE3",
+          "programIdIndex": 7,
+          "stackHeight": 1
+        },
+        {
+          "accounts": [
+            0,
+            1,
+            0,
+            19,
+            9,
+            10
+          ],
+          "data": "2",
+          "programIdIndex": 8,
+          "stackHeight": 1
+        },
+        {
+          "accounts": [
+            0,
+            1
+          ],
+          "data": "3Bxs4ThwQbE4vyj5",
+          "programIdIndex": 9,
+          "stackHeight": 1
+        },
+        {
+          "accounts": [
+            1
+          ],
+          "data": "J",
+          "programIdIndex": 10,
+          "stackHeight": 1
+        },
+        {
+          "accounts": [
+            10,
+            0,
+            1,
+            2,
+            11,
+            12,
+            3,
+            13,
+            11,
+            20,
+            0,
+            21,
+            14,
+            1,
+            2,
+            15,
+            16,
+            17,
+            10,
+            4,
+            18,
+            5,
+            6,
+            11
+          ],
+          "data": "PrpFmsY4d26dKbdKMZJ1NLCQg833h4Xs11161KGWtTfMioVh",
+          "programIdIndex": 11,
+          "stackHeight": 1
+        },
+        {
+          "accounts": [
+            1,
+            0,
+            0
+          ],
+          "data": "A",
+          "programIdIndex": 10,
+          "stackHeight": 1
+        }
+      ],
+      "recentBlockhash": "6BeeybCPWuwSnXvSkZ5TYPg1SZnT3Z5LoAkTpQP7BN7x"
+    },
+    "signatures": [
+      "23zbQ7bLwQHgx5y7DDpv1Yd9i9ZFW1kRKNhjwAhF1Weu6sAEKwCjyZq1VhF2iqs24wKGLkXQBmaM12QU61sYkYZC"
+    ]
+  },
+  "meta": {
+    "err": null,
+    "loadedAddresses": {
+      "readonly": [
+        "So11111111111111111111111111111111111111112",
+        "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+        "E64NGkDLLCdQ2yFNPcavaKptrEgmiQaNykUuLC1Qgwyp"
+      ],
+      "writable": [
+        "ExzRQpcDY7qZVnSe44p8NWEHZeP1YAMrSPLQMKUPkZGu",
+        "7PyEvjf8RGq9MJZcdJB9qkaSiEtpxT23yjcczKtW28bN",
+        "2qCfBusWok6TwxiwewvfrXBTVmG68bwg9fRU15TxYmoN",
+        "93wi17d5gtVYyvj3Fs9zX2NFgwJB3prQkXuUsrKE3rmn",
+        "61YSJnjDL2BisvSKkpaUpD2BRNibpQVqHUFLwA5R5tEw"
+      ]
+    },
+    "innerInstructions": [
+      {
+        "index": 2
+      },
+      {
+        "index": 5
+      }
+    ]
+  },
+  "wrappedAccount": "4AC6JSdH9biUFSqXRXdgnDFwpLwGbiBNEZZnEBMXYDSA",
+  "preLamports": 0,
+  "outputMint": "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B",
+  "decimals": 6,
+  "destination": "E32WduVTqEuDZHMC4n9ggvKghjHk4P9fQ8w4evLxFWrP",
+  "before": "1385990820",
+  "after": "1394112642"
+}

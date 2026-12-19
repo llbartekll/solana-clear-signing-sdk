@@ -1,0 +1,130 @@
+{
+  "empty": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": ""
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "text": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "Opłata 🌍"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "nul": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "xy"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "bidi": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "123‮456"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "invalid": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "�"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "large": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "transfer-checked-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "fbd7e9578c4170678a6af7f5c98afee9"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "replay-6-ix4-mainnet": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "163db68f857e22d62ce758ef0b8c0bb1"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "replay-8-ix1-mainnet": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "1797597665026222769"
+      },
+      {
+        "label": "Account",
+        "value": "GG1RgQXuzmPniNJFZdn5H5GYrEwP7oSws9F7BTRaWs9F"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  },
+  "replay-9-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Memo",
+        "value": "FBA"
+      }
+    ],
+    "intent": "Add memo",
+    "interpolatedIntent": null
+  }
+}

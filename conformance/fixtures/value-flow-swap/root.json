@@ -1,0 +1,166 @@
+{
+  "kind": "rootNode",
+  "standard": "codama",
+  "version": "1.8.0",
+  "program": {
+    "kind": "programNode",
+    "name": "demoSwap",
+    "publicKey": "DyRkUpQxYG2VnP2SkMdQs5BTsVPeKCpSHLxzByc2Sxvj",
+    "version": "1.0.0",
+    "instructions": [
+      {
+        "kind": "instructionNode",
+        "name": "swap",
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Swap",
+          "interpolatedIntent": "Swap ${data.amountIn} for at least ${data.minimumOut}"
+        },
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "source",
+            "isWritable": true,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "From"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "destination",
+            "isWritable": true,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "To"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "inputMint",
+            "isWritable": false,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Input mint"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "outputMint",
+            "isWritable": false,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Output mint"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "amountIn",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u64",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "numberValueNode",
+                  "number": 9
+                }
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Send"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "minimumOut",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u64",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "numberValueNode",
+                  "number": 6
+                },
+                "unit": {
+                  "kind": "stringValueNode",
+                  "string": "DEMO"
+                }
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Minimum received"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "platformFeeBps",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u16",
+              "endian": "le"
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Platform fee (bps)"
+            }
+          }
+        ],
+        "plugins": [
+          {
+            "kind": "pluginNode",
+            "name": "srfc41.valueFlow",
+            "payload": {
+              "version": 2,
+              "inputs": [
+                {
+                  "kind": "valueFlowPortNode",
+                  "account": "source",
+                  "valueKind": "splToken",
+                  "amount": {
+                    "kind": "argumentAmountNode",
+                    "argument": "amountIn"
+                  },
+                  "token": {
+                    "kind": "accountMintTokenNode",
+                    "fallbackAccount": "inputMint"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "kind": "valueFlowPortNode",
+                  "account": "destination",
+                  "valueKind": "splToken",
+                  "amount": {
+                    "kind": "argumentAmountNode",
+                    "argument": "minimumOut"
+                  },
+                  "token": {
+                    "kind": "accountMintTokenNode",
+                    "fallbackAccount": "outputMint"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

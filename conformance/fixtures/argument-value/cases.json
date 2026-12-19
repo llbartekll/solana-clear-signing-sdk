@@ -1,0 +1,27 @@
+{
+  "programAddress": "11111111111111111111111111111111",
+  "accounts": [
+    {
+      "address": "So11111111111111111111111111111111111111112",
+      "role": "readonly"
+    }
+  ],
+  "dataBase64": "AGDjFgAAAAAABlVTREM=",
+  "scenarios": [
+    {
+      "name": "unbound"
+    },
+    {
+      "name": "bound",
+      "dataBase64": "AWDjFgAAAAAABlVTREM="
+    },
+    {
+      "name": "extreme",
+      "dataBase64": "AGDjFgAAAAAA/1VTREM="
+    },
+    {
+      "name": "nonnumeric",
+      "dataBase64": "AmDjFgAAAAAAbm9wZVVTREM="
+    }
+  ]
+}

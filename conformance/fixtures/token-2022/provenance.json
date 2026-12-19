@@ -1,0 +1,157 @@
+{
+  "capturedScenarios": [
+    {
+      "blockTime": 1797421123,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "destinationPost": "9847543236",
+      "destinationPre": "9837543236",
+      "instructionIndex": 0,
+      "name": "pyusd-transfer-checked-mainnet",
+      "signature": "PMEGuPGQPitMee5cm4vzfq5zAUx6znyz6MBGg3KWsEnZfDMunasf1ksUNVTdRcBQvofyYh4JJpUhqoSJUztuGMv",
+      "slot": 482191329,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797421210,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "destinationPost": "2256473879470",
+      "destinationPre": "2046913879470",
+      "instructionIndex": 3,
+      "name": "usdg-transfer-checked-mainnet",
+      "signature": "BMZK7VRph1QG7h5jhM3EBBzzfvSawLm6YF1g9HhHkFSb8Fa51McPv4m2vCyqay5LFPLY9Qp1pLyKUpJ4GBHZc81",
+      "slot": 482191735,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797399823,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "destinationPost": "5092042",
+      "destinationPre": "8",
+      "instructionIndex": 0,
+      "name": "bern-transfer-checked-fee-mainnet",
+      "signature": "64Kep8dsNki5iTjvqpB2KimaAmp59dzESicyJxDjBccabgLwfrxUUW7hviRPjxo5kqggJkPHxeeMbkpRASLvUHRh",
+      "slot": 482093329,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797286502,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "destinationPost": "627857714",
+      "destinationPre": "464233399",
+      "instructionIndex": 4,
+      "name": "bern-transfer-checked-fee-large-mainnet",
+      "signature": "xSHuAoNazAzrZ8yJgnzfppbAB2nRfayPgrEMVh6ivUh3ypEAoXq62W2QBtq6kvc3PNPtSJekqdTAUb48oLKDWh2",
+      "slot": 481571565,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797382086,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "destinationPost": "637119066",
+      "destinationPre": "637119066",
+      "instructionIndex": 1,
+      "name": "bern-transfer-checked-one-unit-mainnet",
+      "signature": "oxd8Lo7DNWc3rsXETzzSGoW17qNmoSc1evkkBc7DsA47nfjMHyZaw8ku3ptZtund7fdqUkCivEm9hmBEwGCe53p",
+      "slot": 482011593,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797399823,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "instructionIndex": 1,
+      "name": "bern-harvest-withheld-to-mint-mainnet",
+      "signature": "64Kep8dsNki5iTjvqpB2KimaAmp59dzESicyJxDjBccabgLwfrxUUW7hviRPjxo5kqggJkPHxeeMbkpRASLvUHRh",
+      "slot": 482093329,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797399823,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "instructionIndex": 2,
+      "name": "bern-close-account-mainnet",
+      "signature": "64Kep8dsNki5iTjvqpB2KimaAmp59dzESicyJxDjBccabgLwfrxUUW7hviRPjxo5kqggJkPHxeeMbkpRASLvUHRh",
+      "slot": 482093329,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797420845,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "instructionIndex": 8,
+      "name": "pyusd-set-authority-mainnet",
+      "signature": "5tB3jCxyUxUFZktyEcsMrHF97vU3KGkLxcevD5EFgF4itmZj7fcQpSY2Fr55jrN3PR4FAJ2EfMV7CgduvzaZZGsw",
+      "slot": 482190051,
+      "transactionVersion": 0
+    },
+    {
+      "blockTime": 1797414403,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "instructionIndex": 6,
+      "name": "bern-burn-checked-mainnet",
+      "signature": "3fY1yKtsnsW6cF4V9E573An1vvHZyYvf5bnKu7eNzFbemVzTb8wxyjkTvJ5Zvr4jpE4z9JfMky6DNYv7T1EFnxw7",
+      "slot": 482160442,
+      "transactionVersion": "legacy"
+    },
+    {
+      "blockTime": 1797307634,
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "instructionIndex": 0,
+      "name": "bern-burn-v1-transaction-mainnet",
+      "signature": "2ixi61gvfd2dHz3ndeFieEZRjV7bSaGG9MiyaCFzquWpU3HJs1x5DFAgjFVxUUmZLwgvKZScBpaJP1EmPU9e8o7E",
+      "slot": 481668961,
+      "transactionVersion": 1
+    },
+    {
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "caseIndex": 9,
+      "instructionIndex": 1,
+      "messageFile": "conformance/captures/legacy-messages.json",
+      "messageSha256": "9011814caedb9c8f6f5a888ac22e17811efcee946b2b49dfda11c569f90f4c2e",
+      "name": "transfer-checked-with-fee-1-example"
+    },
+    {
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "caseIndex": 10,
+      "instructionIndex": 2,
+      "messageFile": "conformance/captures/legacy-messages.json",
+      "messageSha256": "80d7da57536f6e011a130d08e54d5c272736fb1161da5b21018bca4b6c0d0a15",
+      "name": "transfer-checked-with-fee-2-example"
+    },
+    {
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "caseIndex": 11,
+      "instructionIndex": 1,
+      "messageFile": "conformance/captures/legacy-messages.json",
+      "messageSha256": "79b20cc463a12736408535fd09ff0c63017776607b22f582d5c9577523409aff",
+      "name": "transfer-checked-with-fee-3-example"
+    },
+    {
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "caseIndex": 12,
+      "instructionIndex": 2,
+      "messageFile": "conformance/captures/legacy-messages.json",
+      "messageSha256": "34de1719907857b1c94e8e1817c87e913a4fa8fffbbbf46373b82ba663c2ec04",
+      "name": "transfer-checked-with-fee-4-example"
+    },
+    {
+      "capture": "conformance/captures/token-2022/token-2022-snapshots.json",
+      "caseIndex": 13,
+      "instructionIndex": 1,
+      "messageFile": "conformance/captures/legacy-messages.json",
+      "messageSha256": "49232adc789b5e7b2d0716f201bad1d4b9e9cc3dd8a1017f2a0b2f6fed88aa0b",
+      "name": "transfer-checked-with-fee-5-example"
+    }
+  ],
+  "idl": {
+    "commit": "2b687f193bfa3c985bdcbf68de410eaae3089a9b",
+    "path": "idl.json",
+    "programVersion": "3.0.1",
+    "repository": "https://github.com/solana-program/token-2022",
+    "sourceSha256": "8ab5002283f879c79531e6f8b78aceb5a35d5fbfc4d0330d6ead138ba3fc5f43",
+    "vendoredCopy": "vendor/idl/token-2022.json"
+  },
+  "notes": [
+    "Derived by author_core_programs.mjs with SDK displays and sRFC 41 value-flow metadata. The source and derived hashes are recorded separately.",
+    "Cases with signatures come from mainnet. Explicit fee examples use local synthetic messages. Other scenarios are synthetic."
+  ],
+  "rootSha256": "8bedce657a8d9f2c6b99e5f5522136510e254767f57a5d83a0ed09e641d6ba8a"
+}

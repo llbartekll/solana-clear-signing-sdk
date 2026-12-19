@@ -1,0 +1,360 @@
+{
+  "kind": "rootNode",
+  "standard": "codama",
+  "version": "1.8.0",
+  "program": {
+    "kind": "programNode",
+    "name": "routeReplay",
+    "publicKey": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+    "version": "1.0.0",
+    "instructions": [
+      {
+        "kind": "instructionNode",
+        "name": "route",
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Swap",
+          "interpolatedIntent": "Quoted at ${data.quotedOutAmount} for ${data.inAmount}"
+        },
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "tokenProgram",
+            "isWritable": false,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "userTransferAuthority",
+            "isWritable": true,
+            "isSigner": true,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "userSourceTokenAccount",
+            "isWritable": true,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "From"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "userDestinationTokenAccount",
+            "isWritable": true,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Destination"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "destinationTokenAccount",
+            "isWritable": false,
+            "isSigner": false,
+            "isOptional": true,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "destinationMint",
+            "isWritable": false,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Output mint"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "platformFeeAccount",
+            "isWritable": true,
+            "isSigner": false,
+            "isOptional": true,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "label": "Fee account"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "eventAuthority",
+            "isWritable": false,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
+          },
+          {
+            "kind": "instructionAccountNode",
+            "name": "program",
+            "isWritable": false,
+            "isSigner": false,
+            "isOptional": false,
+            "display": {
+              "kind": "instructionAccountDisplayNode",
+              "skip": "always"
+            }
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "tagLow",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 2546669541
+            },
+            "defaultValueStrategy": "omitted"
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "tagHigh",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 716039034
+            },
+            "defaultValueStrategy": "omitted"
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "stepCount",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 1
+            },
+            "defaultValueStrategy": "omitted"
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "singleStep",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u32",
+              "endian": "le"
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 16802842
+            },
+            "defaultValueStrategy": "omitted"
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "inAmount",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u64",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "numberValueNode",
+                  "number": 9
+                },
+                "unit": {
+                  "kind": "stringValueNode",
+                  "string": "WSOL"
+                }
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Send"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "quotedOutAmount",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u64",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "numberValueNode",
+                  "number": 6
+                },
+                "unit": {
+                  "kind": "stringValueNode",
+                  "string": "tokens"
+                }
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Quoted output"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "slippageBps",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u16",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "numberValueNode",
+                  "number": 2
+                },
+                "unit": {
+                  "kind": "stringValueNode",
+                  "string": "%"
+                }
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Slippage tolerance"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "platformFeeBps",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "numberValueNode",
+                  "number": 2
+                },
+                "unit": {
+                  "kind": "stringValueNode",
+                  "string": "%"
+                }
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "label": "Platform fee"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "sizeDiscriminatorNode",
+            "size": 35
+          },
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "tagLow",
+            "offset": 0
+          },
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "tagHigh",
+            "offset": 4
+          },
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "stepCount",
+            "offset": 8
+          },
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "singleStep",
+            "offset": 12
+          }
+        ],
+        "plugins": [
+          {
+            "kind": "pluginNode",
+            "name": "srfc41.valueFlow",
+            "payload": {
+              "version": 2,
+              "inputs": [
+                {
+                  "kind": "valueFlowPortNode",
+                  "valueKind": "splToken",
+                  "account": "userSourceTokenAccount",
+                  "amount": {
+                    "kind": "argumentAmountNode",
+                    "argument": "inAmount"
+                  },
+                  "token": {
+                    "kind": "accountMintTokenNode"
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "kind": "valueFlowPortNode",
+                  "valueKind": "splToken",
+                  "account": [
+                    "destinationTokenAccount",
+                    "userDestinationTokenAccount"
+                  ],
+                  "amount": {
+                    "kind": "argumentAmountNode",
+                    "argument": "quotedOutAmount"
+                  },
+                  "token": {
+                    "kind": "accountMintTokenNode",
+                    "fallbackAccount": "destinationMint"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

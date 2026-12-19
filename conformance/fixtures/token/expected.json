@@ -1,0 +1,990 @@
+{
+  "transferChecked": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "1.5"
+      },
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "To",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Authority",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Transfer tokens",
+    "interpolatedIntent": "Transfer 1.5 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+  },
+  "approveMax": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "18446744073709551615 base units"
+      },
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Delegate",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Owner",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Approve delegate",
+    "interpolatedIntent": "Approve 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ to spend 18446744073709551615 base units from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "approveChecked": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "18446744073709.551615"
+      },
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Delegate",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Owner",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Approve delegate",
+    "interpolatedIntent": "Approve 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 to spend 18446744073709.551615 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "setOwner": {
+    "fields": [
+      {
+        "label": "New Authority",
+        "value": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Owner",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #4",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Transfer token account ownership",
+    "interpolatedIntent": "Make US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx the owner of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh and its tokens"
+  },
+  "close": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Recipient",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Owner",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Close token account",
+    "interpolatedIntent": "Close 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh and send all its SOL to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "batchUnsupported": null,
+  "initializeAccount": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Owner",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Initialize token account",
+    "interpolatedIntent": "Initialize token account 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh for mint 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "initializeMultisig": {
+    "fields": [
+      {
+        "label": "Required Signatures",
+        "value": "2"
+      },
+      {
+        "label": "Multisig",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Signers #1",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Signers #2",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Signers #3",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Signers #4",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Initialize multisig",
+    "interpolatedIntent": "Initialize multisig 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh requiring 2 signatures"
+  },
+  "transfer": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "123456789 base units"
+      },
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "To",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Transfer tokens",
+    "interpolatedIntent": "Transfer 123456789 base units from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "setCloseAuthority": {
+    "fields": [
+      {
+        "label": "New Authority",
+        "value": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Owner",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #4",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Set close authority",
+    "interpolatedIntent": "Allow k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn to close 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh and take its SOL"
+  },
+  "setMintAuthority": {
+    "fields": [
+      {
+        "label": "New Authority",
+        "value": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Owner",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #4",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Set mint authority",
+    "interpolatedIntent": "Allow k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn to mint new tokens of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "setFreezeAuthority": {
+    "fields": [
+      {
+        "label": "New Authority",
+        "value": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn"
+      },
+      {
+        "label": "Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Owner",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #4",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Set freeze authority",
+    "interpolatedIntent": "Allow k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn to freeze accounts of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "mintTo": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "123456789 (raw)"
+      },
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "To",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Mint Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Mint tokens",
+    "interpolatedIntent": null
+  },
+  "freezeAccount": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Owner",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Freeze token account",
+    "interpolatedIntent": "Freeze 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "thawAccount": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Owner",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Thaw token account",
+    "interpolatedIntent": "Thaw 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "initializeAccount2": {
+    "fields": [
+      {
+        "label": "Owner",
+        "value": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn"
+      },
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      }
+    ],
+    "intent": "Initialize token account",
+    "interpolatedIntent": "Initialize token account 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh for mint 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "syncNative": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Sync wrapped SOL",
+    "interpolatedIntent": "Sync the wrapped SOL balance of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "initializeAccount3": {
+    "fields": [
+      {
+        "label": "Owner",
+        "value": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn"
+      },
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      }
+    ],
+    "intent": "Initialize token account",
+    "interpolatedIntent": "Initialize token account 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh for mint 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "initializeMultisig2": {
+    "fields": [
+      {
+        "label": "Required Signatures",
+        "value": "2"
+      },
+      {
+        "label": "Multisig",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Signers #1",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Signers #2",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Signers #3",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Signers #4",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Signers #5",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Initialize multisig",
+    "interpolatedIntent": "Initialize multisig 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh requiring 2 signatures"
+  },
+  "initializeMint2": {
+    "fields": [
+      {
+        "label": "Decimals",
+        "value": "6"
+      },
+      {
+        "label": "Mint Authority",
+        "value": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn"
+      },
+      {
+        "label": "Freeze Authority",
+        "value": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn"
+      },
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Initialize mint",
+    "interpolatedIntent": "Initialize mint 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh with 6 decimals"
+  },
+  "getAccountDataSize": {
+    "fields": [
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Get account data size",
+    "interpolatedIntent": "Get the account size for mint 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "initializeImmutableOwner": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Initialize immutable owner",
+    "interpolatedIntent": "Make the owner of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh immutable"
+  },
+  "amountToUiAmount": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "123456789 base units"
+      },
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Convert amount to UI amount",
+    "interpolatedIntent": null
+  },
+  "withdrawExcessLamports": {
+    "fields": [
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "To",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Withdraw excess SOL",
+    "interpolatedIntent": "Withdraw excess SOL from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "unwrapAllLamports": {
+    "fields": [
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "To",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Unwrap all SOL",
+    "interpolatedIntent": "Unwrap the entire SOL balance of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "unwrapLamports": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.123456789 SOL"
+      },
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "To",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #3",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Unwrap SOL",
+    "interpolatedIntent": "Unwrap 0.123456789 SOL from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "unrecognizedAuthority": null,
+  "truncatedOwner": null,
+  "unwrapInvalidTag": null,
+  "transferChecked-255": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000018446744073709551615"
+      },
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "To",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Authority",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Multi Signers #1",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Multi Signers #2",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Transfer tokens",
+    "interpolatedIntent": "Transfer 0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000018446744073709551615 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+  },
+  "initializeMint-withoutFreeze": {
+    "fields": [
+      {
+        "label": "Decimals",
+        "value": "6"
+      },
+      {
+        "label": "Mint Authority",
+        "value": "CktRuQ2mttgRGkXJtyksdKHjUdc2C4TgDzyB98oEzy8"
+      },
+      {
+        "label": "Freeze Authority",
+        "value": "none"
+      },
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Initialize mint",
+    "interpolatedIntent": "Initialize mint 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh with 6 decimals"
+  },
+  "uiAmountToAmount-decimal": {
+    "fields": [
+      {
+        "label": "UI Amount",
+        "value": "12.340"
+      },
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Convert a UI amount to base units",
+    "interpolatedIntent": null
+  },
+  "uiAmountToAmount-empty": {
+    "fields": [
+      {
+        "label": "UI Amount",
+        "value": ""
+      },
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Convert a UI amount to base units",
+    "interpolatedIntent": null
+  },
+  "uiAmountToAmount-unsafe": {
+    "fields": [
+      {
+        "label": "UI Amount",
+        "value": "10"
+      },
+      {
+        "label": "Mint",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Convert a UI amount to base units",
+    "interpolatedIntent": null
+  },
+  "approve-checked-ix0-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "17136216.912225"
+      },
+      {
+        "label": "Token Account",
+        "value": "GdrJnW8drEHqkA7ZWoszws7pvt1t1T5zMsJxjMh2S63q"
+      },
+      {
+        "label": "Mint",
+        "value": "63cL4hHbkRStqMvhAudXkPsydRASp3yr7iPQemqmAcD2"
+      },
+      {
+        "label": "Delegate",
+        "value": "27XvkQ39QwePgDbhczSjR8pYFYE26boXMar1P27G1oay"
+      },
+      {
+        "label": "Owner",
+        "value": "ELoUtm3GwP4d85L3eSX55gsaStqY7bGmaXEbPvSbDvr1"
+      }
+    ],
+    "intent": "Approve delegate",
+    "interpolatedIntent": "Approve 27XvkQ39QwePgDbhczSjR8pYFYE26boXMar1P27G1oay to spend 17136216.912225 63cL4hHbkRStqMvhAudXkPsydRASp3yr7iPQemqmAcD2 from GdrJnW8drEHqkA7ZWoszws7pvt1t1T5zMsJxjMh2S63q"
+  },
+  "burn-checked-ix0-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "46932952494"
+      },
+      {
+        "label": "Token Account",
+        "value": "HWA6SSwyqBEqmG3KR4HUvL9YrAGekcsxSGqCzG6q8hEQ"
+      },
+      {
+        "label": "Mint",
+        "value": "PAWSxhjTyNJELywYiYTxCN857utnYmWXu7Q59Vgn6ZQ"
+      },
+      {
+        "label": "Authority",
+        "value": "PawsUuwP1YGsSgJGepigiDCRpPJtfJFMqjNGSueSqhf"
+      }
+    ],
+    "intent": "Burn tokens",
+    "interpolatedIntent": "Burn 46932952494 PAWSxhjTyNJELywYiYTxCN857utnYmWXu7Q59Vgn6ZQ from HWA6SSwyqBEqmG3KR4HUvL9YrAGekcsxSGqCzG6q8hEQ"
+  },
+  "close-account-ix0-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "1 (raw)"
+      },
+      {
+        "label": "Token Account",
+        "value": "9rQbzFp6KQsFoSpirq7q7K53Lgzvt51soVqpPjPuaGcp"
+      },
+      {
+        "label": "Mint",
+        "value": "8H6NB3PeSPdMBp57nk42BaF81qgn2sXvquSqCZCnEiLh"
+      },
+      {
+        "label": "Authority",
+        "value": "HknV6HcAgjTmtiijNQrP9dm5oNJpVPLDRJxvV6uxN1UG"
+      }
+    ],
+    "intent": "Burn tokens",
+    "interpolatedIntent": null
+  },
+  "close-account-ix1-mainnet": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "9rQbzFp6KQsFoSpirq7q7K53Lgzvt51soVqpPjPuaGcp"
+      },
+      {
+        "label": "Recipient",
+        "value": "HknV6HcAgjTmtiijNQrP9dm5oNJpVPLDRJxvV6uxN1UG"
+      },
+      {
+        "label": "Owner",
+        "value": "HknV6HcAgjTmtiijNQrP9dm5oNJpVPLDRJxvV6uxN1UG"
+      }
+    ],
+    "intent": "Close token account",
+    "interpolatedIntent": "Close 9rQbzFp6KQsFoSpirq7q7K53Lgzvt51soVqpPjPuaGcp and send all its SOL to HknV6HcAgjTmtiijNQrP9dm5oNJpVPLDRJxvV6uxN1UG"
+  },
+  "mint-to-checked-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Decimals",
+        "value": "6"
+      },
+      {
+        "label": "Mint Authority",
+        "value": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb"
+      },
+      {
+        "label": "Freeze Authority",
+        "value": "none"
+      },
+      {
+        "label": "Mint",
+        "value": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn"
+      }
+    ],
+    "intent": "Initialize mint",
+    "interpolatedIntent": "Initialize mint Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn with 6 decimals"
+  },
+  "mint-to-checked-ix5-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "1000000000"
+      },
+      {
+        "label": "Mint",
+        "value": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn"
+      },
+      {
+        "label": "To",
+        "value": "5jLy82BoFqFSbCw9T2p8RCxsBoz4QsKKgo2oUtQQpKAe"
+      },
+      {
+        "label": "Mint Authority",
+        "value": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb"
+      }
+    ],
+    "intent": "Mint tokens",
+    "interpolatedIntent": "Mint 1000000000 Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn to 5jLy82BoFqFSbCw9T2p8RCxsBoz4QsKKgo2oUtQQpKAe"
+  },
+  "mint-to-checked-ix7-mainnet": {
+    "fields": [
+      {
+        "label": "Authority Type",
+        "value": "Mint Tokens"
+      },
+      {
+        "label": "Account",
+        "value": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn"
+      },
+      {
+        "label": "Owner",
+        "value": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb"
+      }
+    ],
+    "intent": "Remove authority",
+    "interpolatedIntent": "Remove the Mint Tokens authority of Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn"
+  },
+  "revoke-ix0-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "26060004304 base units"
+      },
+      {
+        "label": "Token Account",
+        "value": "tUQ37xwAfeg24HX8G2waJ6bQRq14wmKgQbYCPsxfLXX"
+      },
+      {
+        "label": "Delegate",
+        "value": "G587H4xuG2oxLVViiEw1JLKaTEscYYvXUY1dtnHBQ9ds"
+      },
+      {
+        "label": "Owner",
+        "value": "C9SGbziZr2a5aJpx4B5Utkt6o5X1Mb1AtJYJa4qLQcvM"
+      }
+    ],
+    "intent": "Approve delegate",
+    "interpolatedIntent": "Approve G587H4xuG2oxLVViiEw1JLKaTEscYYvXUY1dtnHBQ9ds to spend 26060004304 base units from tUQ37xwAfeg24HX8G2waJ6bQRq14wmKgQbYCPsxfLXX"
+  },
+  "revoke-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Token Account",
+        "value": "tUQ37xwAfeg24HX8G2waJ6bQRq14wmKgQbYCPsxfLXX"
+      },
+      {
+        "label": "Owner",
+        "value": "C9SGbziZr2a5aJpx4B5Utkt6o5X1Mb1AtJYJa4qLQcvM"
+      }
+    ],
+    "intent": "Revoke delegate",
+    "interpolatedIntent": "Revoke the delegate of tUQ37xwAfeg24HX8G2waJ6bQRq14wmKgQbYCPsxfLXX"
+  },
+  "transfer-checked-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.001469"
+      },
+      {
+        "label": "From",
+        "value": "EKTWbCwMjHmKvE2mhKZMzEe4vF8xruXHMXq7JNUqJD6D"
+      },
+      {
+        "label": "Mint",
+        "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+      },
+      {
+        "label": "To",
+        "value": "2V47kNnc5hpvPDuZjVKvktfZnPdk5Dac96BZkLJDYNsR"
+      },
+      {
+        "label": "Authority",
+        "value": "BhFRCUXHVm76PmXkSzus8T4LUGrD2MTW9Au6bocBox5U"
+      }
+    ],
+    "intent": "Transfer tokens",
+    "interpolatedIntent": "Transfer 0.001469 EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v from EKTWbCwMjHmKvE2mhKZMzEe4vF8xruXHMXq7JNUqJD6D to 2V47kNnc5hpvPDuZjVKvktfZnPdk5Dac96BZkLJDYNsR"
+  }
+}

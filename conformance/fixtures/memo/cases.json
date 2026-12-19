@@ -1,0 +1,92 @@
+{
+  "programAddress": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "accounts": [],
+  "dataBase64": "",
+  "scenarios": [
+    {
+      "name": "empty",
+      "dataBase64": "",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "dataBase64": "T3DFgmF0YSDwn4yN",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "nul",
+      "dataBase64": "eAB5",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "bidi",
+      "dataBase64": "MTIz4oCuNDU2",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "invalid",
+      "dataBase64": "/w==",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "large",
+      "dataBase64": "enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6enp6eno=",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "transfer-checked-ix3-mainnet",
+      "dataBase64": "ZmJkN2U5NTc4YzQxNzA2NzhhNmFmN2Y1Yzk4YWZlZTk=",
+      "accounts": []
+    },
+    {
+      "name": "replay-6-ix4-mainnet",
+      "dataBase64": "MTYzZGI2OGY4NTdlMjJkNjJjZTc1OGVmMGI4YzBiYjE=",
+      "accounts": []
+    },
+    {
+      "name": "replay-8-ix1-mainnet",
+      "dataBase64": "MTc5NzU5NzY2NTAyNjIyMjc2OQ==",
+      "accounts": [
+        {
+          "address": "GG1RgQXuzmPniNJFZdn5H5GYrEwP7oSws9F7BTRaWs9F",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "replay-9-ix3-mainnet",
+      "dataBase64": "RkJB",
+      "accounts": []
+    }
+  ]
+}

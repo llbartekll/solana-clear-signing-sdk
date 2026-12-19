@@ -52,8 +52,8 @@
     "vendoredCopy": "vendor/idl/compute-budget.json"
   },
   "notes": [
-    "root.json is the upstream IDL byte for byte: wire layouts and display metadata are upstream’s, with no local additions.",
-    "The scenarios listed here reuse instruction bytes and account metas from transaction captures committed for other fixtures; the remaining scenarios are synthetic."
+    "root.json is byte-identical to the pinned upstream IDL.",
+    "The listed scenarios use captured message bytes and account roles. All other scenarios are synthetic."
   ],
   "rootSha256": "1a2e18158513353622cb6e39c075dc06731af76975af33df1468966d24e1ca95"
 }

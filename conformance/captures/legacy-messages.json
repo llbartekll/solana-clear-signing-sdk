@@ -1,0 +1,89 @@
+{
+  "notes": "Synthetic unsigned legacy messages for the SDK demo. Each message starts at its header. Token accounts are derived from the wallet, program and mint. Explicit fees are 4% rounded up to whole base units.",
+  "cases": [
+    {
+      "family": "system",
+      "index": 0,
+      "message": "AQABA5FdDQXrUvC30OJ6nmiuDj1tigYESADDuu6pF4zg+MFkM1/9Xpl9yX+WcZez3jrQkktKEGIBZk03YwtRTdbiFuEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPuSCrOalGUtyTH5c2HzpLtM/jq+UsnRSaAlB01aN4X3AQICAAEMAgAAAAEAAAAAAAAA",
+      "sha256": "551a01ade4d6562567d2107b9946511969d023340d9ae162efbdf85ebba3cbc7"
+    },
+    {
+      "family": "system",
+      "index": 1,
+      "message": "AQACBM4sr6wJIZ02162UZVbXjWFPwPCSRDUR6N2p+0iWiNV0ftE3CVtmcjKLvsbPURynmkpiV+p8S+iBJIBMMKtm6kQDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyg/SgHVCyvYTR90IL+DnoRdWNFRStoTb1LnFlkbgDnsDAgAFAgB3AQACAAkDuAsAAAAAAAADAgABDAIAAABQYiUAAAAAAA==",
+      "sha256": "0cba841c147a4622c4022d5ebc8438778c8b8a4166309bac131c44541f245259"
+    },
+    {
+      "family": "system",
+      "index": 2,
+      "message": "AQACBJakL/rN66WkaLqr+5lluYKATIIdTvjXQ2nposjBlrBgZk4AfCUnX5Fjxozqj81fm1WZIofS3kWlVBBtW8hIS2oAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVKU1qZKSEGTSTocWDaOHx8NbXdvJK7geQfqEBBBUSN5bnbijIlM0EDTx/DiLUegSl+52NxytzodQcHaBsEAZoCAgIAAQwCAAAAgCXbMwAAAAADAQAPVGVzdCBwYXltZW50IDQy",
+      "sha256": "2f47ebea1a396509ef7e09d38bb484be828e623ec093fc404b8a4ad5816f726e"
+    },
+    {
+      "family": "system",
+      "index": 3,
+      "message": "AQADBSxi5BC462dasK3FaIgmCaLSp6zmQDLeYIIUDFyIh359vQEWZcltDgRcjiG1afaz7q7gYszZPywvM009UeGUBJwDBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUpTWpkpIQZNJOhxYNo4fHw1td28kruB5B+oQEEFRI3ctZnk596JxvPJdoeZQ+2w7VPbrjqqqwe3P9/pkAqW5AQCAAUC0H4BAAIACQMoIwAAAAAAAAMCAAEMAgAAAADKmjsAAAAABAEAFE9mZmxpbmUgcmVudCBleGFtcGxl",
+      "sha256": "c7588c97c2d6351297993d65eb52ded1b7b499268d07f50d812a8a7efa3f5627"
+    },
+    {
+      "family": "token",
+      "index": 0,
+      "message": "AQAGCS59Eot3Nyd06z697lcItXClELUnoUcNpmYX0rK+1d4QV7Bgi+OjNAKbF79pBbngON8oOoMICSnS2BFulssS1ifCbuorqBCNHuCkt1SKamSbCgje8efQIm+ES5yXWsspOQMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+Fmchsilj5g/QR+0ZpfG4sB3SF9y/A8+xFO8ldPGehPUrmCCIffnoBnSkiJTTU/KDJHaU/eBQlTZdjptaNJNePMHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqXstIKjCYyBn/7q8jtsmVaxfqOnTVKNkJ6TjbJ7Dcz34AwMABQIITAEABAYAAgUGBwgACAQBBgIACgwtAAAAAAAAAAA=",
+      "sha256": "125212dbfdd0337a9298d9ee6e05e5d74cf48749064c4473422b0814fbfe217f"
+    },
+    {
+      "family": "token",
+      "index": 1,
+      "message": "AQADBneQK8C0jMTnGXcKhy9wOFUheE7bzA4cQ9rhzJLVp9luUT9U8En9/FeHso3h7OENfFQkDPBF4JYnpyCvZ+hIrlN274uD0xJ+9x7OuEMKrehE0dIsavtmR3Y/NHcO8YjYtAMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkrbalFJlTrUjgfL+Ev+ye3DEZcMIKa7hf7Rncia2IHNYSnOYyS3x7BN7ygvtUhMMfE6bOy3unQmLOZhdxpRZgKAgMABQK4iAAABAQBBQIACgw/tJYAAAAAAAY=",
+      "sha256": "13ddc21323577d52e16be71f83dd5158148387c3da3a488fb3798918af242b81"
+    },
+    {
+      "family": "token",
+      "index": 2,
+      "message": "AQAGCSni+v0yAPM0+Cd48T2To4Jyu93iJGYXNFDj9GW4iwYsn9nqu3RytgH2O+EUljB0R849F2SiT9ayBx+h/tpj/3EuVFsItfKP7jWKrloRQ7G70T/YTv/qPzXrjXIuxaClRgMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FmCL8fOsr7WUKuw7N7OLSl43enYaz97W4F3Mglrh7br/MHLwymwdg/tT7cUR/GP7H1C5/ai/KDsRKp9+zbzZtiRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8Aqfq9dKssDPVCxk5FtwI6ZCklwRSFLw0rtV26EVbQ+qpjAwMABQLYUwEABAYAAgUGBwgACAQBBgIACgwBAAAAAAAAAAk=",
+      "sha256": "6eff91e9c86720dbcdaa7fcad8c35eddbfa6c772647e9ec419c58f28594472a3"
+    },
+    {
+      "family": "token",
+      "index": 3,
+      "message": "AQADBmYqbXE3ZhWDSyVfp1gwmvpkOxUTa4EQHls9lam1ckBfqLMD3n5qYW7jxpRyAfrpYlnhrBXr2y/QKGTcVSOOg8jt8v6jBKuXn3QFdJ+pIBcM4YjP6kFiiApkZfv+ItDOfgMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkpnYDalXD5eONcmzrBeB8l90zeiquwTNfXznDNZ4+azx6boNyFdsTr8hXgp1qhPmno3ETACSdeQ8lXA0J14vtDAgMABQK4iAAABAQBBQIACgwAypo7AAAAAAk=",
+      "sha256": "f78c82bc336437792f695125a7bb83a419add19c6728b4defdf9f9d11658e662"
+    },
+    {
+      "family": "token",
+      "index": 4,
+      "message": "AQAGCTKuABShxWzlCKS4VsCLKtS2lGMokloB3ulXr1Rhb7MpvosxXfOmjRZVYo44IC8+6zdulQ49fin9efUgy/pMYuT0Y4k+oalnW9pkuwbdkP8iG7U7fKzytRE2QfvFVbWTVwMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FnaSqHMqYBpAs3rJWBge+m9ShsTYzLCQc48tyHN+SrcoKuWbowYy0XoyvHxbMLyG5f7rMCNuj3jTKS23ZoeV2CZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh12Whk9nL4UbO63msHLSF7V9bN5E6jPWFfv8AqdRB8U9+rUJjLVjJ2KCtC48K+NIKkTVPMvmXTIX4raTsAwMABQKoWwEABAYAAgUGBwgACAQBBgIACgwJAwAAAAAAAAI=",
+      "sha256": "b92b756c5635de1fc779441657cd9fd38d3157e4562a46e8c11a11abb84c67cd"
+    },
+    {
+      "family": "token-2022",
+      "index": 0,
+      "message": "AQADBqyj6C4xlylWB3Nbvu8uU0E33YuMjYKHu+yj/Cep7u/rqbMlQC1egSzrsKCwwS4736d2eLuy2Xg92cAxHIDIIFm7d7IGDI3vdcJeDX2V6TVfDUoARxRNdytEH5y+5lbyqAMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABt324e51j94YQl285GzN2rYa/E2DuQ0n/r35KNihi/z6wykTyWCevVTZ0MCdigq1HjzCJjIRKs3L3QltmiMHo9pFdyIoMe7Iq5xHRc3NZSipt4EHLZVWaeo040B+4tjEAgMABQK4iAAABAQBBQIAExoBNuQ9AQAAAAACNrcMAAAAAAA=",
+      "sha256": "9011814caedb9c8f6f5a888ac22e17811efcee946b2b49dfda11c569f90f4c2e"
+    },
+    {
+      "family": "token-2022",
+      "index": 1,
+      "message": "AQAGCcGJa5g5NOP38bRTDc+GWWBJq4KkqphXspgQNi78rJKJLY1tSUlx6d2l1cQmjmbLUVYICbfj/478PAb6OZcQqFRuKnfVwE9m5jGdvg3jgRV6taEoAsGYgbWsT7MjrBzjlQMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FkIFezv5M8YVjDDi7aurIS5T6GIk4D45rTiPjoqXIAESoIJaU0/7Fkb/t2Wh1B8/6DruJCQUY7lTTzAUBhuBkeuAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/MsW8QfJ19Rf8N0hLKcUpKR0tJb3cMTg5671bdTVP5m1AwMABQLwTwEABAYAAgUGBwgACAQBBgIAExoBzi0DAAAAAAACjiAAAAAAAAA=",
+      "sha256": "80d7da57536f6e011a130d08e54d5c272736fb1161da5b21018bca4b6c0d0a15"
+    },
+    {
+      "family": "token-2022",
+      "index": 2,
+      "message": "AQADBqaiOsDR829y/wZg/e9hYZ9h6OYPIWv4IrzHxMTgSr1IbSjCSYvQze8Hbfl0kpw/tAossr60vSDo02ZBtOFLI3DRCDpe44e2ToMs6jrQVS6U9/pYfXldNPc2OHsD2cI8iQMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABt324e51j94YQl285GzN2rYa/E2DuQ0n/r35KNihi/xXHWWKUHfkuW/uOiAU6XKkL7cGZuXTNcKmNFFh2YtWDsUh/JYisWkiK/8BTuoXmZEbhp+90xLzEsqU60NfHgsFAgMABQK4iAAABAQBBQIAExoBAQAAAAAAAAACAQAAAAAAAAA=",
+      "sha256": "79b20cc463a12736408535fd09ff0c63017776607b22f582d5c9577523409aff"
+    },
+    {
+      "family": "token-2022",
+      "index": 3,
+      "message": "AQAGCe4jmfjVfCqKJSkWrQ5sXdE3jEtMPti16co79MDR7h3a2PUuVxlAdSUVSdVrh1K3g2eHBXXxpqCBmevDM+rL5BCeaU9DOoLoZpcMJPAZFNCWc3AV89v1p680IJmWaS6skgMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAAjJclj04kifG7PRApFI4NgwtaE5na/xCEBI572Nvp+FnTtp6VmSpe8XHJin2P/jCrMMUgULSP9fuD/a3hcmTW2daqY11yHUG5rc1zgi1H/hTK2ZnpBi7PbS64iqdabG5FAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG3fbh7nWP3hhCXbzkbM3athr8TYO5DSf+vfko2KGL/BmfJwdICBUbuxy8O+lGF767GeatD5ypgR5C26/NHynfAwMABQLAVwEABAYAAgUGBwgACAQBBgIAExoBh9YSAAAAAAAC58AAAAAAAAA=",
+      "sha256": "34de1719907857b1c94e8e1817c87e913a4fa8fffbbbf46373b82ba663c2ec04"
+    },
+    {
+      "family": "token-2022",
+      "index": 4,
+      "message": "AQADBjPxILp3Nm9TUIT+ij6UwutrP4bM38io2yB3xTeLLK+ujOWpCXsiDeoBCRodlDIUdzr7Y8MKDCEse819lbGG7B+sNQ0N27lAD+pl8jCR6Fla7EScoaXbqdFKW4zRBFubxQMGRm/lIRcy/+ytunLDm+e8jOW7xfcSayxDmzpAAAAABt324e51j94YQl285GzN2rYa/E2DuQ0n/r35KNihi/yvXqfFsHQckZPauIW5FTs4WdHdAgA4wU3LyBdcYTGC5IeBPo1BQ8pTyT+/eOR7dKjW3isCSiMa5OLcuEzmr7aMAgMABQK4iAAABAQBBQIAExoBAQRr9BQAAAACAaST1gAAAAA=",
+      "sha256": "49232adc789b5e7b2d0716f201bad1d4b9e9cc3dd8a1017f2a0b2f6fed88aa0b"
+    }
+  ]
+}

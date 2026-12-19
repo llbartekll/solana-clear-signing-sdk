@@ -1,0 +1,87 @@
+{
+  "capturedScenarios": [
+    {
+      "capture": "conformance/captures/mainnet/Transactions/approve-checked.json",
+      "instructionIndex": 0,
+      "name": "approve-checked-ix0-mainnet",
+      "signature": "cydjoM8hT6FG6DrChTVQjKATAP4SuELKToiFCM2XqgFxXRnCooVPQB1qPCAKQ6iKqiQFukjK96UTmVdYF36R2MC",
+      "slot": 131820421
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/burn-checked.json",
+      "instructionIndex": 0,
+      "name": "burn-checked-ix0-mainnet",
+      "signature": "5xc7Ju7LTcthtrxBroDfvRFfzzARt6ve83Z3QuJnjUHw7cxh5wz3rhvrZAux3Q7A54eDMQ4v2GieXzWjeYHn1SeS",
+      "slot": 358249832
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/close-account.json",
+      "instructionIndex": 0,
+      "name": "close-account-ix0-mainnet",
+      "signature": "46b5hfKza6SXwaSRvusv1Vf52WDq8Wv6vFxwzeCPUSNdb1mdCQNci44F9wabwqsV6r7xtH8E5tUUURjEjsYBedtU",
+      "slot": 169876543
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/close-account.json",
+      "instructionIndex": 1,
+      "name": "close-account-ix1-mainnet",
+      "signature": "46b5hfKza6SXwaSRvusv1Vf52WDq8Wv6vFxwzeCPUSNdb1mdCQNci44F9wabwqsV6r7xtH8E5tUUURjEjsYBedtU",
+      "slot": 169876543
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/mint-to-checked.json",
+      "instructionIndex": 3,
+      "name": "mint-to-checked-ix3-mainnet",
+      "signature": "5CKqQj4BenuXHroMVwcPWVx7tD1fyJfdZJeDq7j7fZg5GTAfXn6PJ9cyETTchw5AroLy1e5EMPCvBS3hMyMxkZkZ",
+      "slot": 309625827
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/mint-to-checked.json",
+      "instructionIndex": 5,
+      "name": "mint-to-checked-ix5-mainnet",
+      "signature": "5CKqQj4BenuXHroMVwcPWVx7tD1fyJfdZJeDq7j7fZg5GTAfXn6PJ9cyETTchw5AroLy1e5EMPCvBS3hMyMxkZkZ",
+      "slot": 309625827
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/mint-to-checked.json",
+      "instructionIndex": 7,
+      "name": "mint-to-checked-ix7-mainnet",
+      "signature": "5CKqQj4BenuXHroMVwcPWVx7tD1fyJfdZJeDq7j7fZg5GTAfXn6PJ9cyETTchw5AroLy1e5EMPCvBS3hMyMxkZkZ",
+      "slot": 309625827
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/revoke.json",
+      "instructionIndex": 0,
+      "name": "revoke-ix0-mainnet",
+      "signature": "qRovmvLsJzKCcdUde7vH3TrHxeckMiKQaopwnycRvEDUSH523hQ1pkJD2dFDYbSD8rvKVHarNihBhuQRz1Rudqr",
+      "slot": 142345678
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/revoke.json",
+      "instructionIndex": 2,
+      "name": "revoke-ix2-mainnet",
+      "signature": "qRovmvLsJzKCcdUde7vH3TrHxeckMiKQaopwnycRvEDUSH523hQ1pkJD2dFDYbSD8rvKVHarNihBhuQRz1Rudqr",
+      "slot": 142345678
+    },
+    {
+      "capture": "conformance/captures/mainnet/Transactions/transfer-checked.json",
+      "instructionIndex": 2,
+      "name": "transfer-checked-ix2-mainnet",
+      "signature": "5ofTS1vSSkWo8uKWh5CPwVmgZcu3no9Lvb1HrEZyzvvqGvBXUHEaGf7PnPu92W4vtM5DrS4rEkuWnyxY2fqC4t3z",
+      "slot": 444233115
+    }
+  ],
+  "idl": {
+    "commit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939",
+    "path": "idl.json",
+    "programVersion": "3.3.0",
+    "repository": "https://github.com/solana-program/token",
+    "sourceSha256": "abbbac3d218884396dc7915ed12dea29362cde2f229b738c8308070e9d4813da",
+    "vendoredCopy": "vendor/idl/token.json"
+  },
+  "notes": [
+    "Derived by author_core_programs.mjs with SDK displays and sRFC 41 value-flow metadata. The source and derived hashes are recorded separately.",
+    "The listed scenarios use captured message bytes and account roles. All other scenarios are synthetic."
+  ],
+  "rootSha256": "fa2c8590187cea7adcf0a5e9def0a993e4c458dab6de7bad8589780bca87a3d4"
+}

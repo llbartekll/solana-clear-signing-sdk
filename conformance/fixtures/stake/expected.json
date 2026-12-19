@@ -1,0 +1,724 @@
+{
+  "initialize": {
+    "fields": [
+      {
+        "label": "Staker",
+        "value": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+      },
+      {
+        "label": "Withdrawer",
+        "value": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+      },
+      {
+        "label": "Locked Until",
+        "value": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "0"
+      },
+      {
+        "label": "Custodian",
+        "value": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      }
+    ],
+    "intent": "Initialize stake account",
+    "interpolatedIntent": "Initialize stake account 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "initialize-short": null,
+  "authorize": {
+    "fields": [
+      {
+        "label": "New Authority",
+        "value": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+      },
+      {
+        "label": "Authority Type",
+        "value": "Staker"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Authority",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Lockup Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Update stake authority",
+    "interpolatedIntent": "Set the Staker authority of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+  },
+  "authorize-short": null,
+  "delegateStake": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Vote Account",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Delegate stake",
+    "interpolatedIntent": "Delegate 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to vote account 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "delegateStake-short": null,
+  "split": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.123456789 SOL"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "New Stake Account",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Split stake",
+    "interpolatedIntent": "Split 0.123456789 SOL from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh into 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "split-short": null,
+  "withdraw": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "2 SOL"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Recipient",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Withdraw Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Lockup Authority",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      }
+    ],
+    "intent": "Withdraw stake",
+    "interpolatedIntent": "Withdraw 2 SOL from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "withdraw-short": null,
+  "deactivate": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      }
+    ],
+    "intent": "Deactivate stake",
+    "interpolatedIntent": "Deactivate 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "deactivate-short": null,
+  "setLockup": {
+    "fields": [
+      {
+        "label": "Locked Until",
+        "value": "none"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "none"
+      },
+      {
+        "label": "Custodian",
+        "value": "none"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Authority",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      }
+    ],
+    "intent": "Set stake lockup",
+    "interpolatedIntent": "Update the lockup of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "setLockup-short": null,
+  "merge": {
+    "fields": [
+      {
+        "label": "To",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "From",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Merge stake accounts",
+    "interpolatedIntent": "Merge 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ into 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "merge-short": null,
+  "authorizeWithSeed": {
+    "fields": [
+      {
+        "label": "New Authority",
+        "value": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+      },
+      {
+        "label": "Authority Type",
+        "value": "Staker"
+      },
+      {
+        "label": "Authority Seed",
+        "value": "abc"
+      },
+      {
+        "label": "Authority Owner",
+        "value": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Base Key",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Lockup Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Update stake authority",
+    "interpolatedIntent": "Change an authority of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "authorizeWithSeed-short": null,
+  "initializeChecked": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Withdraw Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Initialize stake account",
+    "interpolatedIntent": "Initialize stake account 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "initializeChecked-short": null,
+  "authorizeChecked": {
+    "fields": [
+      {
+        "label": "Authority Type",
+        "value": "Staker"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Authority",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "New Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Lockup Authority",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      }
+    ],
+    "intent": "Update stake authority",
+    "interpolatedIntent": "Set the Staker authority of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+  },
+  "authorizeChecked-short": null,
+  "authorizeCheckedWithSeed": {
+    "fields": [
+      {
+        "label": "Authority Type",
+        "value": "Staker"
+      },
+      {
+        "label": "Authority Seed",
+        "value": "x"
+      },
+      {
+        "label": "Authority Owner",
+        "value": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Base Key",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "New Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Lockup Authority",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      }
+    ],
+    "intent": "Update stake authority",
+    "interpolatedIntent": "Set an authority of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+  },
+  "authorizeCheckedWithSeed-short": null,
+  "setLockupChecked": {
+    "fields": [
+      {
+        "label": "Locked Until",
+        "value": "none"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "none"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Authority",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "New Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Set stake lockup",
+    "interpolatedIntent": "Update the lockup of 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "setLockupChecked-short": null,
+  "getMinimumDelegation": {
+    "fields": [],
+    "intent": "Get minimum stake delegation",
+    "interpolatedIntent": null
+  },
+  "getMinimumDelegation-short": null,
+  "deactivateDelinquent": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Delinquent Vote Account",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Reference Vote Account",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Deactivate delinquent stake",
+    "interpolatedIntent": "Deactivate delinquent stake 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+  },
+  "deactivateDelinquent-short": null,
+  "moveStake": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.0000001 SOL"
+      },
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "To",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Move stake",
+    "interpolatedIntent": "Move 0.0000001 SOL of active stake from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "moveStake-short": null,
+  "moveLamports": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.000000101 SOL"
+      },
+      {
+        "label": "From",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "To",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      }
+    ],
+    "intent": "Move unstaked SOL",
+    "interpolatedIntent": "Move 0.000000101 SOL from 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+  },
+  "moveLamports-short": null,
+  "replay-10-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "8aGUdBU9sXgaadceaggNDmxXujzFSq7hi9KfZn2y2wf9"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "D2kxJsEPDuujNQ2FN6piPs7g7mgC3y9Nk2f3LYPhupac"
+      }
+    ],
+    "intent": "Deactivate stake",
+    "interpolatedIntent": "Deactivate 8aGUdBU9sXgaadceaggNDmxXujzFSq7hi9KfZn2y2wf9"
+  },
+  "replay-11-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Staker",
+        "value": "2118HxFigxs162PfMCzxJDee32nwSd9U7M2DKtwgYyLj"
+      },
+      {
+        "label": "Withdrawer",
+        "value": "2118HxFigxs162PfMCzxJDee32nwSd9U7M2DKtwgYyLj"
+      },
+      {
+        "label": "Locked Until",
+        "value": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "0"
+      },
+      {
+        "label": "Custodian",
+        "value": "11111111111111111111111111111111"
+      },
+      {
+        "label": "Stake Account",
+        "value": "7yFR35mCGBc13AKUPqZSnrXqhhhY4nq4ZLM4HvVZjong"
+      }
+    ],
+    "intent": "Initialize stake account",
+    "interpolatedIntent": "Initialize stake account 7yFR35mCGBc13AKUPqZSnrXqhhhY4nq4ZLM4HvVZjong"
+  },
+  "replay-11-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "7yFR35mCGBc13AKUPqZSnrXqhhhY4nq4ZLM4HvVZjong"
+      },
+      {
+        "label": "Vote Account",
+        "value": "26pV97Ce83ZQ6Kz9XT4td8tdoUFPTng8Fb8gPyc53dJx"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "2118HxFigxs162PfMCzxJDee32nwSd9U7M2DKtwgYyLj"
+      }
+    ],
+    "intent": "Delegate stake",
+    "interpolatedIntent": "Delegate 7yFR35mCGBc13AKUPqZSnrXqhhhY4nq4ZLM4HvVZjong to vote account 26pV97Ce83ZQ6Kz9XT4td8tdoUFPTng8Fb8gPyc53dJx"
+  },
+  "replay-12-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Staker",
+        "value": "7drknTqvxFUvTbSDmctjqbPJhkmaPsdiLFwuvujxckdE"
+      },
+      {
+        "label": "Withdrawer",
+        "value": "7drknTqvxFUvTbSDmctjqbPJhkmaPsdiLFwuvujxckdE"
+      },
+      {
+        "label": "Locked Until",
+        "value": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "0"
+      },
+      {
+        "label": "Custodian",
+        "value": "11111111111111111111111111111111"
+      },
+      {
+        "label": "Stake Account",
+        "value": "A8S57yQKxETtJxTWjh7VEmaE1HXKNTWH842Zqq8BddB3"
+      }
+    ],
+    "intent": "Initialize stake account",
+    "interpolatedIntent": "Initialize stake account A8S57yQKxETtJxTWjh7VEmaE1HXKNTWH842Zqq8BddB3"
+  },
+  "replay-12-ix4-mainnet": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "A8S57yQKxETtJxTWjh7VEmaE1HXKNTWH842Zqq8BddB3"
+      },
+      {
+        "label": "Vote Account",
+        "value": "BbM5kJgrwEj3tYFfBPnjcARB54wDUHkXmLUTkazUmt2x"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "7drknTqvxFUvTbSDmctjqbPJhkmaPsdiLFwuvujxckdE"
+      }
+    ],
+    "intent": "Delegate stake",
+    "interpolatedIntent": "Delegate A8S57yQKxETtJxTWjh7VEmaE1HXKNTWH842Zqq8BddB3 to vote account BbM5kJgrwEj3tYFfBPnjcARB54wDUHkXmLUTkazUmt2x"
+  },
+  "replay-13-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Staker",
+        "value": "5fwGLPhQWDd2Co5BW8giLRg4uHJstZDkuA3v7ZaZox2s"
+      },
+      {
+        "label": "Withdrawer",
+        "value": "5fwGLPhQWDd2Co5BW8giLRg4uHJstZDkuA3v7ZaZox2s"
+      },
+      {
+        "label": "Locked Until",
+        "value": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "0"
+      },
+      {
+        "label": "Custodian",
+        "value": "11111111111111111111111111111111"
+      },
+      {
+        "label": "Stake Account",
+        "value": "5UXWqdH7kxVvuwKxcHSqNjRzTdyN7GxxEuyntoXwV9sm"
+      }
+    ],
+    "intent": "Initialize stake account",
+    "interpolatedIntent": "Initialize stake account 5UXWqdH7kxVvuwKxcHSqNjRzTdyN7GxxEuyntoXwV9sm"
+  },
+  "replay-13-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.12730878 SOL"
+      },
+      {
+        "label": "Stake Account",
+        "value": "5UXWqdH7kxVvuwKxcHSqNjRzTdyN7GxxEuyntoXwV9sm"
+      },
+      {
+        "label": "Recipient",
+        "value": "Fu61RSGZwdmsV1m8cPwN8fJ7HjLsHSDc1AfA5Qy2QkRb"
+      },
+      {
+        "label": "Withdraw Authority",
+        "value": "5fwGLPhQWDd2Co5BW8giLRg4uHJstZDkuA3v7ZaZox2s"
+      }
+    ],
+    "intent": "Withdraw stake",
+    "interpolatedIntent": "Withdraw 0.12730878 SOL from 5UXWqdH7kxVvuwKxcHSqNjRzTdyN7GxxEuyntoXwV9sm to Fu61RSGZwdmsV1m8cPwN8fJ7HjLsHSDc1AfA5Qy2QkRb"
+  },
+  "replay-14-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Staker",
+        "value": "Gdxubr5MAgtaEZcdxqTLbSp23eqc2azhFcuzCeyg4KQp"
+      },
+      {
+        "label": "Withdrawer",
+        "value": "Gdxubr5MAgtaEZcdxqTLbSp23eqc2azhFcuzCeyg4KQp"
+      },
+      {
+        "label": "Locked Until",
+        "value": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "0"
+      },
+      {
+        "label": "Custodian",
+        "value": "11111111111111111111111111111111"
+      },
+      {
+        "label": "Stake Account",
+        "value": "68mRGfrTcAeGFRnie1chThWF59bRtVw7qLJPgH1RTnCC"
+      }
+    ],
+    "intent": "Initialize stake account",
+    "interpolatedIntent": "Initialize stake account 68mRGfrTcAeGFRnie1chThWF59bRtVw7qLJPgH1RTnCC"
+  },
+  "replay-14-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.10728742 SOL"
+      },
+      {
+        "label": "Stake Account",
+        "value": "68mRGfrTcAeGFRnie1chThWF59bRtVw7qLJPgH1RTnCC"
+      },
+      {
+        "label": "Recipient",
+        "value": "4VhsATLJMMTs5qvUY1Ptgkmsz79byYMBGLBgZQPigYV7"
+      },
+      {
+        "label": "Withdraw Authority",
+        "value": "Gdxubr5MAgtaEZcdxqTLbSp23eqc2azhFcuzCeyg4KQp"
+      }
+    ],
+    "intent": "Withdraw stake",
+    "interpolatedIntent": "Withdraw 0.10728742 SOL from 68mRGfrTcAeGFRnie1chThWF59bRtVw7qLJPgH1RTnCC to 4VhsATLJMMTs5qvUY1Ptgkmsz79byYMBGLBgZQPigYV7"
+  },
+  "replay-15-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.808316228 SOL"
+      },
+      {
+        "label": "Stake Account",
+        "value": "4TgmvFeCMh3KvWrfSn9nXuAsu3Y5Q4VFQZmfche9BgYB"
+      },
+      {
+        "label": "Recipient",
+        "value": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh"
+      },
+      {
+        "label": "Withdraw Authority",
+        "value": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh"
+      }
+    ],
+    "intent": "Withdraw stake",
+    "interpolatedIntent": "Withdraw 0.808316228 SOL from 4TgmvFeCMh3KvWrfSn9nXuAsu3Y5Q4VFQZmfche9BgYB to 4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh"
+  },
+  "replay-15-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Amount",
+        "value": "0.202150749 SOL"
+      },
+      {
+        "label": "Stake Account",
+        "value": "CBvpzAdpWDpSS3FPLyxj45WqVwKLaEQeDiunDeEgSoQA"
+      },
+      {
+        "label": "Recipient",
+        "value": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh"
+      },
+      {
+        "label": "Withdraw Authority",
+        "value": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh"
+      }
+    ],
+    "intent": "Withdraw stake",
+    "interpolatedIntent": "Withdraw 0.202150749 SOL from CBvpzAdpWDpSS3FPLyxj45WqVwKLaEQeDiunDeEgSoQA to 4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh"
+  },
+  "replay-16-ix3-mainnet": {
+    "fields": [
+      {
+        "label": "Staker",
+        "value": "W5FYJkoDvzDCyyy378vj6TaU7yHm8DRxvCQV4qkMarp"
+      },
+      {
+        "label": "Withdrawer",
+        "value": "W5FYJkoDvzDCyyy378vj6TaU7yHm8DRxvCQV4qkMarp"
+      },
+      {
+        "label": "Locked Until",
+        "value": "1970-01-01T00:00:00.000Z"
+      },
+      {
+        "label": "Locked Until Epoch",
+        "value": "0"
+      },
+      {
+        "label": "Custodian",
+        "value": "11111111111111111111111111111111"
+      },
+      {
+        "label": "Stake Account",
+        "value": "3KxfQVNMct6m1k2G8TxPfHJWfTuCAVH2MfFiJDmc5max"
+      }
+    ],
+    "intent": "Initialize stake account",
+    "interpolatedIntent": "Initialize stake account 3KxfQVNMct6m1k2G8TxPfHJWfTuCAVH2MfFiJDmc5max"
+  },
+  "replay-16-ix4-mainnet": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "3KxfQVNMct6m1k2G8TxPfHJWfTuCAVH2MfFiJDmc5max"
+      },
+      {
+        "label": "Vote Account",
+        "value": "BbM5kJgrwEj3tYFfBPnjcARB54wDUHkXmLUTkazUmt2x"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "W5FYJkoDvzDCyyy378vj6TaU7yHm8DRxvCQV4qkMarp"
+      }
+    ],
+    "intent": "Delegate stake",
+    "interpolatedIntent": "Delegate 3KxfQVNMct6m1k2G8TxPfHJWfTuCAVH2MfFiJDmc5max to vote account BbM5kJgrwEj3tYFfBPnjcARB54wDUHkXmLUTkazUmt2x"
+  },
+  "replay-17-ix2-mainnet": {
+    "fields": [
+      {
+        "label": "Stake Account",
+        "value": "BjXzRSnWwCKKmVYxSgywW4yHF7mHS15LQaHhsUF7vRb3"
+      },
+      {
+        "label": "Stake Authority",
+        "value": "Avxb7gSCMwXy8AUj1zHdfVDGk1nfiPhtJSEMPdBz8bqR"
+      }
+    ],
+    "intent": "Deactivate stake",
+    "interpolatedIntent": "Deactivate BjXzRSnWwCKKmVYxSgywW4yHF7mHS15LQaHhsUF7vRb3"
+  }
+}

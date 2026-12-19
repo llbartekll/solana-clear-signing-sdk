@@ -1,0 +1,24 @@
+{
+  "capturedScenarios": [
+    {
+      "capture": "conformance/captures/mainnet/Transactions/mint-to-checked.json",
+      "instructionIndex": 4,
+      "name": "mint-to-checked-ix4-mainnet",
+      "signature": "5CKqQj4BenuXHroMVwcPWVx7tD1fyJfdZJeDq7j7fZg5GTAfXn6PJ9cyETTchw5AroLy1e5EMPCvBS3hMyMxkZkZ",
+      "slot": 309625827
+    }
+  ],
+  "idl": {
+    "commit": "efac70a21530802adc55b61259469d8c309b5d09",
+    "path": "idl.json",
+    "programVersion": "0.1.0",
+    "repository": "https://github.com/solana-program/associated-token-account",
+    "sourceSha256": "e47349065e84f1737791464c08c8984bcf97341742487a9dba941acc7a62da67",
+    "vendoredCopy": "vendor/idl/associated-token-account.json"
+  },
+  "notes": [
+    "Derived by author_core_programs.mjs with SDK displays and sRFC 41 value-flow metadata. The source and derived hashes are recorded separately.",
+    "The listed scenarios use captured message bytes and account roles. All other scenarios are synthetic."
+  ],
+  "rootSha256": "3cf8b5590d784ca86475674fe3cc94bbb821adca52653b987548ae5917fe85c3"
+}

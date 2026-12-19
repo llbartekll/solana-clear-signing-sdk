@@ -1,0 +1,115 @@
+{
+  "capturedScenarios": [
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 2,
+      "name": "replay-10-ix2-mainnet",
+      "signature": "9tVFXT5ZXXkbvi3kR29etCyg2dGpcVg4SPaG4EAxrMZmAvgfBdvKxQeBnM98mvWRVPJDgk5DwCzua91v8ZCTNzf",
+      "slot": 483007332
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 2,
+      "name": "replay-11-ix2-mainnet",
+      "signature": "kNVFpfidThWoy3LifZd7anboktWHHM5QrsnkMzdjAuPqxXGatuUerE8HznhD5xoB2z14Np9YryQaZzGvjHRnV7m",
+      "slot": 483007231
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 3,
+      "name": "replay-11-ix3-mainnet",
+      "signature": "kNVFpfidThWoy3LifZd7anboktWHHM5QrsnkMzdjAuPqxXGatuUerE8HznhD5xoB2z14Np9YryQaZzGvjHRnV7m",
+      "slot": 483007231
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 3,
+      "name": "replay-12-ix3-mainnet",
+      "signature": "3PTaYmu1TGCSq8LqD3BfaxEyMXyMc55TN1MRnzxSJVmk7zh29oVCQiT3yycjUbKdr2eyk8wdvyy1tftLDPjEC4BB",
+      "slot": 483006998
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 4,
+      "name": "replay-12-ix4-mainnet",
+      "signature": "3PTaYmu1TGCSq8LqD3BfaxEyMXyMc55TN1MRnzxSJVmk7zh29oVCQiT3yycjUbKdr2eyk8wdvyy1tftLDPjEC4BB",
+      "slot": 483006998
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 2,
+      "name": "replay-13-ix2-mainnet",
+      "signature": "57t82TzLdxgsGe9G257CaQ4zAUEK2nf2Vh9DxSaXUzh8SRSHYCLMztcDr5c3fNhM7Rq75xdGHPFxyDUmkV2m4Y2Q",
+      "slot": 483006995
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 3,
+      "name": "replay-13-ix3-mainnet",
+      "signature": "57t82TzLdxgsGe9G257CaQ4zAUEK2nf2Vh9DxSaXUzh8SRSHYCLMztcDr5c3fNhM7Rq75xdGHPFxyDUmkV2m4Y2Q",
+      "slot": 483006995
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 2,
+      "name": "replay-14-ix2-mainnet",
+      "signature": "67jqRvVP2vy6G2fkY8CvxvsQLgqJ8U3xFA8TBTGSSdwXqAEmsdWtj8q8556iJtoRbT6PPF9ceB3VviBjbfEe5RK6",
+      "slot": 483006985
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 3,
+      "name": "replay-14-ix3-mainnet",
+      "signature": "67jqRvVP2vy6G2fkY8CvxvsQLgqJ8U3xFA8TBTGSSdwXqAEmsdWtj8q8556iJtoRbT6PPF9ceB3VviBjbfEe5RK6",
+      "slot": 483006985
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 2,
+      "name": "replay-15-ix2-mainnet",
+      "signature": "47XnznQvXo8h834DBkjQPgby2zL1otCpbno1wCs1w2iQwUDE6rvUVNgJsghPrAaikDLE8np4w4eV1WUKBJySyakQ",
+      "slot": 483006980
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 3,
+      "name": "replay-15-ix3-mainnet",
+      "signature": "47XnznQvXo8h834DBkjQPgby2zL1otCpbno1wCs1w2iQwUDE6rvUVNgJsghPrAaikDLE8np4w4eV1WUKBJySyakQ",
+      "slot": 483006980
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 3,
+      "name": "replay-16-ix3-mainnet",
+      "signature": "38CRC3Rcz4FqWnKsr2rHc9P8TW4XL4yHFxF6fTdSSsUXZKqDNqqsP634ZCYn1DKZSMu3FecmYXeXAhDYvp5xroyA",
+      "slot": 483006884
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 4,
+      "name": "replay-16-ix4-mainnet",
+      "signature": "38CRC3Rcz4FqWnKsr2rHc9P8TW4XL4yHFxF6fTdSSsUXZKqDNqqsP634ZCYn1DKZSMu3FecmYXeXAhDYvp5xroyA",
+      "slot": 483006884
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 2,
+      "name": "replay-17-ix2-mainnet",
+      "signature": "2mDUig5V4uX4LEx9F9pTRpsyYYVyWEFqabxK6pB1eYTj6yw1G8FErpLi6AzfBGkZtUUhWSujYednxrqsCHAzPqF3",
+      "slot": 483006752
+    }
+  ],
+  "idl": {
+    "commit": "5df06a81c8d4021def9f7771edd350aad8d51269",
+    "path": "idl.json",
+    "programVersion": "5.1.1",
+    "repository": "https://github.com/solana-program/stake",
+    "sourceSha256": "ac2df8529faed628da7b8c4cd7c6d224cd8797ab7f54d446a189e8290276afad",
+    "vendoredCopy": "vendor/idl/stake.json"
+  },
+  "notes": [
+    "Derived by author_core_programs.mjs with SDK displays and sRFC 41 value-flow metadata. The source and derived hashes are recorded separately.",
+    "The listed scenarios use captured message bytes and account roles. All other scenarios are synthetic."
+  ],
+  "rootSha256": "f3d9183b6e5632d599d2313b3329996138ae8056a8d0758041c31c21132f1120"
+}

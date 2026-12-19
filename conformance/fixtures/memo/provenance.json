@@ -1,0 +1,45 @@
+{
+  "capturedScenarios": [
+    {
+      "capture": "conformance/captures/mainnet/Transactions/transfer-checked.json",
+      "instructionIndex": 3,
+      "name": "transfer-checked-ix3-mainnet",
+      "signature": "5ofTS1vSSkWo8uKWh5CPwVmgZcu3no9Lvb1HrEZyzvvqGvBXUHEaGf7PnPu92W4vtM5DrS4rEkuWnyxY2fqC4t3z",
+      "slot": 444233115
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 4,
+      "name": "replay-6-ix4-mainnet",
+      "signature": "2W6fidB1mJxUuk41ESgWsbNH2TW9RNpoDjSdVWpywGaDeAooYT9fGZZGvdkh9rVbfFZXTo8YXKE5PLn75zgpTCNY",
+      "slot": 483008540
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 1,
+      "name": "replay-8-ix1-mainnet",
+      "signature": "47pPu9aYmP5aekWMawzbPZRiRczbpYygRrV8gVJZdNjPYMA58w8bq3QCYYqB2MhBAzYE8KYAxRX9Lb1WsSW7YBTZ",
+      "slot": 483007553
+    },
+    {
+      "capture": "conformance/captures/mainnet-replays.json",
+      "instructionIndex": 3,
+      "name": "replay-9-ix3-mainnet",
+      "signature": "5v87W4Xx9UNN4MvqgS2uEmf5pih36TMMDnyGdVSKfcaBvvfLKXHydwuxQ1KFHrBjgYMe6SP3saqqTxkJUWNUP9XX",
+      "slot": 483007552
+    }
+  ],
+  "idl": {
+    "commit": "f6519e42edd155e48f40d8b6a5f735d41f4c747f",
+    "path": "idl.json",
+    "programVersion": "4.0.0",
+    "repository": "https://github.com/solana-program/memo",
+    "sourceSha256": "13e1cd43277ec47113900e964087cc3627b9e83f3ca8eab9c8c5bf02114b571c",
+    "vendoredCopy": "vendor/idl/memo.json"
+  },
+  "notes": [
+    "Derived by author_core_programs.mjs with SDK displays and sRFC 41 value-flow metadata. The source and derived hashes are recorded separately.",
+    "The listed scenarios use captured message bytes and account roles. All other scenarios are synthetic."
+  ],
+  "rootSha256": "aca11d5b5f7d5ab3e52f31cd6bbc8813282dc201422060bf0d8a9b3a3e50cfe3"
+}

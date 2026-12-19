@@ -133,3 +133,26 @@ export function instructionAccountsWithRoles(result, instructionIndex) {
 export function transactionVersion(result) {
     return result.version === 0 ? 'v0' : result.version;
 }
+
+// Rebuild the signed bytes independently of Swift. RPC metadata, including
+// the keys loaded from address tables, is outside the signed message.
+const bytes = value => Buffer.from(decodeBase58(value));
+const vector = values => {
+    const n = values.length;
+    return Buffer.concat([Buffer.from(n < 128 ? [n] : [(n & 127) | 128, n >> 7]), ...values]);
+};
+const indexes = values => vector(values.map(i => Buffer.from([i])));
+export function messageBytes({ version, transaction: { message: m } }) {
+    const h = m.header;
+    const message = Buffer.concat([
+        Buffer.from([h.numRequiredSignatures, h.numReadonlySignedAccounts, h.numReadonlyUnsignedAccounts]),
+        vector(m.accountKeys.map(bytes)), bytes(m.recentBlockhash),
+        vector(m.instructions.map(i => Buffer.concat([
+            Buffer.from([i.programIdIndex]), indexes(i.accounts), indexes([...bytes(i.data)]),
+        ]))),
+    ]);
+    if (version === 'legacy') return message;
+    assert.equal(version, 0);
+    return Buffer.concat([Buffer.of(128), message, vector(m.addressTableLookups.map(t =>
+        Buffer.concat([bytes(t.accountKey), indexes(t.writableIndexes), indexes(t.readonlyIndexes)])))]);
+}

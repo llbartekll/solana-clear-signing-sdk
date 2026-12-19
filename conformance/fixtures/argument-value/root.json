@@ -1,0 +1,364 @@
+{
+  "kind": "rootNode",
+  "standard": "codama",
+  "version": "1.8.0",
+  "program": {
+    "kind": "programNode",
+    "name": "example",
+    "publicKey": "11111111111111111111111111111111",
+    "version": "1.0.0",
+    "instructions": [
+      {
+        "kind": "instructionNode",
+        "name": "amount",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "mint",
+            "isSigner": false,
+            "isWritable": false,
+            "isOptional": false
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "tag",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 0
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "amount",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u64",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "injectedValueNode",
+                  "key": "scale"
+                },
+                "unit": {
+                  "kind": "injectedValueNode",
+                  "key": "ticker"
+                }
+              }
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "decimals",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "whenInjected"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "symbol",
+            "type": {
+              "kind": "fixedSizeTypeNode",
+              "size": 4,
+              "type": {
+                "kind": "stringTypeNode",
+                "encoding": "utf8"
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "whenInjected"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "tag",
+            "offset": 0
+          }
+        ],
+        "provides": [
+          {
+            "kind": "providedNode",
+            "name": "scale",
+            "node": {
+              "kind": "argumentValueNode",
+              "name": "decimals"
+            }
+          },
+          {
+            "kind": "providedNode",
+            "name": "ticker",
+            "node": {
+              "kind": "argumentValueNode",
+              "name": "symbol"
+            }
+          }
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Send",
+          "interpolatedIntent": "Send ${data.amount}"
+        }
+      },
+      {
+        "kind": "instructionNode",
+        "name": "transfer",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "mint",
+            "isSigner": false,
+            "isWritable": false,
+            "isOptional": false
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "tag",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 1
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "amount",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u64",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "injectedValueNode",
+                  "key": "scale"
+                },
+                "unit": {
+                  "kind": "injectedValueNode",
+                  "key": "ticker"
+                }
+              }
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "decimals",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "whenInjected"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "symbol",
+            "type": {
+              "kind": "fixedSizeTypeNode",
+              "size": 4,
+              "type": {
+                "kind": "stringTypeNode",
+                "encoding": "utf8"
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "whenInjected"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "tag",
+            "offset": 0
+          }
+        ],
+        "provides": [
+          {
+            "kind": "providedNode",
+            "name": "scale",
+            "node": {
+              "kind": "argumentValueNode",
+              "name": "decimals"
+            }
+          },
+          {
+            "kind": "providedNode",
+            "name": "ticker",
+            "node": {
+              "kind": "argumentValueNode",
+              "name": "symbol"
+            }
+          }
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Send",
+          "interpolatedIntent": "Send ${data.amount}",
+          "x-solana-clearsign": {
+            "tokenAmounts": [
+              {
+                "amount": "amount",
+                "mint": {
+                  "source": "account",
+                  "name": "mint"
+                },
+                "decimals": {
+                  "source": "argument",
+                  "name": "decimals"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "kind": "instructionNode",
+        "name": "badScale",
+        "accounts": [
+          {
+            "kind": "instructionAccountNode",
+            "name": "mint",
+            "isSigner": false,
+            "isWritable": false,
+            "isOptional": false
+          }
+        ],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "tag",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            },
+            "defaultValue": {
+              "kind": "numberValueNode",
+              "number": 2
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "always"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "amount",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u64",
+              "endian": "le",
+              "display": {
+                "kind": "amountNumberDisplayNode",
+                "decimals": {
+                  "kind": "injectedValueNode",
+                  "key": "scale"
+                },
+                "unit": {
+                  "kind": "injectedValueNode",
+                  "key": "ticker"
+                }
+              }
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "decimals",
+            "type": {
+              "kind": "fixedSizeTypeNode",
+              "size": 4,
+              "type": {
+                "kind": "stringTypeNode",
+                "encoding": "utf8"
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "whenInjected"
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "symbol",
+            "type": {
+              "kind": "fixedSizeTypeNode",
+              "size": 4,
+              "type": {
+                "kind": "stringTypeNode",
+                "encoding": "utf8"
+              }
+            },
+            "display": {
+              "kind": "structFieldDisplayNode",
+              "skip": "whenInjected"
+            }
+          }
+        ],
+        "discriminators": [
+          {
+            "kind": "fieldDiscriminatorNode",
+            "name": "tag",
+            "offset": 0
+          }
+        ],
+        "provides": [
+          {
+            "kind": "providedNode",
+            "name": "scale",
+            "node": {
+              "kind": "argumentValueNode",
+              "name": "decimals"
+            }
+          },
+          {
+            "kind": "providedNode",
+            "name": "ticker",
+            "node": {
+              "kind": "argumentValueNode",
+              "name": "symbol"
+            }
+          }
+        ],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Send",
+          "interpolatedIntent": "Send ${data.amount}"
+        }
+      }
+    ]
+  }
+}

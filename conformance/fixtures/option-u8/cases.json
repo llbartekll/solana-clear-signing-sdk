@@ -1,0 +1,30 @@
+{
+  "programAddress": "11111111111111111111111111111111",
+  "accounts": [],
+  "dataBase64": "AE0=",
+  "scenarios": [
+    {
+      "name": "none"
+    },
+    {
+      "name": "some",
+      "dataBase64": "Af8BTQ=="
+    },
+    {
+      "name": "empty",
+      "dataBase64": ""
+    },
+    {
+      "name": "truncated",
+      "dataBase64": "Af8="
+    },
+    {
+      "name": "missingAfter",
+      "dataBase64": "AQAB"
+    },
+    {
+      "name": "trailingBytes",
+      "dataBase64": "AQABWGM="
+    }
+  ]
+}

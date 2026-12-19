@@ -1,0 +1,42 @@
+{
+  "quote": {
+    "fields": [
+      {
+        "label": "Send",
+        "value": "0.0001 WSOL"
+      },
+      {
+        "label": "Quoted output",
+        "value": "8.121885 tokens"
+      },
+      {
+        "label": "Slippage tolerance",
+        "value": "10 %"
+      },
+      {
+        "label": "Platform fee",
+        "value": "0.96 %"
+      },
+      {
+        "label": "From",
+        "value": "4AC6JSdH9biUFSqXRXdgnDFwpLwGbiBNEZZnEBMXYDSA"
+      },
+      {
+        "label": "Destination",
+        "value": "E32WduVTqEuDZHMC4n9ggvKghjHk4P9fQ8w4evLxFWrP"
+      },
+      {
+        "label": "Output mint",
+        "value": "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B"
+      },
+      {
+        "label": "Fee account",
+        "value": "9hCLuXrQrHCU9i7y648Nh7uuWKHUsKDiZ5zyBHdZPWtG"
+      }
+    ],
+    "intent": "Swap",
+    "interpolatedIntent": "Quoted at 8.121885 tokens for 0.0001 WSOL"
+  },
+  "other-plan": null,
+  "short": null
+}

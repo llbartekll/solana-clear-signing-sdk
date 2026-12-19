@@ -1,0 +1,35 @@
+{
+  "programAddress": "11111111111111111111111111111111",
+  "accounts": [],
+  "dataBase64": "Bwg=",
+  "scenarios": [
+    {
+      "name": "both",
+      "dataBase64": "Bwg="
+    },
+    {
+      "name": "onlyFirst",
+      "dataBase64": "Bw=="
+    },
+    {
+      "name": "u16",
+      "dataBase64": "AgE="
+    },
+    {
+      "name": "wrongEndian",
+      "dataBase64": "AQI="
+    },
+    {
+      "name": "i8",
+      "dataBase64": "BA=="
+    },
+    {
+      "name": "i16",
+      "dataBase64": "BQI="
+    },
+    {
+      "name": "short",
+      "dataBase64": "Ag=="
+    }
+  ]
+}

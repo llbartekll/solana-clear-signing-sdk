@@ -1,0 +1,115 @@
+{
+  "programAddress": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+  "accounts": [
+    {
+      "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "role": "readonly"
+    },
+    {
+      "address": "9JqWf5BVD2hEw6pHGcy4u3rFgSguxhjM5R33UZyDj5Vj",
+      "role": "writableSigner"
+    },
+    {
+      "address": "4AC6JSdH9biUFSqXRXdgnDFwpLwGbiBNEZZnEBMXYDSA",
+      "role": "writable"
+    },
+    {
+      "address": "E32WduVTqEuDZHMC4n9ggvKghjHk4P9fQ8w4evLxFWrP",
+      "role": "writable"
+    },
+    {
+      "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "role": "readonly"
+    },
+    {
+      "address": "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B",
+      "role": "readonly"
+    },
+    {
+      "address": "9hCLuXrQrHCU9i7y648Nh7uuWKHUsKDiZ5zyBHdZPWtG",
+      "role": "writable"
+    },
+    {
+      "address": "D8cy77BBepLMngZx6ZukaTff5hCt1HrWyKk3Hnd9oitf",
+      "role": "readonly"
+    },
+    {
+      "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "role": "readonly"
+    },
+    {
+      "address": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+      "role": "readonly"
+    },
+    {
+      "address": "9JqWf5BVD2hEw6pHGcy4u3rFgSguxhjM5R33UZyDj5Vj",
+      "role": "writableSigner"
+    },
+    {
+      "address": "E64NGkDLLCdQ2yFNPcavaKptrEgmiQaNykUuLC1Qgwyp",
+      "role": "readonly"
+    },
+    {
+      "address": "ExzRQpcDY7qZVnSe44p8NWEHZeP1YAMrSPLQMKUPkZGu",
+      "role": "writable"
+    },
+    {
+      "address": "4AC6JSdH9biUFSqXRXdgnDFwpLwGbiBNEZZnEBMXYDSA",
+      "role": "writable"
+    },
+    {
+      "address": "E32WduVTqEuDZHMC4n9ggvKghjHk4P9fQ8w4evLxFWrP",
+      "role": "writable"
+    },
+    {
+      "address": "7PyEvjf8RGq9MJZcdJB9qkaSiEtpxT23yjcczKtW28bN",
+      "role": "writable"
+    },
+    {
+      "address": "2qCfBusWok6TwxiwewvfrXBTVmG68bwg9fRU15TxYmoN",
+      "role": "writable"
+    },
+    {
+      "address": "93wi17d5gtVYyvj3Fs9zX2NFgwJB3prQkXuUsrKE3rmn",
+      "role": "writable"
+    },
+    {
+      "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "role": "readonly"
+    },
+    {
+      "address": "DYgKiAnyGubfe4tu7EEXDxWMXK49jXarqZqbdCW8iyiu",
+      "role": "writable"
+    },
+    {
+      "address": "61YSJnjDL2BisvSKkpaUpD2BRNibpQVqHUFLwA5R5tEw",
+      "role": "writable"
+    },
+    {
+      "address": "Gn8EMpP9mpMHatcDTcujkEp7F7WUAJFyqmZaRk57jQsq",
+      "role": "writable"
+    },
+    {
+      "address": "9tBq9FUaxDTA6yKArbTTX9HTmeDNk4w8DMEmd1wcnuaa",
+      "role": "writable"
+    },
+    {
+      "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "role": "readonly"
+    }
+  ],
+  "dataBase64": "5RfLl3rjrSoBAAAAGmQAAaCGAQAAAAAAHe57AAAAAADoA2A=",
+  "scenarios": [
+    {
+      "name": "quote"
+    },
+    {
+      "name": "other-plan",
+      "dataBase64": "5RfLl3rjrSoBAAAAG2QAAaCGAQAAAAAAHe57AAAAAADoA2A="
+    },
+    {
+      "name": "short",
+      "dataBase64": "5RfLl3rjrSoBAAAAGmQAAaCGAQAAAAAAHe57AAAAAADoAw=="
+    }
+  ]
+}

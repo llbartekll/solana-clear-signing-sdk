@@ -1,0 +1,54 @@
+{
+  "both": {
+    "fields": [
+      {
+        "label": "Tag0",
+        "value": "7"
+      }
+    ],
+    "intent": "first",
+    "interpolatedIntent": null
+  },
+  "onlyFirst": {
+    "fields": [
+      {
+        "label": "Tag0",
+        "value": "7"
+      }
+    ],
+    "intent": "first",
+    "interpolatedIntent": null
+  },
+  "u16": {
+    "fields": [
+      {
+        "label": "Tag0",
+        "value": "258"
+      }
+    ],
+    "intent": "twoBytes",
+    "interpolatedIntent": null
+  },
+  "wrongEndian": null,
+  "i8": {
+    "fields": [
+      {
+        "label": "Tag0",
+        "value": "4"
+      }
+    ],
+    "intent": "signedByte",
+    "interpolatedIntent": null
+  },
+  "i16": {
+    "fields": [
+      {
+        "label": "Tag0",
+        "value": "517"
+      }
+    ],
+    "intent": "signedShort",
+    "interpolatedIntent": null
+  },
+  "short": null
+}

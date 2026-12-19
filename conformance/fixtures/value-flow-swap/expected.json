@@ -1,0 +1,37 @@
+{
+  "swap": {
+    "fields": [
+      {
+        "label": "Send",
+        "value": "0.0001"
+      },
+      {
+        "label": "Minimum received",
+        "value": "7.309696 DEMO"
+      },
+      {
+        "label": "Platform fee (bps)",
+        "value": "96"
+      },
+      {
+        "label": "From",
+        "value": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx"
+      },
+      {
+        "label": "To",
+        "value": "YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf"
+      },
+      {
+        "label": "Input mint",
+        "value": "So11111111111111111111111111111111111111112"
+      },
+      {
+        "label": "Output mint",
+        "value": "cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN"
+      }
+    ],
+    "intent": "Swap",
+    "interpolatedIntent": "Swap 0.0001 for at least 7.309696 DEMO"
+  },
+  "truncated": null
+}

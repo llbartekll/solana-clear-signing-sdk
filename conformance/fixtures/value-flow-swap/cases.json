@@ -1,0 +1,31 @@
+{
+  "programAddress": "DyRkUpQxYG2VnP2SkMdQs5BTsVPeKCpSHLxzByc2Sxvj",
+  "accounts": [
+    {
+      "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+      "role": "writable"
+    },
+    {
+      "address": "YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf",
+      "role": "writable"
+    },
+    {
+      "address": "So11111111111111111111111111111111111111112",
+      "role": "readonly"
+    },
+    {
+      "address": "cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN",
+      "role": "readonly"
+    }
+  ],
+  "dataBase64": "oIYBAAAAAACAiW8AAAAAAGAA",
+  "scenarios": [
+    {
+      "name": "swap"
+    },
+    {
+      "name": "truncated",
+      "dataBase64": "oIYBAAAAAACAiW8AAAAAAGA="
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "none": {
+    "fields": [
+      {
+        "label": "Choice",
+        "value": "none"
+      },
+      {
+        "label": "After",
+        "value": "77"
+      }
+    ],
+    "intent": "Choose",
+    "interpolatedIntent": "Choice none then 77"
+  },
+  "some": {
+    "fields": [
+      {
+        "label": "Choice",
+        "value": "511"
+      },
+      {
+        "label": "After",
+        "value": "77"
+      }
+    ],
+    "intent": "Choose",
+    "interpolatedIntent": "Choice 511 then 77"
+  },
+  "empty": null,
+  "truncated": null,
+  "missingAfter": null,
+  "trailingBytes": {
+    "fields": [
+      {
+        "label": "Choice",
+        "value": "256"
+      },
+      {
+        "label": "After",
+        "value": "88"
+      }
+    ],
+    "intent": "Choose",
+    "interpolatedIntent": "Choice 256 then 88"
+  }
+}

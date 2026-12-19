@@ -10,8 +10,80 @@ Each node gets its own synthetic `testProgram` fixture whose `expected.json` is 
 the oracle *before* the Rust side is implemented; the real-program fixtures
 then exercise the same nodes on captured bytes.
 
-Synthetic fixture sets (one node or concern each):
+The [route replay](fixtures/value-flow-route/message.json) is a real
+[mainnet transaction](https://explorer.solana.com/tx/23zbQ7bLwQHgx5y7DDpv1Yd9i9ZFW1kRKNhjwAhF1Weu6sAEKwCjyZq1VhF2iqs24wKGLkXQBmaM12QU61sYkYZC)
+from [sRFC 41 Appendix A, example 2](https://github.com/solana-foundation/SRFCs/discussions/12).
+The capture retains the original message, resolved lookup addresses,
+inner instruction group indices and the relevant balance observations
+from finalized `getTransaction` at slot 334092668. The account at index 1
+started with zero lamports. The token balance at index 2 went from
+1385990820 to 1394112642 in base units. Its delta differs from the quote.
 
+The fixture implements the [Jupiter route layout](https://github.com/jup-ag/jupiter-cpi/blob/main/idl.json)
+for this one plan and mint scale. The size and four fixed 32-bit words
+cover the route discriminator, step count and exact plan. Codama checks
+the quoted output, slippage and platform fee, a changed plan and truncated
+bytes. The demo additionally pins the complete capture and the fixture IDL,
+then exercises the real v0 message. Do not register this fixture for
+arbitrary Jupiter messages.
+
+## General Jupiter v6 routes
+
+The [native route decoder](../docs/jupiter.md) uses the separate
+[Anchor IDL](../vendor/idl/jupiter-v6.json) read from
+[the program's mainnet IDL account](https://explorer.solana.com/address/C88XWfp26heEmDkmfSzeXP7Fd7GQJ2j9dDTUsyiZbUTa)
+at finalized slot 483022563. Check the owner against
+`JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4`. The first 44 bytes contain
+the discriminator, authority and compressed length. The remaining zlib
+payload expands to 37890 bytes with SHA-256
+`8dfae21e0ccafac0be0b04c499ff07727149c8dcbd636701edbee1cc251acc39`.
+
+`node conformance/oracle/jupiter.mjs` checks the digest and generated
+layouts. To update the snapshot, review account order, authority seeds,
+amount semantics and nested types before changing the digest and running
+the command with `--write`. Rust independently constructs Borsh payloads
+from every IDL variant and tests truncations. This test covers twelve
+instruction layouts, 229 swap variants and 26 candidate variants. Codama
+still verifies the single-plan sRFC 41 fixture independently.
+
+[The mainnet corpus](captures/jupiter-mainnet.json) contains 59 v0, 40 v1
+and one legacy transaction. Every packet can be retrieved by its signature
+with finalized `getTransaction` in base64 or reconstructed from its JSON
+message. The Node tests verify all 122 signatures. Each `loaded` array comes
+from historical metadata. The 69 table accounts were read at slot 483034672.
+The 151 token and mint accounts came from batches at slots 483024481,
+483024491 and 483034687. They exercise reconstruction with state available after execution.
+Nine transactions need tables absent from the capture. They retain the
+historical message and relevant endpoint balances for a separate Swift replay.
+The pending-packet path must reject these transactions.
+
+The 102 expected routes were decoded with a separate Anchor IDL reader.
+They span 34 venues or swap variants. `exact_out_route_v2`,
+`shared_accounts_exact_out_route_v2` and `shared_accounts_route_with_attestation`
+only have synthetic coverage. `innerDebit` and `innerCredit` record observed
+transfer flows within each route instruction, including direct WSOL unwrap
+and System funding followed by SyncNative. They can differ from net balances.
+The tests compare these flows to the instruction bounds for distinct endpoints
+in the 91 resolvable transactions. The legacy source mint was unavailable in
+the later snapshot. Its expected mint comes from historical balances.
+
+[The demo balance captures](../ios-demo/Tests/jupiter-effects.json) keep
+selected RPC rows from three public messages. History uses finalized
+balances. Simulation uses the same packets with zero signature slots,
+a replacement blockhash and signature verification disabled. Each result
+retains its own slot. Neither simulated nor historical balances authenticate
+a pending message.
+
+## Synthetic fixtures
+
+- `argument-value` exercises sender-supplied units and scales, including
+  nonnumeric data, 255 decimals and `whenInjected`.
+- `option-u8` checks both tags, truncated inputs and the position of the
+  field following a variable-length option.
+- `first-match` pins discriminator order when two definitions overlap.
+  A separate Rust check proves the shipped descriptors are disjoint.
+- `value-flow-swap` supplies a synthetic swap to the iOS example. Codama
+  checks its individual display. The Rust and Swift tests exercise reduction.
 - `default-display`: fallback naming and automatic argument field;
 - `transfer-checked`: minimal linked-account and online/offline example;
 - `struct-argument`: unflattened struct arguments as declaration-ordered JSON,
@@ -42,15 +114,30 @@ Synthetic fixture sets (one node or concern each):
 
 Real-program fixture sets:
 
-- `system`, `compute-budget`: the upstream `solana-program` IDLs, vendored in
-  `vendor/idl/` and copied **without any change** by
-  `oracle/author_core_programs.mjs`, so `rootSha256` equals the upstream file's
-  digest. Display metadata is upstream's. The same script writes the copies and
-  manifest bundled with the Swift package (`bindings/swift/Resources/Srf39Core/`)
-  and derives the scenarios ending in `-mainnet` or `-devnet` from instructions
-  of these programs in the transaction captures already committed for the other
-  fixtures; `provenance.json` lists their signatures. The remaining scenarios
-  are synthetic;
+- `system`, `compute-budget`, `associated-token-account`, `token`,
+  `token-2022`, `stake` and `memo` use source IDLs pinned in `vendor/idl/`.
+  `oracle/author_core_programs.mjs` verifies them before applying the
+  derivations in `oracle/lib/derive_tokens.mjs` and `oracle/lib/value_flow.mjs`.
+  Compute Budget retains its original bytes. Each `provenance.json` records
+  the upstream digest separately from `rootSha256`. The resulting copies and
+  manifest are shipped in `bindings/swift/Resources/Srf39Core/`.
+  The token generator checks the ordered instruction names, definitions
+  changed by our overlays, account layouts and defined types independently
+  of the source file pin. Review the affected definitions before updating
+  either hash. It also checks the set of checked-amount bindings and compares
+  retained instruction layouts after stripping display metadata.
+  `pnpm --dir conformance/oracle run author:core:upstream` optionally compares
+  the seven pins to the current public IDL bytes on GitHub. This is a read-only
+  network check outside CI. It never replaces a vendored file.
+- `captures/token-2022/token-2022-snapshots.json` preserves ten finalized
+  mainnet instructions, eight mint snapshots and eight token account
+  snapshots. Each snapshot has its own slot. Five transfers include
+  pre/post destination balances.
+- `captures/legacy-messages.json` contains 14 synthetic messages for System,
+  SPL Token and Token-2022. The five explicit fee examples also appear in
+  the Token-2022 cases with a message digest and instruction index. The iOS
+  tests check each SHA-256 digest, round-trip the message bytes and review
+  the full instruction sequence.
 - `spl-token-transfer-checked`: real Token Program instruction and full Mint
   layout, including trailing bytes and multisig accounts;
 - `spl-token-instructions`: the shared SPL Token IDL and cases used by the
@@ -155,7 +242,7 @@ pnpm --dir conformance/oracle author:subscriptions
 pnpm --dir conformance/oracle run update
 ```
 
-To move System or Compute Budget to a newer upstream commit, replace the file
+To move a core program to a newer upstream commit, replace its file
 in `vendor/idl/`, update its digest and commit in `author_core_programs.mjs`,
 then regenerate (also after refreshing a capture that contains their
 instructions):

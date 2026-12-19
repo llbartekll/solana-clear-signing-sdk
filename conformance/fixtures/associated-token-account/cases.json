@@ -1,0 +1,94 @@
+{
+  "programAddress": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+  "accounts": [
+    {
+      "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+      "role": "readonly"
+    },
+    {
+      "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+      "role": "readonly"
+    },
+    {
+      "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+      "role": "readonly"
+    },
+    {
+      "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+      "role": "readonly"
+    },
+    {
+      "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+      "role": "readonly"
+    },
+    {
+      "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+      "role": "readonly"
+    }
+  ],
+  "dataBase64": "",
+  "scenarios": [
+    {
+      "name": "createLegacy",
+      "dataBase64": ""
+    },
+    {
+      "name": "create",
+      "dataBase64": "AA=="
+    },
+    {
+      "name": "idempotent",
+      "dataBase64": "AQ=="
+    },
+    {
+      "name": "unknown",
+      "dataBase64": "CQ=="
+    },
+    {
+      "name": "recoverNested",
+      "dataBase64": "Ag=="
+    },
+    {
+      "name": "createWithArgs",
+      "dataBase64": "AwABpQAAAA=="
+    },
+    {
+      "name": "createWithArgs-truncated",
+      "dataBase64": "AwD+pQAA"
+    },
+    {
+      "name": "createWithArgs-bad-mode",
+      "dataBase64": "Awn+pQAAAA=="
+    },
+    {
+      "name": "mint-to-checked-ix4-mainnet",
+      "dataBase64": "",
+      "accounts": [
+        {
+          "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+          "role": "writableSigner"
+        },
+        {
+          "address": "5jLy82BoFqFSbCw9T2p8RCxsBoz4QsKKgo2oUtQQpKAe",
+          "role": "writable"
+        },
+        {
+          "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+          "role": "writableSigner"
+        },
+        {
+          "address": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn",
+          "role": "writableSigner"
+        },
+        {
+          "address": "11111111111111111111111111111111",
+          "role": "readonly"
+        },
+        {
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "role": "readonly"
+        }
+      ]
+    }
+  ]
+}

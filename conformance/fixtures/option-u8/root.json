@@ -1,0 +1,53 @@
+{
+  "kind": "rootNode",
+  "standard": "codama",
+  "version": "1.8.0",
+  "program": {
+    "kind": "programNode",
+    "name": "example",
+    "publicKey": "11111111111111111111111111111111",
+    "version": "1.0.0",
+    "instructions": [
+      {
+        "kind": "instructionNode",
+        "name": "choose",
+        "accounts": [],
+        "arguments": [
+          {
+            "kind": "instructionArgumentNode",
+            "name": "choice",
+            "type": {
+              "kind": "optionTypeNode",
+              "prefix": {
+                "kind": "numberTypeNode",
+                "format": "u8",
+                "endian": "le"
+              },
+              "item": {
+                "kind": "numberTypeNode",
+                "format": "u16",
+                "endian": "le"
+              },
+              "fixed": false
+            }
+          },
+          {
+            "kind": "instructionArgumentNode",
+            "name": "after",
+            "type": {
+              "kind": "numberTypeNode",
+              "format": "u8",
+              "endian": "le"
+            }
+          }
+        ],
+        "discriminators": [],
+        "display": {
+          "kind": "instructionDisplayNode",
+          "intent": "Choose",
+          "interpolatedIntent": "Choice ${data.choice} then ${data.after}"
+        }
+      }
+    ]
+  }
+}

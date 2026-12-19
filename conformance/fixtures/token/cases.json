@@ -1,0 +1,362 @@
+{
+  "programAddress": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+  "accounts": [
+    {
+      "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+      "role": "readonly"
+    },
+    {
+      "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+      "role": "readonly"
+    },
+    {
+      "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+      "role": "readonly"
+    },
+    {
+      "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+      "role": "readonly"
+    },
+    {
+      "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+      "role": "readonly"
+    },
+    {
+      "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+      "role": "readonly"
+    }
+  ],
+  "dataBase64": "",
+  "scenarios": [
+    {
+      "name": "transferChecked",
+      "dataBase64": "DGDjFgAAAAAABg=="
+    },
+    {
+      "name": "approveMax",
+      "dataBase64": "BP//////////"
+    },
+    {
+      "name": "approveChecked",
+      "dataBase64": "Df//////////Bg=="
+    },
+    {
+      "name": "setOwner",
+      "dataBase64": "BgIBBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwcHBwc="
+    },
+    {
+      "name": "close",
+      "dataBase64": "CQ=="
+    },
+    {
+      "name": "batchUnsupported",
+      "dataBase64": "/w=="
+    },
+    {
+      "name": "initializeAccount",
+      "dataBase64": "AQ=="
+    },
+    {
+      "name": "initializeMultisig",
+      "dataBase64": "AgI="
+    },
+    {
+      "name": "transfer",
+      "dataBase64": "AxXNWwcAAAAA"
+    },
+    {
+      "name": "setCloseAuthority",
+      "dataBase64": "BgMBCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws="
+    },
+    {
+      "name": "setMintAuthority",
+      "dataBase64": "BgABCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws="
+    },
+    {
+      "name": "setFreezeAuthority",
+      "dataBase64": "BgEBCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCws="
+    },
+    {
+      "name": "mintTo",
+      "dataBase64": "BxXNWwcAAAAA"
+    },
+    {
+      "name": "freezeAccount",
+      "dataBase64": "Cg=="
+    },
+    {
+      "name": "thawAccount",
+      "dataBase64": "Cw=="
+    },
+    {
+      "name": "initializeAccount2",
+      "dataBase64": "EAsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsL"
+    },
+    {
+      "name": "syncNative",
+      "dataBase64": "EQ=="
+    },
+    {
+      "name": "initializeAccount3",
+      "dataBase64": "EgsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsL"
+    },
+    {
+      "name": "initializeMultisig2",
+      "dataBase64": "EwI="
+    },
+    {
+      "name": "initializeMint2",
+      "dataBase64": "FAYLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwELCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCw=="
+    },
+    {
+      "name": "getAccountDataSize",
+      "dataBase64": "FQ=="
+    },
+    {
+      "name": "initializeImmutableOwner",
+      "dataBase64": "Fg=="
+    },
+    {
+      "name": "amountToUiAmount",
+      "dataBase64": "FxXNWwcAAAAA"
+    },
+    {
+      "name": "withdrawExcessLamports",
+      "dataBase64": "Jg=="
+    },
+    {
+      "name": "unwrapAllLamports",
+      "dataBase64": "LQA="
+    },
+    {
+      "name": "unwrapLamports",
+      "dataBase64": "LQEVzVsHAAAAAA=="
+    },
+    {
+      "name": "unrecognizedAuthority",
+      "dataBase64": "BgkBAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM="
+    },
+    {
+      "name": "truncatedOwner",
+      "dataBase64": "BgIBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ=="
+    },
+    {
+      "name": "unwrapInvalidTag",
+      "dataBase64": "LQMAAAAAAAAAAA=="
+    },
+    {
+      "name": "transferChecked-255",
+      "dataBase64": "DP///////////w=="
+    },
+    {
+      "name": "initializeMint-withoutFreeze",
+      "dataBase64": "AAYDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwA="
+    },
+    {
+      "name": "uiAmountToAmount-decimal",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ],
+      "dataBase64": "GDEyLjM0MA=="
+    },
+    {
+      "name": "uiAmountToAmount-empty",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ],
+      "dataBase64": "GA=="
+    },
+    {
+      "name": "uiAmountToAmount-unsafe",
+      "accounts": [
+        {
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "role": "readonly"
+        }
+      ],
+      "dataBase64": "GDEAMA=="
+    },
+    {
+      "name": "approve-checked-ix0-mainnet",
+      "dataBase64": "DWExH9aVDwAABg==",
+      "accounts": [
+        {
+          "address": "GdrJnW8drEHqkA7ZWoszws7pvt1t1T5zMsJxjMh2S63q",
+          "role": "writable"
+        },
+        {
+          "address": "63cL4hHbkRStqMvhAudXkPsydRASp3yr7iPQemqmAcD2",
+          "role": "readonly"
+        },
+        {
+          "address": "27XvkQ39QwePgDbhczSjR8pYFYE26boXMar1P27G1oay",
+          "role": "readonly"
+        },
+        {
+          "address": "ELoUtm3GwP4d85L3eSX55gsaStqY7bGmaXEbPvSbDvr1",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "burn-checked-ix0-mainnet",
+      "dataBase64": "D4BHqolFvaYABg==",
+      "accounts": [
+        {
+          "address": "HWA6SSwyqBEqmG3KR4HUvL9YrAGekcsxSGqCzG6q8hEQ",
+          "role": "writable"
+        },
+        {
+          "address": "PAWSxhjTyNJELywYiYTxCN857utnYmWXu7Q59Vgn6ZQ",
+          "role": "writable"
+        },
+        {
+          "address": "PawsUuwP1YGsSgJGepigiDCRpPJtfJFMqjNGSueSqhf",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "close-account-ix0-mainnet",
+      "dataBase64": "CAEAAAAAAAAA",
+      "accounts": [
+        {
+          "address": "9rQbzFp6KQsFoSpirq7q7K53Lgzvt51soVqpPjPuaGcp",
+          "role": "writable"
+        },
+        {
+          "address": "8H6NB3PeSPdMBp57nk42BaF81qgn2sXvquSqCZCnEiLh",
+          "role": "writable"
+        },
+        {
+          "address": "HknV6HcAgjTmtiijNQrP9dm5oNJpVPLDRJxvV6uxN1UG",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "close-account-ix1-mainnet",
+      "dataBase64": "CQ==",
+      "accounts": [
+        {
+          "address": "9rQbzFp6KQsFoSpirq7q7K53Lgzvt51soVqpPjPuaGcp",
+          "role": "writable"
+        },
+        {
+          "address": "HknV6HcAgjTmtiijNQrP9dm5oNJpVPLDRJxvV6uxN1UG",
+          "role": "writableSigner"
+        },
+        {
+          "address": "HknV6HcAgjTmtiijNQrP9dm5oNJpVPLDRJxvV6uxN1UG",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "mint-to-checked-ix3-mainnet",
+      "dataBase64": "AAZadmL5okYVZ/OFSDccMY646Juna87Lnvti2mcLIvfPogAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "accounts": [
+        {
+          "address": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn",
+          "role": "writableSigner"
+        },
+        {
+          "address": "SysvarRent111111111111111111111111111111111",
+          "role": "readonly"
+        }
+      ]
+    },
+    {
+      "name": "mint-to-checked-ix5-mainnet",
+      "dataBase64": "DgCAxqR+jQMABg==",
+      "accounts": [
+        {
+          "address": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn",
+          "role": "writableSigner"
+        },
+        {
+          "address": "5jLy82BoFqFSbCw9T2p8RCxsBoz4QsKKgo2oUtQQpKAe",
+          "role": "writable"
+        },
+        {
+          "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "mint-to-checked-ix7-mainnet",
+      "dataBase64": "BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "accounts": [
+        {
+          "address": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn",
+          "role": "writableSigner"
+        },
+        {
+          "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "revoke-ix0-mainnet",
+      "dataBase64": "BNAbTBEGAAAA",
+      "accounts": [
+        {
+          "address": "tUQ37xwAfeg24HX8G2waJ6bQRq14wmKgQbYCPsxfLXX",
+          "role": "writable"
+        },
+        {
+          "address": "G587H4xuG2oxLVViiEw1JLKaTEscYYvXUY1dtnHBQ9ds",
+          "role": "readonlySigner"
+        },
+        {
+          "address": "C9SGbziZr2a5aJpx4B5Utkt6o5X1Mb1AtJYJa4qLQcvM",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "revoke-ix2-mainnet",
+      "dataBase64": "BQ==",
+      "accounts": [
+        {
+          "address": "tUQ37xwAfeg24HX8G2waJ6bQRq14wmKgQbYCPsxfLXX",
+          "role": "writable"
+        },
+        {
+          "address": "C9SGbziZr2a5aJpx4B5Utkt6o5X1Mb1AtJYJa4qLQcvM",
+          "role": "writableSigner"
+        }
+      ]
+    },
+    {
+      "name": "transfer-checked-ix2-mainnet",
+      "dataBase64": "DL0FAAAAAAAABg==",
+      "accounts": [
+        {
+          "address": "EKTWbCwMjHmKvE2mhKZMzEe4vF8xruXHMXq7JNUqJD6D",
+          "role": "writable"
+        },
+        {
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "role": "readonly"
+        },
+        {
+          "address": "2V47kNnc5hpvPDuZjVKvktfZnPdk5Dac96BZkLJDYNsR",
+          "role": "writable"
+        },
+        {
+          "address": "BhFRCUXHVm76PmXkSzus8T4LUGrD2MTW9Au6bocBox5U",
+          "role": "readonlySigner"
+        }
+      ]
+    }
+  ]
+}

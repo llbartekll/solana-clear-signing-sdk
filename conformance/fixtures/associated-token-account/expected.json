@@ -1,0 +1,169 @@
+{
+  "createLegacy": {
+    "fields": [
+      {
+        "label": "Funder",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Token Account",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Wallet",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Mint",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Token Program",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Create associated token account",
+    "interpolatedIntent": "Create the associated token account of 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 for mint 7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+  },
+  "create": {
+    "fields": [
+      {
+        "label": "Funder",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Token Account",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Wallet",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Mint",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Token Program",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Create associated token account",
+    "interpolatedIntent": "Create the associated token account of 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 for mint 7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+  },
+  "idempotent": {
+    "fields": [
+      {
+        "label": "Funder",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Token Account",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Wallet",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Mint",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Token Program",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Create associated token account",
+    "interpolatedIntent": "Create the associated token account of 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 for mint 7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+  },
+  "unknown": null,
+  "recoverNested": {
+    "fields": [
+      {
+        "label": "Nested Token Account",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Nested Mint",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Destination Token Account",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Owner Token Account",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Owner Mint",
+        "value": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX"
+      },
+      {
+        "label": "Wallet",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Recover nested token account",
+    "interpolatedIntent": "Recover nested token account 7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh to 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+  },
+  "createWithArgs": {
+    "fields": [
+      {
+        "label": "Mode",
+        "value": "Always"
+      },
+      {
+        "label": "Funder",
+        "value": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh"
+      },
+      {
+        "label": "Token Account",
+        "value": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ"
+      },
+      {
+        "label": "Wallet",
+        "value": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7"
+      },
+      {
+        "label": "Mint",
+        "value": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+      },
+      {
+        "label": "Token Program",
+        "value": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE"
+      }
+    ],
+    "intent": "Create associated token account",
+    "interpolatedIntent": "Create the associated token account of 7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7 for mint 7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp"
+  },
+  "createWithArgs-truncated": null,
+  "createWithArgs-bad-mode": null,
+  "mint-to-checked-ix4-mainnet": {
+    "fields": [
+      {
+        "label": "Funder",
+        "value": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb"
+      },
+      {
+        "label": "Token Account",
+        "value": "5jLy82BoFqFSbCw9T2p8RCxsBoz4QsKKgo2oUtQQpKAe"
+      },
+      {
+        "label": "Wallet",
+        "value": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb"
+      },
+      {
+        "label": "Mint",
+        "value": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn"
+      },
+      {
+        "label": "Token Program",
+        "value": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      }
+    ],
+    "intent": "Create associated token account",
+    "interpolatedIntent": "Create the associated token account of 768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb for mint Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn"
+  }
+}
