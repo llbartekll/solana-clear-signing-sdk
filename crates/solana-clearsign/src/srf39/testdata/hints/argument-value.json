@@ -1,0 +1,153 @@
+{
+  "bound": {
+    "accounts": [
+      {
+        "address": "So11111111111111111111111111111111111111112",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "token": {
+          "mint": "So11111111111111111111111111111111111111112",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "argument",
+          "name": "symbol",
+          "resolved": "USDC"
+        }
+      }
+    ],
+    "instructionName": "transfer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "extreme": {
+    "accounts": [
+      {
+        "address": "So11111111111111111111111111111111111111112",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 255
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "unit": {
+          "kind": "argument",
+          "name": "symbol",
+          "resolved": "USDC"
+        }
+      }
+    ],
+    "instructionName": "amount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "nonnumeric": {
+    "accounts": [
+      {
+        "address": "So11111111111111111111111111111111111111112",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": null
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "unit": {
+          "kind": "argument",
+          "name": "symbol",
+          "resolved": "USDC"
+        }
+      }
+    ],
+    "instructionName": "badScale",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "unbound": {
+    "accounts": [
+      {
+        "address": "So11111111111111111111111111111111111111112",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "unit": {
+          "kind": "argument",
+          "name": "symbol",
+          "resolved": "USDC"
+        }
+      }
+    ],
+    "instructionName": "amount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  }
+}

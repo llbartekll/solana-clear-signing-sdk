@@ -1,0 +1,155 @@
+{
+  "bidi": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "empty": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "invalid": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "large": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "nul": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-6-ix4-mainnet": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-8-ix1-mainnet": {
+    "accounts": [
+      {
+        "address": "GG1RgQXuzmPniNJFZdn5H5GYrEwP7oSws9F7BTRaWs9F",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-9-ix3-mainnet": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "text": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transfer-checked-ix3-mainnet": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "addMemo",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  }
+}

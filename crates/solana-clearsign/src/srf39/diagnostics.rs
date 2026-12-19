@@ -1,6 +1,7 @@
 //! Diagnostics emitted by the high-level client. Codes are the stable
 //! contract; messages are free text.
 
+use super::model::WarningCode;
 use super::text::escape_unsafe;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize)]
@@ -80,6 +81,94 @@ pub(crate) enum Srf39DiagnosticKind {
     /// A decoded string is not the text its bytes spell: NULs or a leading
     /// byte-order mark were dropped, or invalid UTF-8 was replaced.
     DecodedTextAltered { source: String },
+    /// The host's decimals contradict the scale written in the instruction.
+    TokenInstructionDecimalsMismatch {
+        address: String,
+        registry: u8,
+        instruction: u8,
+    },
+    /// The scale written in the instruction is larger than any token can use.
+    InstructionDecimalsOutOfRange { argument: String, decimals: u8 },
+    /// The unit next to an amount is text taken from the instruction.
+    AmountUnitFromInstruction { argument: String },
+    /// A warning the IDL attaches to this instruction.
+    Declared(WarningCode),
+}
+
+/// Refine the IDL's stable authority_change warning using the SPL instruction
+/// tag and optional public key. An absent key has different meanings per role.
+pub(super) fn describe_authority_change(
+    input: &crate::InstructionContext<'_>,
+    diagnostics: &mut [FormatDiagnostic],
+) {
+    if !matches!(
+        input.program_id,
+        super::extensions::ORIGINAL_PROGRAM | super::extensions::PROGRAM
+    ) {
+        return;
+    }
+    let Some(warning) = diagnostics
+        .iter_mut()
+        .find(|d| d.code == "authority_change")
+    else {
+        return;
+    };
+    let message = match input.instruction_data {
+        [6, 0, 0, ..] => {
+            "Removing the mint authority permanently prevents new tokens from being minted."
+        }
+        [6, 1, 0, ..] => {
+            "Removing the freeze authority is permanent. Frozen accounts may stay frozen."
+        }
+        [6, 3, 0, ..] => {
+            "The account owner will regain the right to close this account and collect its SOL."
+        }
+        [6, 0, 1, ..] => "The new mint authority can create more tokens.",
+        [6, 1, 1, ..] => "The new freeze authority can freeze and thaw token accounts.",
+        [6, 2, 1, ..] => "The new owner will control the tokens in this account.",
+        [6, 3, 1, ..] => {
+            "The new close authority can close this token account and collect its SOL."
+        }
+        [6, 8, 1, ..] => {
+            "The new permanent delegate can transfer or burn tokens across accounts for this mint."
+        }
+        [6, 10, 1, ..] => "The new authority can change the program called during token transfers.",
+        [6, _, 0, ..] => "This removes the selected authority. The change may be permanent.",
+        _ => return,
+    };
+    warning.message = message.into();
+}
+
+impl WarningCode {
+    pub(crate) fn details(self) -> (&'static str, &'static str) {
+        match self {
+            Self::TokenApproval => ("token_approval", "This approval replaces any previous delegate and lets the new delegate spend tokens from this account."),
+            Self::UnlimitedApproval => ("unlimited_approval", "This approval allows the maximum possible token amount."),
+            Self::PossibleTransferFee => ("possible_transfer_fee", "The recipient may receive less than the amount sent."),
+            Self::TransferHook => ("transfer_hook", "A transfer can invoke another program."),
+            Self::PermanentDelegate => ("permanent_delegate", "A permanent delegate can move or burn tokens."),
+            Self::TokenPaused => ("token_paused", "Token operations may be paused."),
+            Self::NonTransferable => ("non_transferable", "This token cannot be transferred."),
+            Self::InterestBearing => ("interest_bearing", "Interest may change the displayed balance."),
+            Self::ScaledAmount => ("scaled_amount", "The displayed balance may differ from the signed amount."),
+            Self::UnknownExtension => ("unknown_extension", "This token uses an extension the SDK cannot interpret."),
+            Self::MintFrozen => ("mint_frozen", "New accounts may be frozen by default."),
+            Self::TransferFee => ("transfer_fee", "This token has a transfer fee configuration."),
+            Self::InvalidMint => ("invalid_mint", "The token mint could not be verified."),
+            Self::AuthorityChange => ("authority_change", "This instruction changes control of the account or mint."),
+            Self::EntireBalance => ("entire_balance", "This instruction withdraws the entire balance."),
+            Self::RecipientNotAuthority => ("recipient_not_authority", "The destination differs from the authority."),
+            Self::CpiGuardDisabled => ("cpi_guard_disabled", "Disabling CPI Guard allows other programs to initiate more operations on this token account."),
+            Self::PermissionedBurn => ("permissioned_burn", "A designated authority must approve burns for this token."),
+            Self::AdditionalTransferAccounts => ("additional_transfer_accounts", "This transfer includes extra accounts that a transfer hook may use. Review their permissions."),
+            Self::TransferFeeMismatch => ("transfer_fee_mismatch", "The signed fee is inconsistent with the amount or the supplied mint schedule. Check the fee before signing."),
+            Self::SelfTransfer => ("self_transfer", "The source and destination are the same token account. No tokens will move."),
+            Self::MissingRequiredAccount => ("missing_required_account", "The instruction is missing a required account. Its display may be incomplete."),
+            Self::MintStateMayChange => ("mint_state_may_change", "An earlier instruction can change this mint. Its current settings may no longer apply."),
+            Self::RecipientNotSigner => ("recipient_not_signer", "Closing this account sends its SOL to a different address than the signing key."),
+            Self::ZeroRecipientAmount => ("zero_recipient_amount", "The fee consumes the full transfer amount. The recipient gets no tokens."),
+        }
+    }
 }
 
 impl Srf39DiagnosticKind {
@@ -106,6 +195,10 @@ impl Srf39DiagnosticKind {
             Self::TokenBindingExpectationFailed { .. } => "token_binding_expectation_failed",
             Self::TokenDecimalsOutOfRange { .. } => "token_decimals_out_of_range",
             Self::DecodedTextAltered { .. } => "decoded_text_altered",
+            Self::TokenInstructionDecimalsMismatch { .. } => "token_instruction_decimals_mismatch",
+            Self::InstructionDecimalsOutOfRange { .. } => "instruction_decimals_out_of_range",
+            Self::AmountUnitFromInstruction { .. } => "amount_unit_from_instruction",
+            Self::Declared(code) => code.details().0,
         }
     }
 
@@ -160,7 +253,7 @@ impl Srf39DiagnosticKind {
                 registry,
                 owner,
             } => format!(
-                "token metadata for {address} expects program {registry} but the account is owned by {owner}"
+                "The registry lists {registry} for {address}. The token program for this amount is {owner}."
             ),
             Self::TokenAmountScaleConflict { address, metadata, idl } => format!(
                 "token metadata for {address} declares {metadata} decimals but the IDL declares {idl}; the presented amount stays raw"
@@ -190,6 +283,14 @@ impl Srf39DiagnosticKind {
             Self::TokenDecimalsOutOfRange { address, decimals } => format!(
                 "The scale of {decimals} decimals supplied for {address} is larger than a token amount can use. The amount is shown in base units (raw)."
             ),
+            Self::TokenInstructionDecimalsMismatch { address, registry, instruction } => format!(
+                "Mint {address} uses {registry} decimals according to the host, but the instruction specifies {instruction}."
+            ),
+            Self::InstructionDecimalsOutOfRange { decimals, .. } => format!(
+                "Cannot safely display a scale of {decimals} decimals."
+            ),
+            Self::AmountUnitFromInstruction { .. } => "The sender provided the unit of this amount.".into(),
+            Self::Declared(code) => code.details().1.to_owned(),
             Self::DecodedTextAltered { source } => format!(
                 "The text of '{source}' differs from its bytes: NUL bytes or a byte-order mark were dropped, or invalid UTF-8 was replaced."
             ),

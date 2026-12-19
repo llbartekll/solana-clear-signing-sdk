@@ -1,0 +1,49 @@
+{
+  "both": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "first",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "i16": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "signedShort",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "i8": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "signedByte",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "onlyFirst": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "first",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "short": null,
+  "u16": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "twoBytes",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "wrongEndian": null
+}

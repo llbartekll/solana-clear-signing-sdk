@@ -1,0 +1,1345 @@
+{
+  "authorize": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "authorize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "authorize-short": null,
+  "authorizeChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "New Authority",
+        "linkedAccount": null,
+        "name": "newAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "authorizeChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "authorizeChecked-short": null,
+  "authorizeCheckedWithSeed": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Base Key",
+        "linkedAccount": null,
+        "name": "base"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "New Authority",
+        "linkedAccount": null,
+        "name": "newAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "authorizeCheckedWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S",
+        "argument": "authorityOwner",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "authorizeCheckedWithSeed-short": null,
+  "authorizeWithSeed": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Base Key",
+        "linkedAccount": null,
+        "name": "base"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "authorizeWithSeed",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S",
+        "argument": "newAuthorizedPubkey",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S",
+        "argument": "authorityOwner",
+        "element": null,
+        "fieldIndex": 3,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "authorizeWithSeed-short": null,
+  "deactivate": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "deactivate",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "deactivate-short": null,
+  "deactivateDelinquent": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Delinquent Vote Account",
+        "linkedAccount": null,
+        "name": "delinquentVote"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Reference Vote Account",
+        "linkedAccount": null,
+        "name": "referenceVote"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "deactivateDelinquent",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "deactivateDelinquent-short": null,
+  "delegateStake": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Vote Account",
+        "linkedAccount": null,
+        "name": "vote"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "delegateStake",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "delegateStake-short": null,
+  "getMinimumDelegation": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "getMinimumDelegation",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "getMinimumDelegation-short": null,
+  "initialize": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initialize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 0,
+        "member": "staker"
+      },
+      {
+        "address": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 1,
+        "member": "withdrawer"
+      },
+      {
+        "address": "2HTciirCEfeJeikeHgCTXdfVe1zpoD3ackfU7DrPCL8S",
+        "argument": "arg1",
+        "element": null,
+        "fieldIndex": 4,
+        "member": "custodian"
+      }
+    ],
+    "times": [
+      {
+        "argument": "arg1",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 2,
+        "formatted": true,
+        "member": "unixTimestamp",
+        "rawValue": "0",
+        "seconds": 0
+      }
+    ]
+  },
+  "initialize-short": null,
+  "initializeChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Withdraw Authority",
+        "linkedAccount": null,
+        "name": "withdrawAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializeChecked-short": null,
+  "merge": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destinationStake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "sourceStake"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "merge",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "merge-short": null,
+  "moveLamports": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "sourceStake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destinationStake"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "101",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "moveLamports",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "moveLamports-short": null,
+  "moveStake": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "sourceStake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destinationStake"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "100",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "moveStake",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "moveStake-short": null,
+  "replay-10-ix2-mainnet": {
+    "accounts": [
+      {
+        "address": "8aGUdBU9sXgaadceaggNDmxXujzFSq7hi9KfZn2y2wf9",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "D2kxJsEPDuujNQ2FN6piPs7g7mgC3y9Nk2f3LYPhupac",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "deactivate",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-11-ix2-mainnet": {
+    "accounts": [
+      {
+        "address": "7yFR35mCGBc13AKUPqZSnrXqhhhY4nq4ZLM4HvVZjong",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initialize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "2118HxFigxs162PfMCzxJDee32nwSd9U7M2DKtwgYyLj",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 0,
+        "member": "staker"
+      },
+      {
+        "address": "2118HxFigxs162PfMCzxJDee32nwSd9U7M2DKtwgYyLj",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 1,
+        "member": "withdrawer"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "argument": "arg1",
+        "element": null,
+        "fieldIndex": 4,
+        "member": "custodian"
+      }
+    ],
+    "times": [
+      {
+        "argument": "arg1",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 2,
+        "formatted": true,
+        "member": "unixTimestamp",
+        "rawValue": "0",
+        "seconds": 0
+      }
+    ]
+  },
+  "replay-11-ix3-mainnet": {
+    "accounts": [
+      {
+        "address": "7yFR35mCGBc13AKUPqZSnrXqhhhY4nq4ZLM4HvVZjong",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "26pV97Ce83ZQ6Kz9XT4td8tdoUFPTng8Fb8gPyc53dJx",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Vote Account",
+        "linkedAccount": null,
+        "name": "vote"
+      },
+      {
+        "address": "2118HxFigxs162PfMCzxJDee32nwSd9U7M2DKtwgYyLj",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "delegateStake",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-12-ix3-mainnet": {
+    "accounts": [
+      {
+        "address": "A8S57yQKxETtJxTWjh7VEmaE1HXKNTWH842Zqq8BddB3",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initialize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "7drknTqvxFUvTbSDmctjqbPJhkmaPsdiLFwuvujxckdE",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 0,
+        "member": "staker"
+      },
+      {
+        "address": "7drknTqvxFUvTbSDmctjqbPJhkmaPsdiLFwuvujxckdE",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 1,
+        "member": "withdrawer"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "argument": "arg1",
+        "element": null,
+        "fieldIndex": 4,
+        "member": "custodian"
+      }
+    ],
+    "times": [
+      {
+        "argument": "arg1",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 2,
+        "formatted": true,
+        "member": "unixTimestamp",
+        "rawValue": "0",
+        "seconds": 0
+      }
+    ]
+  },
+  "replay-12-ix4-mainnet": {
+    "accounts": [
+      {
+        "address": "A8S57yQKxETtJxTWjh7VEmaE1HXKNTWH842Zqq8BddB3",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "BbM5kJgrwEj3tYFfBPnjcARB54wDUHkXmLUTkazUmt2x",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Vote Account",
+        "linkedAccount": null,
+        "name": "vote"
+      },
+      {
+        "address": "7drknTqvxFUvTbSDmctjqbPJhkmaPsdiLFwuvujxckdE",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "delegateStake",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-13-ix2-mainnet": {
+    "accounts": [
+      {
+        "address": "5UXWqdH7kxVvuwKxcHSqNjRzTdyN7GxxEuyntoXwV9sm",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initialize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "5fwGLPhQWDd2Co5BW8giLRg4uHJstZDkuA3v7ZaZox2s",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 0,
+        "member": "staker"
+      },
+      {
+        "address": "5fwGLPhQWDd2Co5BW8giLRg4uHJstZDkuA3v7ZaZox2s",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 1,
+        "member": "withdrawer"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "argument": "arg1",
+        "element": null,
+        "fieldIndex": 4,
+        "member": "custodian"
+      }
+    ],
+    "times": [
+      {
+        "argument": "arg1",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 2,
+        "formatted": true,
+        "member": "unixTimestamp",
+        "rawValue": "0",
+        "seconds": 0
+      }
+    ]
+  },
+  "replay-13-ix3-mainnet": {
+    "accounts": [
+      {
+        "address": "5UXWqdH7kxVvuwKxcHSqNjRzTdyN7GxxEuyntoXwV9sm",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "Fu61RSGZwdmsV1m8cPwN8fJ7HjLsHSDc1AfA5Qy2QkRb",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "recipient"
+      },
+      {
+        "address": "5fwGLPhQWDd2Co5BW8giLRg4uHJstZDkuA3v7ZaZox2s",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Withdraw Authority",
+        "linkedAccount": null,
+        "name": "withdrawAuthority"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "127308780",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "withdraw",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-14-ix2-mainnet": {
+    "accounts": [
+      {
+        "address": "68mRGfrTcAeGFRnie1chThWF59bRtVw7qLJPgH1RTnCC",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initialize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "Gdxubr5MAgtaEZcdxqTLbSp23eqc2azhFcuzCeyg4KQp",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 0,
+        "member": "staker"
+      },
+      {
+        "address": "Gdxubr5MAgtaEZcdxqTLbSp23eqc2azhFcuzCeyg4KQp",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 1,
+        "member": "withdrawer"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "argument": "arg1",
+        "element": null,
+        "fieldIndex": 4,
+        "member": "custodian"
+      }
+    ],
+    "times": [
+      {
+        "argument": "arg1",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 2,
+        "formatted": true,
+        "member": "unixTimestamp",
+        "rawValue": "0",
+        "seconds": 0
+      }
+    ]
+  },
+  "replay-14-ix3-mainnet": {
+    "accounts": [
+      {
+        "address": "68mRGfrTcAeGFRnie1chThWF59bRtVw7qLJPgH1RTnCC",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "4VhsATLJMMTs5qvUY1Ptgkmsz79byYMBGLBgZQPigYV7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "recipient"
+      },
+      {
+        "address": "Gdxubr5MAgtaEZcdxqTLbSp23eqc2azhFcuzCeyg4KQp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Withdraw Authority",
+        "linkedAccount": null,
+        "name": "withdrawAuthority"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "107287420",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "withdraw",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-15-ix2-mainnet": {
+    "accounts": [
+      {
+        "address": "4TgmvFeCMh3KvWrfSn9nXuAsu3Y5Q4VFQZmfche9BgYB",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "recipient"
+      },
+      {
+        "address": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Withdraw Authority",
+        "linkedAccount": null,
+        "name": "withdrawAuthority"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "808316228",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "withdraw",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-15-ix3-mainnet": {
+    "accounts": [
+      {
+        "address": "CBvpzAdpWDpSS3FPLyxj45WqVwKLaEQeDiunDeEgSoQA",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "recipient"
+      },
+      {
+        "address": "4VaVPMFKdtzoJHyua4BUAwSgnyUjkRVS5Ugd7Wf49jwh",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Withdraw Authority",
+        "linkedAccount": null,
+        "name": "withdrawAuthority"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "202150749",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "withdraw",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-16-ix3-mainnet": {
+    "accounts": [
+      {
+        "address": "3KxfQVNMct6m1k2G8TxPfHJWfTuCAVH2MfFiJDmc5max",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initialize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "W5FYJkoDvzDCyyy378vj6TaU7yHm8DRxvCQV4qkMarp",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 0,
+        "member": "staker"
+      },
+      {
+        "address": "W5FYJkoDvzDCyyy378vj6TaU7yHm8DRxvCQV4qkMarp",
+        "argument": "arg0",
+        "element": null,
+        "fieldIndex": 1,
+        "member": "withdrawer"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "argument": "arg1",
+        "element": null,
+        "fieldIndex": 4,
+        "member": "custodian"
+      }
+    ],
+    "times": [
+      {
+        "argument": "arg1",
+        "display": {
+          "kind": "dateTime",
+          "ticksPerSecond": 1
+        },
+        "fieldIndex": 2,
+        "formatted": true,
+        "member": "unixTimestamp",
+        "rawValue": "0",
+        "seconds": 0
+      }
+    ]
+  },
+  "replay-16-ix4-mainnet": {
+    "accounts": [
+      {
+        "address": "3KxfQVNMct6m1k2G8TxPfHJWfTuCAVH2MfFiJDmc5max",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "BbM5kJgrwEj3tYFfBPnjcARB54wDUHkXmLUTkazUmt2x",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Vote Account",
+        "linkedAccount": null,
+        "name": "vote"
+      },
+      {
+        "address": "W5FYJkoDvzDCyyy378vj6TaU7yHm8DRxvCQV4qkMarp",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "delegateStake",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "replay-17-ix2-mainnet": {
+    "accounts": [
+      {
+        "address": "BjXzRSnWwCKKmVYxSgywW4yHF7mHS15LQaHhsUF7vRb3",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "Avxb7gSCMwXy8AUj1zHdfVDGk1nfiPhtJSEMPdBz8bqR",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "deactivate",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "setLockup": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "setLockup",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "setLockup-short": null,
+  "setLockupChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "New Authority",
+        "linkedAccount": null,
+        "name": "newAuthority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "setLockupChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "setLockupChecked-short": null,
+  "split": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "New Stake Account",
+        "linkedAccount": null,
+        "name": "splitStake"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Stake Authority",
+        "linkedAccount": null,
+        "name": "stakeAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "123456789",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "split",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "split-short": null,
+  "withdraw": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Stake Account",
+        "linkedAccount": null,
+        "name": "stake"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "recipient"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Withdraw Authority",
+        "linkedAccount": null,
+        "name": "withdrawAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Lockup Authority",
+        "linkedAccount": null,
+        "name": "lockupAuthority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "args",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "2000000000",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "withdraw",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "withdraw-short": null
+}

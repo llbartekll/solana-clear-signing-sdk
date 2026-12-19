@@ -290,7 +290,7 @@ fn errors_inside_a_linked_type_cite_its_definition() {
         "kind": "programNode", "name": "other", "publicKey": PROGRAM,
         "definedTypes": [defined("config", structure(vec![
             field("a", u8_type()),
-            field("b", json!({ "kind": "numberTypeNode", "format": "u16" })),
+            field("b", json!({ "kind": "numberTypeNode", "format": "u128" })),
         ]))]
     }]);
     assert!(matches!(
@@ -318,10 +318,10 @@ fn any_node_kind_is_accepted_in_inert_positions_only() {
 }
 
 #[test]
-fn instruction_plugins_are_accepted_with_opaque_payloads() {
+fn unrelated_instruction_plugins_are_accepted_with_opaque_payloads() {
     let mut idl = root(vec![], instruction(vec![]));
     idl["program"]["instructions"][0]["plugins"] = json!([
-        { "kind": "pluginNode", "name": "srfc41.valueFlow", "payload": {
+        { "kind": "pluginNode", "name": "vendor.other", "payload": {
             "version": 2,
             "inputs": [{ "kind": "valueFlowPortNode", "account": "source" }],
             "outputs": []

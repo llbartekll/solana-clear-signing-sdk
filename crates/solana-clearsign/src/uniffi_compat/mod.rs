@@ -3,6 +3,12 @@
 //! Hosts supply IDLs, raw account bytes and presentation metadata through
 //! async callbacks. FFI records are converted at this boundary.
 
+mod preview;
+
+use preview::IntentSummaryFfi;
+use preview::PreviewOptionsFfi;
+use preview::TokenTransferFfi;
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use crate::provider::AccountData;
@@ -350,6 +356,10 @@ pub enum DecimalsSourceFfi {
         path: String,
         resolved: Option<u8>,
     },
+    Argument {
+        name: String,
+        resolved: Option<u8>,
+    },
     Unsatisfied,
 }
 
@@ -371,6 +381,7 @@ impl From<DecimalsSource> for DecimalsSourceFfi {
                 path,
                 resolved,
             },
+            DecimalsSource::Argument { name, resolved } => Self::Argument { name, resolved },
             DecimalsSource::Unsatisfied => Self::Unsatisfied,
         }
     }
@@ -387,6 +398,10 @@ pub enum UnitSourceFfi {
         address: Option<String>,
         linked_account: Option<String>,
         path: String,
+        resolved: Option<String>,
+    },
+    Argument {
+        name: String,
         resolved: Option<String>,
     },
     Unsatisfied,
@@ -410,6 +425,7 @@ impl From<UnitSource> for UnitSourceFfi {
                 path,
                 resolved,
             },
+            UnitSource::Argument { name, resolved } => Self::Argument { name, resolved },
             UnitSource::Unsatisfied => Self::Unsatisfied,
         }
     }
@@ -628,6 +644,8 @@ impl From<FormatDiagnostic> for FormatDiagnosticFfi {
 
 #[derive(Debug, Clone, uniffi::Record)]
 pub struct RenderedInstructionFfi {
+    pub reliable_sentence: Option<String>,
+    pub transfer: Option<TokenTransferFfi>,
     pub canonical: Srf39InstructionDisplayFfi,
     pub idl: IdlBindingFfi,
     pub hints: DisplayHintsFfi,
@@ -864,6 +882,7 @@ fn convert_reads(
 fn convert_rendered(
     rendered: RenderedInstruction,
 ) -> Result<RenderedInstructionFfi, RenderFailureFfi> {
+    let reliable_sentence = rendered.reliable_sentence().map(str::to_owned);
     let mut annotations = Vec::with_capacity(rendered.presentation.annotations.len());
     for annotation in rendered.presentation.annotations {
         annotations.push(FieldAnnotationFfi {
@@ -897,6 +916,8 @@ fn convert_rendered(
         .collect::<Result<Vec<_>, RenderFailureFfi>>()?;
     let binding_account_reads = convert_reads(rendered.presentation.binding_account_reads)?;
     Ok(RenderedInstructionFfi {
+        reliable_sentence,
+        transfer: rendered.transfer.map(Into::into),
         canonical: rendered.canonical.into(),
         idl: rendered.idl.into(),
         hints: convert_hints(rendered.hints)?,
@@ -936,8 +957,52 @@ pub struct Srf39ClientFfi {
     inner: Srf39Client,
 }
 
+#[derive(uniffi::Record)]
+pub struct TransactionPreviewFfi {
+    pub summary: Option<IntentSummaryFfi>,
+    pub instructions: Vec<RenderOutcomeFfi>,
+    pub required_accounts: Vec<String>,
+    pub missing_accounts: Vec<String>,
+}
+
 #[uniffi::export]
 impl Srf39ClientFfi {
+    pub async fn preview(
+        &self,
+        inputs: Vec<Srf39InstructionInputFfi>,
+        options: PreviewOptionsFfi,
+    ) -> Result<TransactionPreviewFfi, RenderFailureFfi> {
+        let metas: Vec<_> = inputs.iter().map(ffi_metas).collect();
+        let contexts: Vec<_> = inputs
+            .iter()
+            .zip(&metas)
+            .map(|(i, m)| ffi_context(i, m))
+            .collect();
+        let preview = self
+            .inner
+            .preview_with_options(&contexts, &options.into())
+            .await
+            .map_err(RenderFailureFfi::from)?;
+        let instructions = preview
+            .instructions
+            .into_iter()
+            .map(|outcome| match outcome {
+                RenderOutcome::Rendered(r) => Ok(RenderOutcomeFfi::Rendered {
+                    instruction: convert_rendered(*r)?,
+                }),
+                RenderOutcome::Unsupported { reason } => Ok(RenderOutcomeFfi::Unsupported {
+                    reason: reason.into(),
+                }),
+            })
+            .collect::<Result<Vec<_>, RenderFailureFfi>>()?;
+        Ok(TransactionPreviewFfi {
+            summary: preview.summary.map(Into::into),
+            instructions,
+            required_accounts: preview.required_accounts,
+            missing_accounts: preview.missing_accounts,
+        })
+    }
+
     #[uniffi::constructor]
     pub fn new(
         idl_source: Arc<dyn Srf39IdlSourceFfi>,
@@ -1027,6 +1092,47 @@ impl Srf39ClientFfi {
     pub fn invalidate_all(&self) {
         self.inner.invalidate_all();
     }
+}
+
+#[uniffi::export]
+pub fn transaction_without_signatures_ffi(
+    data: Vec<u8>,
+) -> Result<Vec<u8>, crate::wire::WireError> {
+    crate::wire::transaction_without_signatures(&data)
+}
+
+#[uniffi::export]
+pub fn lookup_table_addresses_ffi(data: Vec<u8>) -> Result<Vec<String>, crate::wire::WireError> {
+    crate::wire::transaction_lookup_tables(&data)
+}
+
+fn account_map(data: HashMap<String, Srf39AccountDataFfi>) -> HashMap<String, AccountData> {
+    data.into_iter()
+        .map(|(key, value)| (key, value.into()))
+        .collect()
+}
+
+#[uniffi::export]
+pub fn resolve_transaction_ffi(
+    data: Vec<u8>,
+    tables: HashMap<String, Srf39AccountDataFfi>,
+    slot: u64,
+) -> Result<crate::wire::ResolvedSolanaTransaction, crate::wire::WireError> {
+    crate::wire::resolve_transaction(&data, &account_map(tables), slot)
+}
+
+#[uniffi::export]
+pub fn jupiter_routes_ffi(
+    inputs: Vec<Srf39InstructionInputFfi>,
+    accounts: HashMap<String, Srf39AccountDataFfi>,
+) -> Vec<crate::jupiter::JupiterRoute> {
+    let metas: Vec<_> = inputs.iter().map(ffi_metas).collect();
+    let contexts: Vec<_> = inputs
+        .iter()
+        .zip(&metas)
+        .map(|(i, m)| ffi_context(i, m))
+        .collect();
+    crate::jupiter::jupiter_routes(&contexts, &account_map(accounts))
 }
 
 fn ffi_metas(instruction: &Srf39InstructionInputFfi) -> Vec<AccountMeta<'_>> {

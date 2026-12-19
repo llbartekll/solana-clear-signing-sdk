@@ -27,7 +27,7 @@ pub struct TokenMetadata {
     pub name: Option<String>,
     /// Scales explicitly bound token amounts; otherwise only cross-checks the IDL scale.
     pub decimals: Option<u8>,
-    /// Used only to cross-check the fetched account owner.
+    /// Cross-checks the fetched owner or the program required by a checked instruction.
     pub token_program: Option<String>,
 }
 
@@ -206,9 +206,27 @@ pub(crate) async fn enrich(
         );
     }
 
+    for code in &bindings.warnings {
+        diagnostics.push(Srf39DiagnosticKind::Declared(*code).diagnostic());
+    }
     let mut sentence_conflict = false;
     let mut token_cache: BTreeMap<String, Option<TokenMetadata>> = BTreeMap::new();
     for amount in hints.amounts.iter().chain(&hints.array_amounts) {
+        let sender_unit = matches!(
+            amount.unit,
+            UnitSource::Argument {
+                resolved: Some(_),
+                ..
+            }
+        );
+        if sender_unit {
+            diagnostics.push(
+                Srf39DiagnosticKind::AmountUnitFromInstruction {
+                    argument: amount.argument.clone(),
+                }
+                .diagnostic(),
+            );
+        }
         if let Some(token) = &amount.token {
             if let Some(field_index) = amount.field_index.filter(|index| *index < field_count) {
                 let presented = super::token_amounts::present(
@@ -246,6 +264,30 @@ pub(crate) async fn enrich(
             ..
         } = &amount.decimals
         else {
+            // The token binding and account-scale paths do their own
+            // validation. Never install two overlays for the same field.
+            let too_large = match amount.decimals {
+                DecimalsSource::Argument { resolved, .. } => {
+                    resolved.filter(|d| *d > MAX_TOKEN_DECIMALS)
+                }
+                _ => None,
+            };
+            if let Some(decimals) = too_large {
+                sentence_conflict = true;
+                diagnostics.push(
+                    Srf39DiagnosticKind::InstructionDecimalsOutOfRange {
+                        argument: amount.argument.clone(),
+                        decimals,
+                    }
+                    .diagnostic(),
+                );
+            }
+            if let Some(index) = amount
+                .field_index
+                .filter(|i| *i < field_count && (too_large.is_some() || sender_unit))
+            {
+                token_amounts.push(unitless(amount, index, too_large.is_some()));
+            }
             continue;
         };
         // The canonical text keeps the reference's scaling; the overlay does
@@ -280,17 +322,13 @@ pub(crate) async fn enrich(
                 .as_ref()
                 .is_some_and(|metadata| metadata.decimals.is_some());
         let untrusted_layout = hints.layout_mismatches.contains(address) && !confirmed;
-        if !amount.degraded
-            && (conflict == Some(Conflict::Scale) || untrusted_layout || out_of_range)
-        {
-            sentence_conflict = true;
-            if let Some(field_index) = amount.field_index.filter(|index| *index < field_count) {
-                token_amounts.push(PresentedTokenAmount {
-                    field_index,
-                    value: raw_text(amount),
-                    mint: Some(address.clone()),
-                    decimals: None,
-                });
+        let raw = conflict == Some(Conflict::Scale) || untrusted_layout || out_of_range;
+        if !amount.degraded && (raw || sender_unit) {
+            sentence_conflict |= raw;
+            if let Some(index) = amount.field_index.filter(|index| *index < field_count) {
+                let mut presented = unitless(amount, index, raw);
+                presented.mint = Some(address.clone());
+                token_amounts.push(presented);
             }
         }
         let Some(metadata) =
@@ -432,13 +470,21 @@ pub(crate) async fn enrich(
                 }
                 .diagnostic(),
             );
-            escaped_texts.push(EscapedText {
-                field_index,
-                value: escape_unsafe(&field.value),
-            });
+            // An amount replacement already discards all sender text. A
+            // second replacement must not reintroduce a misleading ticker.
+            if !token_amounts.iter().any(|a| a.field_index == field_index) {
+                escaped_texts.push(EscapedText {
+                    field_index,
+                    value: escape_unsafe(&field.value),
+                });
+            }
         }
     }
 
+    // Amount and fee often share a mint. Emit one copy of each identical
+    // warning per instruction, keeping different mints and fields distinct.
+    let mut seen = std::collections::BTreeSet::new();
+    diagnostics.retain(|d| seen.insert((d.code.clone(), d.message.clone())));
     token_amounts.sort_by_key(|amount| amount.field_index);
     (
         PresentationOverlay {
@@ -463,11 +509,45 @@ pub(crate) fn raw_text(amount: &AmountHint) -> String {
 
 /// The numeric text the canonical layer printed for a non-degraded amount, or
 /// the presented value itself when the canonical scale is unknown.
+/// Keep the trusted numeric part only. Never copy a unit supplied by the
+/// instruction into an amount a wallet can present as its own.
+fn unitless(amount: &AmountHint, field_index: usize, force_raw: bool) -> PresentedTokenAmount {
+    let mut result = PresentedTokenAmount {
+        field_index,
+        value: raw_text(amount),
+        mint: None,
+        decimals: None,
+    };
+    if !force_raw && !amount.degraded {
+        result.decimals = match amount.decimals {
+            DecimalsSource::Literal { value } => u8::try_from(value).ok(),
+            DecimalsSource::ImplicitZero => Some(0),
+            DecimalsSource::AccountField { resolved, .. }
+            | DecimalsSource::Argument { resolved, .. } => resolved,
+            DecimalsSource::Unsatisfied => None,
+        };
+        if let Some(scale) = result.decimals {
+            result.value = amount
+                .raw_value
+                .split(", ")
+                .map(|part| {
+                    part.parse()
+                        .map(|n| scale_by_decimals(n, usize::from(scale)))
+                        .unwrap_or_else(|_| format!("{part} (raw)"))
+                })
+                .collect::<Vec<_>>()
+                .join(", ");
+        }
+    }
+    result
+}
+
 fn canonical_number(amount: &AmountHint, presented: &PresentedTokenAmount) -> String {
     let decimals = match &amount.decimals {
         DecimalsSource::ImplicitZero => Some(0),
         DecimalsSource::Literal { value } => usize::try_from(*value).ok(),
-        DecimalsSource::AccountField { resolved, .. } => resolved.map(usize::from),
+        DecimalsSource::AccountField { resolved, .. }
+        | DecimalsSource::Argument { resolved, .. } => resolved.map(usize::from),
         DecimalsSource::Unsatisfied => None,
     };
     match (decimals, amount.raw_value.parse()) {
@@ -540,6 +620,10 @@ pub(crate) fn rendered_unit(amount: &AmountHint) -> Option<String> {
     let unit = match &amount.unit {
         UnitSource::Literal { value } => Some(value.clone()),
         UnitSource::AccountField {
+            resolved: Some(value),
+            ..
+        }
+        | UnitSource::Argument {
             resolved: Some(value),
             ..
         } => Some(value.clone()),
@@ -638,6 +722,28 @@ pub(crate) fn metadata_conflict(
                 .diagnostic(),
             );
             return Some(Conflict::Identity);
+        }
+    }
+    {
+        if let (
+            Some(registry),
+            DecimalsSource::Argument {
+                resolved: Some(instruction),
+                ..
+            },
+        ) = (metadata.decimals, &amount.decimals)
+        {
+            if registry != *instruction {
+                diagnostics.push(
+                    Srf39DiagnosticKind::TokenInstructionDecimalsMismatch {
+                        address: address.clone(),
+                        registry,
+                        instruction: *instruction,
+                    }
+                    .diagnostic(),
+                );
+                return Some(Conflict::Scale);
+            }
         }
     }
     let idl_scale = match &amount.decimals {

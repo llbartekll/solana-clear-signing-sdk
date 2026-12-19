@@ -1,0 +1,147 @@
+{
+  "other-plan": null,
+  "quote": {
+    "accounts": [
+      {
+        "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Token Program",
+        "linkedAccount": null,
+        "name": "tokenProgram"
+      },
+      {
+        "address": "9JqWf5BVD2hEw6pHGcy4u3rFgSguxhjM5R33UZyDj5Vj",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "User Transfer Authority",
+        "linkedAccount": null,
+        "name": "userTransferAuthority"
+      },
+      {
+        "address": "4AC6JSdH9biUFSqXRXdgnDFwpLwGbiBNEZZnEBMXYDSA",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "userSourceTokenAccount"
+      },
+      {
+        "address": "E32WduVTqEuDZHMC4n9ggvKghjHk4P9fQ8w4evLxFWrP",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Destination",
+        "linkedAccount": null,
+        "name": "userDestinationTokenAccount"
+      },
+      {
+        "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Destination Token Account",
+        "linkedAccount": null,
+        "name": "destinationTokenAccount"
+      },
+      {
+        "address": "B5WTLaRwaUQpKk7ir1wniNB6m5o8GgMrimhKMYan2R6B",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Output mint",
+        "linkedAccount": null,
+        "name": "destinationMint"
+      },
+      {
+        "address": "9hCLuXrQrHCU9i7y648Nh7uuWKHUsKDiZ5zyBHdZPWtG",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Fee account",
+        "linkedAccount": null,
+        "name": "platformFeeAccount"
+      },
+      {
+        "address": "D8cy77BBepLMngZx6ZukaTff5hCt1HrWyKk3Hnd9oitf",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Event Authority",
+        "linkedAccount": null,
+        "name": "eventAuthority"
+      },
+      {
+        "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Program",
+        "linkedAccount": null,
+        "name": "program"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "inAmount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "100000",
+        "unit": {
+          "kind": "literal",
+          "value": "WSOL"
+        }
+      },
+      {
+        "argument": "quotedOutAmount",
+        "decimals": {
+          "kind": "literal",
+          "value": 6
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "8121885",
+        "unit": {
+          "kind": "literal",
+          "value": "tokens"
+        }
+      },
+      {
+        "argument": "slippageBps",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "1000",
+        "unit": {
+          "kind": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "argument": "platformFeeBps",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 3,
+        "member": null,
+        "rawValue": "96",
+        "unit": {
+          "kind": "literal",
+          "value": "%"
+        }
+      }
+    ],
+    "instructionName": "route",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "short": null
+}

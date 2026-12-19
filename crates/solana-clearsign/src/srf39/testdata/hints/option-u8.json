@@ -1,0 +1,32 @@
+{
+  "empty": null,
+  "missingAfter": null,
+  "none": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "choose",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "some": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "choose",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "trailingBytes": {
+    "accounts": [],
+    "amounts": [],
+    "instructionName": "choose",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "truncated": null
+}

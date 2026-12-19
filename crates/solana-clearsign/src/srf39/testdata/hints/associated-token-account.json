@@ -1,0 +1,377 @@
+{
+  "create": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Funder",
+        "linkedAccount": null,
+        "name": "funder"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "associatedTokenAccount"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Wallet",
+        "linkedAccount": null,
+        "name": "wallet"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Token Program",
+        "linkedAccount": null,
+        "name": "tokenProgram"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "create",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "createLegacy": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Funder",
+        "linkedAccount": null,
+        "name": "funder"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "associatedTokenAccount"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Wallet",
+        "linkedAccount": null,
+        "name": "wallet"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Token Program",
+        "linkedAccount": null,
+        "name": "tokenProgram"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "createLegacy",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "createWithArgs": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Funder",
+        "linkedAccount": null,
+        "name": "funder"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "associatedTokenAccount"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Wallet",
+        "linkedAccount": null,
+        "name": "wallet"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Token Program",
+        "linkedAccount": null,
+        "name": "tokenProgram"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent Sysvar",
+        "linkedAccount": null,
+        "name": "rentSysvar"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "createWithArgs",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "createWithArgs-bad-mode": null,
+  "createWithArgs-truncated": null,
+  "idempotent": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Funder",
+        "linkedAccount": null,
+        "name": "funder"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "associatedTokenAccount"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Wallet",
+        "linkedAccount": null,
+        "name": "wallet"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Token Program",
+        "linkedAccount": null,
+        "name": "tokenProgram"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "createIdempotent",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "mint-to-checked-ix4-mainnet": {
+    "accounts": [
+      {
+        "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Funder",
+        "linkedAccount": null,
+        "name": "funder"
+      },
+      {
+        "address": "5jLy82BoFqFSbCw9T2p8RCxsBoz4QsKKgo2oUtQQpKAe",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "associatedTokenAccount"
+      },
+      {
+        "address": "768PtBv5ynSPWfBFJVQzn9TJWaWVMLLj3Q73zzm16wqb",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Wallet",
+        "linkedAccount": null,
+        "name": "wallet"
+      },
+      {
+        "address": "Fv79njPdnHgELciAZGxQY2U1QKfxTnPKRuxJ78y2cfdn",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "11111111111111111111111111111111",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      },
+      {
+        "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Token Program",
+        "linkedAccount": null,
+        "name": "tokenProgram"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "createLegacy",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "recoverNested": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Nested Token Account",
+        "linkedAccount": null,
+        "name": "nestedAssociatedTokenAccount"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Nested Mint",
+        "linkedAccount": null,
+        "name": "nestedMint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Destination Token Account",
+        "linkedAccount": null,
+        "name": "destinationAssociatedTokenAccount"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Owner Token Account",
+        "linkedAccount": null,
+        "name": "ownerAssociatedTokenAccount"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Owner Mint",
+        "linkedAccount": null,
+        "name": "ownerMint"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Wallet",
+        "linkedAccount": null,
+        "name": "wallet"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Owner Token Program",
+        "linkedAccount": null,
+        "name": "ownerTokenProgram"
+      },
+      {
+        "address": null,
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Nested Token Program",
+        "linkedAccount": null,
+        "name": "nestedTokenProgram"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "recoverNested",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "unknown": null
+}

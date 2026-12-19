@@ -10,14 +10,23 @@ mod client;
 mod decode;
 mod diagnostics;
 mod display;
+pub(crate) mod extensions;
+mod flow;
 mod hints;
 mod model;
-mod pda;
+pub(crate) mod pda;
 mod presentation;
 mod source;
 mod text;
 mod token_amounts;
 mod token_bindings;
+mod transfer;
+
+pub use extensions::token_2022_transfer_fee;
+pub use flow::{
+    IntentSummary, MetaIntent, PreviewOptions, TokenAccountState, ValueFlowPort, ValueKind,
+};
+pub use transfer::TokenTransfer;
 
 #[cfg(test)]
 mod client_tests;
@@ -45,7 +54,8 @@ use model::LoadedSrf39Idl;
 
 pub use binding::{IdlBinding, IdlRejection};
 pub use client::{
-    RenderFailure, RenderOutcome, RenderedInstruction, Srf39Client, UnsupportedReason,
+    RenderFailure, RenderOutcome, RenderedInstruction, Srf39Client, TransactionCoverage,
+    TransactionPreview, UnsupportedReason,
 };
 pub use diagnostics::DiagnosticSeverity;
 pub use diagnostics::FormatDiagnostic;
@@ -194,8 +204,8 @@ impl Srf39Engine {
         &self,
         instruction: &InstructionContext<'_>,
         provider: Option<&dyn Srf39AccountProvider>,
-    ) -> Result<Result<BoundRender, DisplayMiss>, Srf39DisplayError> {
-        let (program, instruction_node, mut output) =
+    ) -> Result<Result<BoundRender<'_>, DisplayMiss>, Srf39DisplayError> {
+        let (program, instruction_node, mut output, arguments) =
             match render_instruction(&self.idl, instruction, provider).await? {
                 Ok(rendered) => rendered,
                 Err(miss) => return Ok(Err(miss)),
@@ -213,6 +223,10 @@ impl Srf39Engine {
         )
         .await;
         Ok(Ok(BoundRender {
+            decoded: flow::Decoded {
+                node: instruction_node,
+                arguments,
+            },
             display: output.display,
             hints: output.hints,
             bindings,
@@ -235,7 +249,8 @@ impl Srf39Engine {
 }
 
 /// A strict render plus what the SDK's token bindings read afterwards.
-pub(crate) struct BoundRender {
+pub(crate) struct BoundRender<'a> {
+    decoded: flow::Decoded<'a>,
     pub(crate) display: InstructionDisplay,
     pub(crate) hints: InstructionDisplayHints,
     pub(crate) bindings: token_bindings::BindingOutput,
@@ -245,6 +260,7 @@ type Rendered<'a> = (
     &'a model::ProgramNode,
     &'a model::InstructionNode,
     display::RenderOutput,
+    decode::DecodedArguments,
 );
 
 async fn render_instruction<'a>(
@@ -267,9 +283,58 @@ async fn render_instruction<'a>(
         }));
     };
 
-    let output =
-        display::render(idl, program, instruction_node, &data, instruction, provider).await?;
-    Ok(Ok((program, instruction_node, output)))
+    let mut display_input = *instruction;
+    let aligned;
+    if let Some((index, count)) = stake_legacy_prefix(instruction, &instruction_node.name) {
+        let accounts = instruction.accounts;
+        if accounts.len() < index + count
+            || accounts.len()
+                < count
+                    + instruction_node
+                        .accounts
+                        .iter()
+                        .filter(|a| !a.is_optional)
+                        .count()
+        {
+            return Ok(Err(DisplayMiss::InstructionDecodeFailed {
+                instruction: instruction_node.name.clone(),
+            }));
+        }
+        aligned = [&accounts[..index], &accounts[index + count..]].concat();
+        display_input.accounts = &aligned;
+    }
+    let output = display::render(
+        idl,
+        program,
+        instruction_node,
+        &data,
+        &display_input,
+        provider,
+    )
+    .await?;
+    Ok(Ok((program, instruction_node, output, data)))
+}
+
+/// Legacy Stake messages include sysvars before authority accounts. Mirror
+/// the branch keys in stake/program/src/processor.rs (5df06a8). Only the
+/// display projection changes. Message metas stay in their original order.
+fn stake_legacy_prefix(input: &InstructionContext<'_>, name: &str) -> Option<(usize, usize)> {
+    if input.program_id != "Stake11111111111111111111111111111111111111" {
+        return None;
+    }
+    let (index, count) = match name {
+        "authorize" | "authorizeChecked" | "deactivate" | "initializeChecked" => (1, 1),
+        "authorizeWithSeed" | "authorizeCheckedWithSeed" => (2, 1),
+        "withdraw" | "merge" => (2, 2),
+        "delegateStake" => (2, 3),
+        _ => return None,
+    };
+    let key = if name == "initializeChecked" {
+        "SysvarRent111111111111111111111111111111111"
+    } else {
+        "SysvarC1ock11111111111111111111111111111111"
+    };
+    (input.accounts.get(index)?.pubkey == key).then_some((index, count))
 }
 
 pub(crate) async fn get_instruction_display(
@@ -279,7 +344,7 @@ pub(crate) async fn get_instruction_display(
 ) -> Result<DisplayResult, Srf39DisplayError> {
     Ok(
         match render_instruction(idl, instruction, provider).await? {
-            Ok((_, _, output)) => DisplayResult::Rendered {
+            Ok((_, _, output, _)) => DisplayResult::Rendered {
                 display: output.display,
                 hints: output.hints,
             },
@@ -287,3 +352,6 @@ pub(crate) async fn get_instruction_display(
         },
     )
 }
+
+#[cfg(test)]
+mod transfer_tests;

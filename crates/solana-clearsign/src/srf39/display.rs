@@ -716,37 +716,13 @@ impl<'a> RenderContext<'a> {
             return Ok(None);
         };
 
-        let mut output = String::with_capacity(template.len() + 32);
-        let mut rest = template;
-        while let Some(start) = rest.find("${") {
-            output.push_str(&rest[..start]);
-            rest = &rest[start..];
-            let Some(placeholder) = match_placeholder(rest) else {
-                output.push_str("${");
-                rest = &rest[2..];
-                continue;
-            };
-            let replacement = match placeholder.root {
-                // Only top-level arguments are addressable; flattened fields are not.
-                "data" => formatted_arguments
-                    .get(&(placeholder.name.to_string(), None))
-                    .filter(|value| !value.degraded)
-                    .map(|value| value.text.as_str()),
-                _ => self
-                    .account_addresses
-                    .get(placeholder.name)
-                    .map(String::as_str),
-            };
-            // Text that could rewrite the rest of the sentence makes it
-            // unavailable; the field keeps the reference's exact value.
-            match replacement.filter(|value| !has_unsafe_characters(value)) {
-                Some(value) => output.push_str(value),
-                None => return Ok(None),
-            }
-            rest = &rest[placeholder.length..];
-        }
-        output.push_str(rest);
-        Ok(Some(output))
+        Ok(interpolate_template(template, |root, name| match root {
+            "data" => formatted_arguments
+                .get(&(name.to_owned(), None))
+                .filter(|value| !value.degraded)
+                .map(|value| value.text.as_str()),
+            _ => self.account_addresses.get(name).map(String::as_str),
+        }))
     }
 
     /// Derives the hints from the resolution state accumulated by the
@@ -1023,6 +999,16 @@ impl<'a> RenderContext<'a> {
                     resolved,
                 })
             }
+            Some(ValueNode::Argument { name }) => {
+                let resolved = match self.resolve_value(node).await? {
+                    Some(ResolvedValue {
+                        value: ResolvedScalar::Number(value),
+                        ..
+                    }) => u8::try_from(value).ok(),
+                    _ => None,
+                };
+                Ok(DecimalsSource::Argument { name, resolved })
+            }
             Some(_) => Ok(DecimalsSource::Unsatisfied),
         }
     }
@@ -1053,6 +1039,16 @@ impl<'a> RenderContext<'a> {
                     resolved,
                 })
             }
+            Some(ValueNode::Argument { name }) => {
+                let resolved = match self.resolve_value(node).await? {
+                    Some(ResolvedValue {
+                        value: ResolvedScalar::String(value),
+                        ..
+                    }) if !value.is_empty() => Some(value),
+                    _ => None,
+                };
+                Ok(UnitSource::Argument { name, resolved })
+            }
             Some(_) => Ok(UnitSource::Unsatisfied),
         }
     }
@@ -1074,7 +1070,20 @@ impl<'a> RenderContext<'a> {
             return Ok(None);
         };
         match target {
-            ValueNode::Argument { .. } | ValueNode::Identity => Ok(None),
+            ValueNode::Argument { name } => {
+                let value = match self.data.get(&name) {
+                    Some(DecodedValue::Number(n)) => ResolvedScalar::Number(n.value),
+                    Some(DecodedValue::Enum { index }) => ResolvedScalar::Number(*index as i128),
+                    Some(DecodedValue::PublicKey(a)) => ResolvedScalar::String(a.clone()),
+                    Some(DecodedValue::String { text, .. }) => ResolvedScalar::String(text.clone()),
+                    _ => return Ok(None),
+                };
+                Ok(Some(ResolvedValue {
+                    value,
+                    consumed_account: Some(name),
+                }))
+            }
+            ValueNode::Identity => Ok(None),
             ValueNode::Number { number } => Ok(Some(ResolvedValue {
                 value: ResolvedScalar::Number(i128::from(number)),
                 consumed_account: None,
@@ -1153,7 +1162,13 @@ impl<'a> RenderContext<'a> {
         let size_matches = account_node.discriminators.iter().all(|discriminator| {
             !matches!(discriminator, DiscriminatorNode::Size { size } if *size != account_data.data.len())
         });
-        if !size_matches {
+        let valid_extended_mint = !size_matches
+            && account_data.owner == super::extensions::PROGRAM
+            && target_program.is_some_and(|p| p.public_key == super::extensions::PROGRAM)
+            && account_node.name == "mint"
+            && super::model::fixed_size(&account_node.data) == Some(82)
+            && super::extensions::Mint::parse(&account_data.data).is_some();
+        if !size_matches && !valid_extended_mint {
             // Another account type can decode as a prefix of this layout. The
             // reference accepts it, so only the overlay reacts.
             self.layout_mismatches.insert(decode_key.0);
@@ -1190,6 +1205,31 @@ impl<'a> RenderContext<'a> {
             consumed_account: Some(account_name.to_string()),
         }))
     }
+}
+
+pub(super) fn interpolate_template<'a>(
+    template: &str,
+    mut resolve: impl FnMut(&str, &str) -> Option<&'a str>,
+) -> Option<String> {
+    let mut output = String::with_capacity(template.len() + 32);
+    let mut rest = template;
+    while let Some(start) = rest.find("${") {
+        output.push_str(&rest[..start]);
+        rest = &rest[start..];
+        let Some(placeholder) = match_placeholder(rest) else {
+            output.push_str("${");
+            rest = &rest[2..];
+            continue;
+        };
+        let replacement = resolve(placeholder.root, placeholder.name);
+        // Text that could rewrite the rest of the sentence makes it
+        // unavailable; the field keeps the reference's exact value.
+        let value = replacement.filter(|v| !has_unsafe_characters(v))?;
+        output.push_str(value);
+        rest = &rest[placeholder.length..];
+    }
+    output.push_str(rest);
+    Some(output)
 }
 
 struct Placeholder<'a> {

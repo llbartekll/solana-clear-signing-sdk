@@ -1,0 +1,5560 @@
+{
+  "amountToUiAmount": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "123456789",
+        "unit": {
+          "kind": "literal",
+          "value": "base units"
+        }
+      }
+    ],
+    "instructionName": "amountToUiAmount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "applyConfidentialPendingBurn": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "applyConfidentialPendingBurn",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "applyPending": null,
+  "approve": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Delegate",
+        "linkedAccount": null,
+        "name": "delegate"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "unit": {
+          "kind": "literal",
+          "value": "base units"
+        }
+      }
+    ],
+    "instructionName": "approve",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "approveChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Delegate",
+        "linkedAccount": null,
+        "name": "delegate"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "18446744073709551615",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "approveChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "approveConfidentialTransferAccount": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "approveConfidentialTransferAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "approveMax": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Delegate",
+        "linkedAccount": null,
+        "name": "delegate"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "18446744073709551615",
+        "unit": {
+          "kind": "literal",
+          "value": "base units"
+        }
+      }
+    ],
+    "instructionName": "approve",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "batch": null,
+  "batchUnsupported": null,
+  "bern-burn-checked-mainnet": {
+    "accounts": [
+      {
+        "address": "3JfkC9VA89ZcXws6AV1f3HJm7cxd9EHkPA3nfThQS681",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "GoSy8jS4B8TZ2oxwimFT4LFN3sboNCBYLHQ2aNYeuKjQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 5
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "73362",
+        "token": {
+          "mint": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "burnChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "bern-burn-v1-transaction-mainnet": {
+    "accounts": [
+      {
+        "address": "GXVSuuZWw6EvP8dF6zVsSJ6kDjLjbz4rV369Az2b2ayu",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": "mint",
+        "name": "mint"
+      },
+      {
+        "address": "14onpqnhGahiwPK3PDyr1vrVNNvk6Bdasps15DQxvYuC",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "mint",
+          "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+          "kind": "accountField",
+          "linkedAccount": "mint",
+          "path": "decimals",
+          "resolved": null
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "16",
+        "token": {
+          "mint": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "burn",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [
+      {
+        "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+        "status": {
+          "kind": "missing"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "bern-close-account-mainnet": {
+    "accounts": [
+      {
+        "address": "HgyWdE3aRoKo2VydSDeQyCu3SEPnSMP9DKCktygRywRw",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "AQWf533ziUDu551bLPQ54fkJAta2st7FnzhQqGo2xiLa",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "AQWf533ziUDu551bLPQ54fkJAta2st7FnzhQqGo2xiLa",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "closeAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "bern-harvest-withheld-to-mint-mainnet": {
+    "accounts": [
+      {
+        "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "HgyWdE3aRoKo2VydSDeQyCu3SEPnSMP9DKCktygRywRw",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Source Accounts",
+        "linkedAccount": null,
+        "name": "sources"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "harvestWithheldTokensToMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "bern-transfer-checked-fee-large-mainnet": {
+    "accounts": [
+      {
+        "address": "B96DMsZqgtrpicq91A4ZvuNqZpngWzovaFZFAf1vdkwK",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "DoTkA7y9vvGhzaohJCL2mJUkLJAZPrxMyPmqGtj5aq77",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "EfxFwPEbadMigF43ZxZSvzHztcp3wSiqXErEeKN223PY",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 5
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "168147483",
+        "token": {
+          "mint": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "bern-transfer-checked-fee-mainnet": {
+    "accounts": [
+      {
+        "address": "HgyWdE3aRoKo2VydSDeQyCu3SEPnSMP9DKCktygRywRw",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "8RbEFaLUg5BEhSL9aigAQvd7f1WDYh811s5b7QiFmBVC",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "AQWf533ziUDu551bLPQ54fkJAta2st7FnzhQqGo2xiLa",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 5
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5232797",
+        "token": {
+          "mint": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "bern-transfer-checked-one-unit-mainnet": {
+    "accounts": [
+      {
+        "address": "DxyAyqnVK6mf5Dsmiy82hKob3u4qeuDvQUf4qwLCDdMr",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "DoTkA7y9vvGhzaohJCL2mJUkLJAZPrxMyPmqGtj5aq77",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "DwbyELiDpii3EGMmRucjpstCDfTRLDQLM37evnHD6t77",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 5
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1",
+        "token": {
+          "mint": "CKfatsPMUf8SkiURsDXs7eK6GWb4Jsd6UDbs7twMCWxo",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "burn": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": "mint",
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "mint",
+          "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "kind": "accountField",
+          "linkedAccount": "mint",
+          "path": "decimals",
+          "resolved": null
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "burn",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "status": {
+          "kind": "missing"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "burnChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "burnChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "close": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "closeAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "closeAccount": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Recipient",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "closeAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "confidentialDeposit": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "confidentialDeposit",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "confidentialTransfer": null,
+  "configureConfidentialTransferAccountWithRegistry": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Elgamal Registry",
+        "linkedAccount": null,
+        "name": "elgamalRegistry"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "configureConfidentialTransferAccountWithRegistry",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "createNativeMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Payer",
+        "linkedAccount": null,
+        "name": "payer"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Native Mint",
+        "linkedAccount": null,
+        "name": "nativeMint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "System Program",
+        "linkedAccount": null,
+        "name": "systemProgram"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "createNativeMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "disableConfidentialCredits": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "disableConfidentialCredits",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "disableCpiGuard": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "disableCpiGuard",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "disableHarvestToMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "disableHarvestToMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "disableMemoTransfers": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "disableMemoTransfers",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "disableNonConfidentialCredits": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "disableNonConfidentialCredits",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "emptyConfidentialTransferAccount": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Instructions Sysvar Or Context State",
+        "linkedAccount": null,
+        "name": "instructionsSysvarOrContextState"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "emptyConfidentialTransferAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "enableConfidentialCredits": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "enableConfidentialCredits",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "enableCpiGuard": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "enableCpiGuard",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "enableHarvestToMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "enableHarvestToMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "enableMemoTransfers": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "enableMemoTransfers",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "enableNonConfidentialCredits": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "enableNonConfidentialCredits",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "freezeAccount": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "freezeAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "getAccountDataSize": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "getAccountDataSize",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "harvestWithheldTokensToMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Source Accounts #1",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Source Accounts #2",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Source Accounts #3",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Source Accounts #4",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Source Accounts #5",
+        "linkedAccount": null,
+        "name": "sources"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "harvestWithheldTokensToMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "harvestWithheldTokensToMintForConfidentialTransferFee": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Source Accounts #1",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Source Accounts #2",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Source Accounts #3",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Source Accounts #4",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Source Accounts #5",
+        "linkedAccount": null,
+        "name": "sources"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "harvestWithheldTokensToMintForConfidentialTransferFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializeAccount": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent",
+        "linkedAccount": null,
+        "name": "rent"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializeAccount2": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent",
+        "linkedAccount": null,
+        "name": "rent"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeAccount2",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "owner",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeAccount3": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeAccount3",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "owner",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeConfidentialTransferFee": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeConfidentialTransferFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "withdrawWithheldAuthorityElGamalPubkey",
+        "element": null,
+        "fieldIndex": null,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeConfidentialTransferMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeConfidentialTransferMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "auditorElgamalPubkey",
+        "element": null,
+        "fieldIndex": null,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeDefaultAccountState": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeDefaultAccountState",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializeGroupMemberPointer": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeGroupMemberPointer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "memberAddress",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeGroupPointer": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeGroupPointer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "groupAddress",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeImmutableOwner": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeImmutableOwner",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializeInterestBearingMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "rate",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "-75",
+        "unit": {
+          "kind": "literal",
+          "value": "%"
+        }
+      }
+    ],
+    "instructionName": "initializeInterestBearingMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "rateAuthority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeMetadataPointer": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeMetadataPointer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "metadataAddress",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent",
+        "linkedAccount": null,
+        "name": "rent"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "mintAuthority",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "freezeAuthority",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeMint2": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeMint2",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "mintAuthority",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "freezeAuthority",
+        "element": null,
+        "fieldIndex": 2,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeMintCloseAuthority": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeMintCloseAuthority",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "closeAuthority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeMultisig": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Multisig",
+        "linkedAccount": null,
+        "name": "multisig"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent",
+        "linkedAccount": null,
+        "name": "rent"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Signers #1",
+        "linkedAccount": null,
+        "name": "signers"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Signers #2",
+        "linkedAccount": null,
+        "name": "signers"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Signers #3",
+        "linkedAccount": null,
+        "name": "signers"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Signers #4",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeMultisig",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializeMultisig2": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Multisig",
+        "linkedAccount": null,
+        "name": "multisig"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Signers #1",
+        "linkedAccount": null,
+        "name": "signers"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Signers #2",
+        "linkedAccount": null,
+        "name": "signers"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Signers #3",
+        "linkedAccount": null,
+        "name": "signers"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Signers #4",
+        "linkedAccount": null,
+        "name": "signers"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Signers #5",
+        "linkedAccount": null,
+        "name": "signers"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeMultisig2",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializeNonTransferableMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeNonTransferableMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "initializePausableConfig": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializePausableConfig",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializePermanentDelegate": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializePermanentDelegate",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "delegate",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializePermissionedBurn": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializePermissionedBurn",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeTransferFeeConfig": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "transferFeeBasisPoints",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 2,
+        "member": null,
+        "rawValue": "269",
+        "unit": {
+          "kind": "literal",
+          "value": "%"
+        }
+      }
+    ],
+    "instructionName": "initializeTransferFeeConfig",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "transferFeeConfigAuthority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "withdrawWithheldAuthority",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "initializeTransferHook": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "initializeTransferHook",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "authority",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      },
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "programId",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "mintTo": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": "mint",
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint Authority",
+        "linkedAccount": null,
+        "name": "mintAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "mint",
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "kind": "accountField",
+          "linkedAccount": "mint",
+          "path": "decimals",
+          "resolved": null
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "123456789",
+        "token": {
+          "mint": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "mintTo",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "status": {
+          "kind": "missing"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "mintToChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "token"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint Authority",
+        "linkedAccount": null,
+        "name": "mintAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "123456789",
+        "token": {
+          "mint": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "mintToChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "pause": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "pause",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "permissionedBurn": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": "mint",
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Burn Authority",
+        "linkedAccount": null,
+        "name": "permissionedBurnAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "account": "mint",
+          "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "kind": "accountField",
+          "linkedAccount": "mint",
+          "path": "decimals",
+          "resolved": null
+        },
+        "degraded": true,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "123456789",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "permissionedBurn",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "status": {
+          "kind": "missing"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "permissionedBurnChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Burn Authority",
+        "linkedAccount": null,
+        "name": "permissionedBurnAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "123456789",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "permissionedBurnChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "pyusd-set-authority-mainnet": {
+    "accounts": [
+      {
+        "address": "9PzPWFzWKMTcx7RWg6PEcQKG2BuQ3aCapCtFFaftxC87",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "owned"
+      },
+      {
+        "address": "9v2d5xj7beXcYfLXb9b1ZkjPamZmJhYodGarRyEEkxez",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "setAuthority",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "914eZ7vjReg54SybBk8G4rrSXsBmdUsZ2YrXePEJXt3p",
+        "argument": "newAuthority",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "pyusd-transfer-checked-mainnet": {
+    "accounts": [
+      {
+        "address": "HHxYQqzXKV9USsxTvCoKCBgNTrUcgQJsvCt5AeDjj3ZC",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "9dZnadfE6zXkWCktoDQinb1xsnnyscQYp3s8n1vLVsCE",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "9UNyYpBLSDDzRoNncetKUE8uQXrM7Wb8mAFjScMmpeTY",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "10000000",
+        "token": {
+          "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "resume": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "resume",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "revoke": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "revoke",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "rotateSupplyElgamalPubkey": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Instructions Sysvar Or Context State",
+        "linkedAccount": null,
+        "name": "instructionsSysvarOrContextState"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "rotateSupplyElgamalPubkey",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "newSupplyElgamalPubkey",
+        "element": null,
+        "fieldIndex": null,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "setAuthority-truncated": null,
+  "setAuthority_none": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "owned"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "setAuthority",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "setAuthority_some": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "owned"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "setAuthority",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+        "argument": "newAuthority",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "setOwner": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Account",
+        "linkedAccount": null,
+        "name": "owned"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "setAuthority",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+        "argument": "newAuthority",
+        "element": null,
+        "fieldIndex": 1,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "setTransferFee": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": "mint",
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Transfer Fee Config Authority",
+        "linkedAccount": null,
+        "name": "transferFeeConfigAuthority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "transferFeeBasisPoints",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "150",
+        "unit": {
+          "kind": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "argument": "maximumFee",
+        "decimals": {
+          "account": "mint",
+          "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+          "kind": "accountField",
+          "linkedAccount": "mint",
+          "path": "decimals",
+          "resolved": null
+        },
+        "degraded": true,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "5000000",
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "setTransferFee",
+    "interpolatedIntentSuppressed": true,
+    "linkedAccountReads": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "status": {
+          "kind": "missing"
+        }
+      }
+    ],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "syncNative": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": null,
+        "label": "Rent",
+        "linkedAccount": null,
+        "name": "rent"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "syncNative",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "thawAccount": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Token Account",
+        "linkedAccount": null,
+        "name": "account"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Owner",
+        "linkedAccount": null,
+        "name": "owner"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "thawAccount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transfer": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "implicitZero"
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "unit": {
+          "kind": "literal",
+          "value": "base units"
+        }
+      }
+    ],
+    "instructionName": "transfer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transfer-checked-with-fee-1-example": {
+    "accounts": [
+      {
+        "address": "CRSLcS8oaSkdDgEF7zdjQt8kfQEe62DzHJXF5WbcnMpk",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "HssXUEv7LWnVuwLSieQyrYfGz4612gQ9S7k1Nf7pYEB4",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "Dco6j3N1w1EcuwcPzpQWBaTkGkef8gqsNPLMHkQUzaQP",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "Ccv5t6zBV8WFGV5SKbJ1mbB2LzkNLRJEbE1w29GBX7Dk",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "20833334",
+        "token": {
+          "mint": "HssXUEv7LWnVuwLSieQyrYfGz4612gQ9S7k1Nf7pYEB4",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "fee",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "833334",
+        "token": {
+          "mint": "HssXUEv7LWnVuwLSieQyrYfGz4612gQ9S7k1Nf7pYEB4",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferCheckedWithFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transfer-checked-with-fee-2-example": {
+    "accounts": [
+      {
+        "address": "44pRevWFKQS9j9SE1AiWUdRWexvAwXE8yqDfkRMLoRjH",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "9kcKoQs7ZDuvzfv24j8suwQQi7DwjSJgRgTeitjVke3F",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "8R3QXyv4RGfRkyEgsWVHXAYPiNtsWdfpaRG9teGvkArG",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "E2VDp1TVc6Ph3gdSAuVBsqNY68Y29m99hqGb4Z8sNfT6",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "208334",
+        "token": {
+          "mint": "9kcKoQs7ZDuvzfv24j8suwQQi7DwjSJgRgTeitjVke3F",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "fee",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "8334",
+        "token": {
+          "mint": "9kcKoQs7ZDuvzfv24j8suwQQi7DwjSJgRgTeitjVke3F",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferCheckedWithFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transfer-checked-with-fee-3-example": {
+    "accounts": [
+      {
+        "address": "8M7VDU4E1veXjSXaAnhaGp2dL82XNL25xdPddbtGYMeP",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "6s4UAB4swre6F81hL4hZo6m6nQiZydqPFGYoE9tc7UHb",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "F4yVAz1b5mCX51BxPQJqwzyE3bSVv4Sn4YYprPgJ9Vyz",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "CDU9xV7pXiE2jb1xuGrHrnwCXZdFqp9FJmj85CfqHqj5",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1",
+        "token": {
+          "mint": "6s4UAB4swre6F81hL4hZo6m6nQiZydqPFGYoE9tc7UHb",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "fee",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "1",
+        "token": {
+          "mint": "6s4UAB4swre6F81hL4hZo6m6nQiZydqPFGYoE9tc7UHb",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferCheckedWithFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transfer-checked-with-fee-4-example": {
+    "accounts": [
+      {
+        "address": "FbuuKVrErYVmN4EezYZ6c65j9LFLJwkRhyrX5nqP3yZ1",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "FSxwVLsjdt8whiPPAiPHfnbqX5EECxKFHLMmckYA4zCU",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "BfNZ3yPf9MkdTB2yF7H2r3JCEMPmZzBRCe7mPVyd1cQq",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "H2bX48jh6fqx4HfF8BRB5NkatBDdqbtpYFy3zTkKgeGh",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1234567",
+        "token": {
+          "mint": "FSxwVLsjdt8whiPPAiPHfnbqX5EECxKFHLMmckYA4zCU",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "fee",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "49383",
+        "token": {
+          "mint": "FSxwVLsjdt8whiPPAiPHfnbqX5EECxKFHLMmckYA4zCU",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferCheckedWithFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transfer-checked-with-fee-5-example": {
+    "accounts": [
+      {
+        "address": "AV1C3aQqFAgcCE2y2PgATeeQgSoH8arbPiUnQEA43Uii",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "Coa4XVbhhpWg6bn8JFcNPD9xS3iAkj3ChyAcp1HhPf5u",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "CbE3UFE3E1kozjgsSTV2oATKr5YX2PrcrQXYemGrMsMe",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "4Vm3k2px4o4LG5Wqa8T7Veo37panKMtYtTH65HFKXg8D",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "90000000001",
+        "token": {
+          "mint": "Coa4XVbhhpWg6bn8JFcNPD9xS3iAkj3ChyAcp1HhPf5u",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "fee",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 2
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "3600000001",
+        "token": {
+          "mint": "Coa4XVbhhpWg6bn8JFcNPD9xS3iAkj3ChyAcp1HhPf5u",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferCheckedWithFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferChecked": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Additional account #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Additional account #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferChecked-extraAccounts": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Additional account #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Additional account #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferCheckedWithFee": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Additional account #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Additional account #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "1500000",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "fee",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "7500",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferCheckedWithFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferCheckedWithFee-max": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Additional account #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 7,
+        "label": "Additional account #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "18446744073709551615",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "fee",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "18446744073709551615",
+        "token": {
+          "mint": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferCheckedWithFee",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "transferCheckedWithFee-truncated": null,
+  "uiAmountToAmount-decimal": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "uiAmountToAmount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "uiAmountToAmount-empty": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "uiAmountToAmount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "uiAmountToAmount-unsafe": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "uiAmountToAmount",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "unknownAuthority": null,
+  "unwrapLamports_none": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "unwrapAllLamports",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "unwrapLamports_some": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "5",
+        "unit": {
+          "kind": "literal",
+          "value": "SOL"
+        }
+      }
+    ],
+    "instructionName": "unwrapLamports",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "updateConfidentialTransferMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "updateConfidentialTransferMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "auditorElgamalPubkey",
+        "element": null,
+        "fieldIndex": null,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "updateDefaultAccountState": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Freeze Authority",
+        "linkedAccount": null,
+        "name": "freezeAuthority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "updateDefaultAccountState",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "updateGroupMemberPointer": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Group Member Pointer Authority",
+        "linkedAccount": null,
+        "name": "groupMemberPointerAuthority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "updateGroupMemberPointer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "memberAddress",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "updateGroupPointer": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Group Pointer Authority",
+        "linkedAccount": null,
+        "name": "groupPointerAuthority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "updateGroupPointer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "groupAddress",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "updateMetadataPointer": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Metadata Pointer Authority",
+        "linkedAccount": null,
+        "name": "metadataPointerAuthority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "updateMetadataPointer",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "k7FaK87WHGVXzkaoHb7CdVPgkKDQhZ29VLDeBVbDfYn",
+        "argument": "metadataAddress",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "updateMultiplier": null,
+  "updateRate": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Rate Authority",
+        "linkedAccount": null,
+        "name": "rateAuthority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "rate",
+        "decimals": {
+          "kind": "literal",
+          "value": 2
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "-250",
+        "unit": {
+          "kind": "literal",
+          "value": "%"
+        }
+      }
+    ],
+    "instructionName": "updateRateInterestBearingMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "updateTransferHook_none": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "updateTransferHook",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "updateTransferHook_some": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Multisig Signers #4",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "updateTransferHook",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [
+      {
+        "address": "QWmroo4YnnMqYW3cnxWkFdaTxGD3P7vMSzwMHGbUzwF",
+        "argument": "programId",
+        "element": null,
+        "fieldIndex": 0,
+        "member": null
+      }
+    ],
+    "times": []
+  },
+  "usdg-transfer-checked-mainnet": {
+    "accounts": [
+      {
+        "address": "B1uaGK3KhWrnAFRYotsYCLazqXttWdDzrWKEfZhv8Vat",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "8T8DLKDtoMUKNgCdY9b7USDGJaP6RVYP6QmRgCKLtyxR",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "F4BWDEy6t69bJWG2B35pTFMXw1wFTsApTUZnA1JVUrFx",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amount",
+        "decimals": {
+          "kind": "argument",
+          "name": "decimals",
+          "resolved": 6
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "209560000000",
+        "token": {
+          "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+          "source": {
+            "kind": "account",
+            "name": "mint"
+          }
+        },
+        "unit": {
+          "kind": "none"
+        }
+      }
+    ],
+    "instructionName": "transferChecked",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "withdrawExcessLamports": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Authority",
+        "linkedAccount": null,
+        "name": "authority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "withdrawExcessLamports",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "withdrawWithheldTokensFromAccounts": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Fee Receiver",
+        "linkedAccount": null,
+        "name": "feeReceiver"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Withdraw Withheld Authority",
+        "linkedAccount": null,
+        "name": "withdrawWithheldAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Source Accounts #1",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Source Accounts #2",
+        "linkedAccount": null,
+        "name": "sources"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Source Accounts #3",
+        "linkedAccount": null,
+        "name": "sources"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "withdrawWithheldTokensFromAccounts",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "withdrawWithheldTokensFromMint": {
+    "accounts": [
+      {
+        "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+        "consumed": false,
+        "fieldIndex": 0,
+        "label": "Mint",
+        "linkedAccount": null,
+        "name": "mint"
+      },
+      {
+        "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+        "consumed": false,
+        "fieldIndex": 1,
+        "label": "Fee Receiver",
+        "linkedAccount": null,
+        "name": "feeReceiver"
+      },
+      {
+        "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+        "consumed": false,
+        "fieldIndex": 2,
+        "label": "Withdraw Withheld Authority",
+        "linkedAccount": null,
+        "name": "withdrawWithheldAuthority"
+      },
+      {
+        "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "Multisig Signers #1",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "Multisig Signers #2",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      },
+      {
+        "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Multisig Signers #3",
+        "linkedAccount": null,
+        "name": "multiSigners"
+      }
+    ],
+    "amounts": [],
+    "instructionName": "withdrawWithheldTokensFromMint",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  }
+}

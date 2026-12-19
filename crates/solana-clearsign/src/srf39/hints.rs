@@ -192,6 +192,8 @@ pub enum DecimalsSource {
         /// (`u8::try_from(value).ok()`), or `None` when unresolved.
         resolved: Option<u8>,
     },
+    /// A decoded instruction argument, chosen by the sender.
+    Argument { name: String, resolved: Option<u8> },
     /// The injection key has no provider and no fallback, forms a cycle, or
     /// resolves to a node the renderer cannot evaluate as a number.
     Unsatisfied,
@@ -213,6 +215,11 @@ pub enum UnitSource {
         linked_account: Option<String>,
         path: String,
         /// The resolved non-empty string, or `None` when unresolved.
+        resolved: Option<String>,
+    },
+    /// A decoded instruction argument: text chosen by the sender.
+    Argument {
+        name: String,
         resolved: Option<String>,
     },
     /// The injection key has no provider and no fallback, forms a cycle, or

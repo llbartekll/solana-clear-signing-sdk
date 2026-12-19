@@ -1,7 +1,7 @@
 [package]
 name = "solana-clearsign"
 version = "0.1.0"
-description = "Native sRFC 39 clear-signing core for Solana instructions"
+description = "Native Solana clear signing with sRFC 39 displays and sRFC 41 transaction previews"
 edition = { workspace = true }
 license = { workspace = true }
 repository = { workspace = true }
@@ -12,6 +12,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 bs58 = "0.5"
 sha2 = "0.10"
+# Match SPL's no-std exponential for interest-bearing mint display estimates.
+libm = "0.2.16"
 
 # FFI layer (Swift/Kotlin) — optional, mirrors the reference lib's feature-gated uniffi_compat
 uniffi = { version = "0.29", optional = true }

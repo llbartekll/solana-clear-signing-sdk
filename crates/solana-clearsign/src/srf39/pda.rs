@@ -102,6 +102,10 @@ fn number_format(ty: &Value) -> Option<NumberFormat> {
 fn number_bytes(value: i128, format: NumberFormat) -> Option<Vec<u8>> {
     Some(match format {
         NumberFormat::U8 => vec![u8::try_from(value).ok()?],
+        NumberFormat::U16 => u16::try_from(value).ok()?.to_le_bytes().to_vec(),
+        NumberFormat::I8 => i8::try_from(value).ok()?.to_le_bytes().to_vec(),
+        NumberFormat::I16 => i16::try_from(value).ok()?.to_le_bytes().to_vec(),
+
         NumberFormat::U32 => u32::try_from(value).ok()?.to_le_bytes().to_vec(),
         NumberFormat::U64 => u64::try_from(value).ok()?.to_le_bytes().to_vec(),
         NumberFormat::I64 => i64::try_from(value).ok()?.to_le_bytes().to_vec(),

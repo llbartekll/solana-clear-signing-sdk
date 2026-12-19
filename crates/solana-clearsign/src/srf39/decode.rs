@@ -14,8 +14,11 @@ use super::model::ValueNode;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum NumberFormat {
     U8,
+    U16,
     U32,
     U64,
+    I8,
+    I16,
     I64,
 }
 
@@ -23,6 +26,9 @@ impl NumberFormat {
     pub(crate) fn parse(format: &str) -> Option<Self> {
         match format {
             "u8" => Some(Self::U8),
+            "u16" => Some(Self::U16),
+            "i8" => Some(Self::I8),
+            "i16" => Some(Self::I16),
             "u32" => Some(Self::U32),
             "u64" => Some(Self::U64),
             "i64" => Some(Self::I64),
@@ -32,7 +38,8 @@ impl NumberFormat {
 
     pub(crate) fn byte_len(self) -> usize {
         match self {
-            Self::U8 => 1,
+            Self::U8 | Self::I8 => 1,
+            Self::U16 | Self::I16 => 2,
             Self::U32 => 4,
             Self::U64 | Self::I64 => 8,
         }
@@ -200,6 +207,17 @@ fn decode_type(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<Deco
                 Some(DecodedValue::Option(None))
             }
         }
+        TypeNode::ZeroableOption { item } => {
+            let size = fixed_size(item)?;
+            let end = cursor.checked_add(size)?;
+            if bytes.get(*cursor..end)?.iter().all(|byte| *byte == 0) {
+                *cursor = end;
+                return Some(DecodedValue::Option(None));
+            }
+            Some(DecodedValue::Option(Some(Box::new(decode_type(
+                item, bytes, cursor,
+            )?))))
+        }
         TypeNode::PublicKey => {
             let end = cursor.checked_add(32)?;
             let value = bytes.get(*cursor..end)?;
@@ -236,8 +254,10 @@ fn decode_type(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<Deco
             // Validation admits only strings inside a size prefix.
             _ => None,
         },
-        // A bare string never passes validation.
-        TypeNode::String { .. } => None,
+        // Only permitted as the final top-level argument.
+        TypeNode::String { .. } => {
+            decode_utf8(bytes.len().checked_sub(*cursor)?, false, bytes, cursor)
+        }
         TypeNode::Array { item, count } => {
             let CountNode::Fixed { value: count } = count;
             // Check the complete wire span before allocating the value tree.
@@ -299,6 +319,9 @@ fn decode_number(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<De
     let slice = bytes.get(*cursor..end)?;
     let value = match format {
         NumberFormat::U8 => i128::from(slice[0]),
+        NumberFormat::I8 => i128::from(slice[0] as i8),
+        NumberFormat::U16 => i128::from(u16::from_le_bytes(slice.try_into().ok()?)),
+        NumberFormat::I16 => i128::from(i16::from_le_bytes(slice.try_into().ok()?)),
         NumberFormat::U32 => i128::from(u32::from_le_bytes(slice.try_into().ok()?)),
         NumberFormat::U64 => i128::from(u64::from_le_bytes(slice.try_into().ok()?)),
         NumberFormat::I64 => i128::from(i64::from_le_bytes(slice.try_into().ok()?)),
@@ -307,29 +330,8 @@ fn decode_number(node: &TypeNode, bytes: &[u8], cursor: &mut usize) -> Option<De
     Some(DecodedNumber { value, format })
 }
 
-fn matches_number_at(node: &TypeNode, number: u64, bytes: &[u8], offset: usize) -> bool {
-    let TypeNode::Number { format, .. } = node else {
-        return false;
-    };
-    match format.as_str() {
-        "u8" => u8::try_from(number)
-            .ok()
-            .is_some_and(|number| bytes.get(offset) == Some(&number)),
-        "u32" => u32::try_from(number).ok().is_some_and(|number| {
-            bytes
-                .get(offset..offset.saturating_add(4))
-                .is_some_and(|slice| slice == number.to_le_bytes())
-        }),
-        "u64" => bytes
-            .get(offset..offset.saturating_add(8))
-            .is_some_and(|slice| slice == number.to_le_bytes()),
-        "i64" => i64::try_from(number).ok().is_some_and(|number| {
-            bytes
-                .get(offset..offset.saturating_add(8))
-                .is_some_and(|slice| slice == number.to_le_bytes())
-        }),
-        _ => false,
-    }
+fn matches_number_at(node: &TypeNode, number: u64, bytes: &[u8], mut offset: usize) -> bool {
+    decode_number(node, bytes, &mut offset).is_some_and(|n| n.value == i128::from(number))
 }
 
 #[cfg(test)]
@@ -702,6 +704,7 @@ mod tests {
         let instruction = InstructionNode {
             kind: "instructionNode".to_string(),
             name: "sized".to_string(),
+            flow: None,
             accounts: Vec::new(),
             arguments: Vec::new(),
             discriminators: Vec::new(),

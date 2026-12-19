@@ -76,6 +76,59 @@ pub(crate) async fn present(
                 .filter(|metadata| identity_is_usable(amount, address, metadata, diagnostics));
             (Some(decimals), identity)
         }
+        None if resolution.is_some_and(|resolution| resolution.argument_scale) => {
+            let DecimalsSource::Argument {
+                name,
+                resolved: Some(decimals),
+            } = &amount.decimals
+            else {
+                unresolved(amount, diagnostics);
+                return result;
+            };
+            if *decimals > MAX_TOKEN_DECIMALS {
+                diagnostics.push(
+                    Srf39DiagnosticKind::InstructionDecimalsOutOfRange {
+                        argument: name.clone(),
+                        decimals: *decimals,
+                    }
+                    .diagnostic(),
+                );
+                unresolved(amount, diagnostics);
+                return result;
+            }
+            let expected = resolution.and_then(|r| r.checked_program);
+            let declared = metadata.as_ref().and_then(|m| m.token_program.as_deref());
+            if let (Some(owner), Some(registry)) = (expected, declared) {
+                if owner != registry {
+                    diagnostics.push(
+                        Srf39DiagnosticKind::TokenRegistryOwnerMismatch {
+                            address: address.clone(),
+                            registry: registry.into(),
+                            owner: owner.into(),
+                        }
+                        .diagnostic(),
+                    );
+                    unresolved(amount, diagnostics);
+                    return result;
+                }
+            }
+            let registry = metadata.as_ref().and_then(|metadata| metadata.decimals);
+            if let Some(registry) = registry.filter(|registry| registry != decimals) {
+                diagnostics.push(
+                    Srf39DiagnosticKind::TokenInstructionDecimalsMismatch {
+                        address: address.clone(),
+                        registry,
+                        instruction: *decimals,
+                    }
+                    .diagnostic(),
+                );
+                unresolved(amount, diagnostics);
+                return result;
+            }
+            let identity = metadata
+                .filter(|metadata| identity_is_usable(amount, address, metadata, diagnostics));
+            (Some(*decimals), identity)
+        }
         None => {
             let Some(metadata) = metadata else {
                 unresolved(amount, diagnostics);
@@ -158,7 +211,8 @@ fn on_chain_decimals(
     let idl_scale = match &amount.decimals {
         DecimalsSource::ImplicitZero => Some(0),
         DecimalsSource::Literal { value } => Some(*value),
-        DecimalsSource::AccountField { resolved, .. } => resolved.map(u64::from),
+        DecimalsSource::AccountField { resolved, .. }
+        | DecimalsSource::Argument { resolved, .. } => resolved.map(u64::from),
         DecimalsSource::Unsatisfied => None,
     };
     if let Some(idl) = idl_scale.filter(|idl| *idl != u64::from(decimals)) {

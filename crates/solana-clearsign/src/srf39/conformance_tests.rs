@@ -121,11 +121,6 @@ fn rejects_string_and_array_shapes_outside_the_fixed_layout_subset() {
             "arrayTypeNode(zero count)",
         ),
         (
-            r#"{ "kind": "stringTypeNode", "encoding": "utf8" }"#,
-            "$.program.instructions[0].arguments[0].type",
-            "stringTypeNode(variable size)",
-        ),
-        (
             r#"{ "kind": "sizePrefixTypeNode",
                 "type": { "kind": "stringTypeNode", "encoding": "base58" },
                 "prefix": { "kind": "numberTypeNode", "format": "u32", "endian": "le" } }"#,
@@ -409,7 +404,7 @@ fn reports_unsupported_nodes_inside_defined_types_at_their_definition() {
         "kind": "structTypeNode",
         "fields": [{
           "kind": "structFieldTypeNode", "name": "count",
-          "type": { "kind": "numberTypeNode", "format": "u16", "endian": "le" }
+          "type": { "kind": "numberTypeNode", "format": "u128", "endian": "le" }
         }]
       }
     }"#;
@@ -423,12 +418,12 @@ fn reports_unsupported_nodes_inside_defined_types_at_their_definition() {
       }]
     }"#;
     let error = LoadedSrf39Idl::from_json(&root_with_defined_types(defined_types, instruction))
-        .expect_err("u16 is unsupported");
+        .expect_err("u128 is unsupported");
     assert_eq!(
         error,
         Srf39IdlError::UnsupportedIdlNode {
             path: "$.program.definedTypes[0].type.fields[0].type".to_string(),
-            kind: "numberTypeNode(format=u16, endian=le)".to_string(),
+            kind: "numberTypeNode(format=u128, endian=le)".to_string(),
         }
     );
 }
@@ -499,13 +494,13 @@ fn inert_kinds_are_rejected_outside_inert_positions() {
                 "kind": "instructionArgumentNode",
                 "name": "authority",
                 "type": { "kind": "publicKeyTypeNode" },
-                "defaultValue": {
+                "display": {
                   "kind": "publicKeyValueNode",
                   "publicKey": "11111111111111111111111111111111"
                 }
               }]
             }"#,
-            "$.program.instructions[0].arguments[0].defaultValue",
+            "$.program.instructions[0].arguments[0].display",
             "publicKeyValueNode",
         ),
         (
@@ -516,14 +511,14 @@ fn inert_kinds_are_rejected_outside_inert_positions() {
                 "kind": "instructionArgumentNode",
                 "name": "space",
                 "type": { "kind": "numberTypeNode", "format": "u64", "endian": "le" },
-                "defaultValue": {
+                "display": {
                   "kind": "instructionByteDeltaNode",
                   "value": { "kind": "argumentValueNode", "name": "space" },
                   "withHeader": true
                 }
               }]
             }"#,
-            "$.program.instructions[0].arguments[0].defaultValue",
+            "$.program.instructions[0].arguments[0].display",
             "instructionByteDeltaNode",
         ),
     ];
@@ -541,7 +536,7 @@ fn inert_kinds_are_rejected_outside_inert_positions() {
 }
 
 #[test]
-fn unsupported_node_reports_its_json_path() {
+fn remainder_string_must_be_last() {
     let json = r#"
     {
       "kind": "rootNode",
@@ -558,12 +553,16 @@ fn unsupported_node_reports_its_json_path() {
             "kind": "instructionArgumentNode",
             "name": "message",
             "type": { "kind": "stringTypeNode", "encoding": "utf8" }
+          }, {
+            "kind": "instructionArgumentNode", "name": "next",
+            "type": { "kind": "publicKeyTypeNode" }
           }]
         }]
       }
     }
     "#;
-    let error = LoadedSrf39Idl::from_json(json).expect_err("bare strings have no fixed layout");
+    let error =
+        LoadedSrf39Idl::from_json(json).expect_err("a remainder string consumes the next field");
     assert_eq!(
         error,
         Srf39IdlError::UnsupportedIdlNode {
@@ -592,7 +591,7 @@ fn rejects_non_v1_roots() {
 }
 
 #[test]
-fn rejects_non_fixed_options_with_a_json_path() {
+fn accepts_non_fixed_options() {
     let json = r#"
     {
       "kind": "rootNode",
@@ -618,14 +617,7 @@ fn rejects_non_fixed_options_with_a_json_path() {
       }
     }
     "#;
-    let error = LoadedSrf39Idl::from_json(json).expect_err("non-fixed option must be rejected");
-    assert_eq!(
-        error,
-        Srf39IdlError::UnsupportedIdlNode {
-            path: "$.program.instructions[0].arguments[0].type".to_string(),
-            kind: "optionTypeNode(fixed=false)".to_string(),
-        }
-    );
+    LoadedSrf39Idl::from_json(json).expect("variable options are supported");
 }
 
 #[test]
@@ -1015,4 +1007,115 @@ pub(super) fn load_fixture(name: &str) -> (String, Fixture, serde_json::Value) {
     let expected: serde_json::Value =
         serde_json::from_str(&expected_json).expect("parse expected fixture");
     (root_json, fixture, expected)
+}
+
+/// A size constraint and the byte constraints of both candidates must all
+/// hold at once. In particular a zero-length ATA has no discriminator byte.
+fn overlaps(a: &super::model::InstructionNode, b: &super::model::InstructionNode) -> bool {
+    use super::model::DiscriminatorNode;
+    use super::model::ValueNode;
+    let mut length = None;
+    let mut bytes = BTreeMap::new();
+    for ix in [a, b] {
+        assert!(!ix.discriminators.is_empty());
+        for discriminator in &ix.discriminators {
+            match discriminator {
+                DiscriminatorNode::Size { size } => {
+                    if length.replace(*size).is_some_and(|other| other != *size) {
+                        return false;
+                    }
+                }
+                DiscriminatorNode::Field { name, offset } => {
+                    let argument = ix.arguments.iter().find(|a| a.name == *name).unwrap();
+                    let Some(ValueNode::Number { number }) = &argument.default_value else {
+                        panic!("missing discriminator value");
+                    };
+                    let size = super::model::fixed_size(&argument.ty).unwrap();
+                    for (i, &v) in number.to_le_bytes()[..size].iter().enumerate() {
+                        if bytes.insert(offset + i, v).is_some_and(|other| other != v) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    length.is_none_or(|len| bytes.keys().all(|index| *index < len))
+}
+
+#[test]
+fn bundled_discriminators_are_disjoint_and_all_have_reference_displays() {
+    use std::collections::BTreeSet;
+    for name in [
+        "system",
+        "compute-budget",
+        "associated-token-account",
+        "token",
+        "token-2022",
+        "stake",
+        "memo",
+        "subscriptions",
+        "first-match",
+    ] {
+        let (json, cases, expected) = load_fixture(name);
+        let idl = LoadedSrf39Idl::from_json(&json).unwrap();
+        let program = idl.primary_program();
+        let mut covered = BTreeSet::new();
+        for case in &cases.scenarios {
+            if !expected[&case.name]["intent"].is_string() {
+                continue;
+            }
+            let input = OwnedInstruction::from_scenario(&cases, case);
+            if input.program_id == program.public_key {
+                let ix = super::decode::identify_instruction(program, &input.data).unwrap();
+                assert!(super::decode::decode_instruction(ix, &input.data).is_some());
+                covered.insert(&ix.name);
+            }
+        }
+        let mut ambiguous = Vec::new();
+        for (i, ix) in program.instructions.iter().enumerate() {
+            if name != "first-match" && name != "subscriptions" {
+                assert!(covered.contains(&ix.name), "missing {name}.{}", ix.name);
+            }
+            for other in &program.instructions[..i] {
+                if overlaps(other, ix) {
+                    ambiguous.push((other.name.as_str(), ix.name.as_str()));
+                }
+            }
+        }
+        if name == "first-match" {
+            assert_eq!(ambiguous, [("first", "second")]);
+        } else {
+            assert!(ambiguous.is_empty(), "{name}: {ambiguous:?}");
+        }
+    }
+}
+
+/// A change to the original Token IDL or to decoder support should trigger
+/// review of the exclusion list, even if a maintainer updates the file pin.
+#[test]
+fn original_token_only_needs_batch_excluded() {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../vendor/idl/token.json");
+    let mut root: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    // The upstream IDL includes its own ATA. We ship ATA independently.
+    root.as_object_mut().unwrap().remove("additionalPrograms");
+    let all = root["program"]["instructions"].as_array().unwrap().clone();
+    for keep in [None, Some("batch")] {
+        let filtered: Vec<_> = all
+            .iter()
+            .filter(|ix| {
+                let name = ix["name"].as_str().unwrap();
+                name != "batch" || Some(name) == keep
+            })
+            .collect();
+        assert_eq!(filtered.len(), if keep.is_some() { 28 } else { 27 });
+        root["program"]["instructions"] = serde_json::json!(filtered);
+        let idl = LoadedSrf39Idl::from_json(&root.to_string());
+        if let Some(name) = keep {
+            assert!(idl.is_err(), "review the exclusion for {name}");
+        } else {
+            idl.expect("all 27 upstream layouts should decode before display overlays");
+        }
+    }
 }

@@ -62,20 +62,21 @@ const SUPPORTED_KINDS: &[&str] = &[
     "stringValueNode",
     "structFieldDisplayNode",
     "structFieldTypeNode",
+    "zeroableOptionTypeNode",
     "structTypeNode",
 ];
 
 /// `(enclosing node kind, key)` pairs whose subtree the reference display
 /// runtime never consults (PDA derivation, program errors, client-side account
-/// defaults, account-size deltas, plugin payloads). The engine keeps these
-/// opaque, so any node kind may appear there. Only a plugin's `payload` is
-/// inert, so another node kind listed in `plugins` is still rejected.
+/// defaults, account-size deltas). The engine keeps these opaque, so any node kind may appear there.
 const INERT_POSITIONS: &[(&str, &str)] = &[
     ("programNode", "errors"),
     ("programNode", "pdas"),
     ("accountNode", "pda"),
     ("instructionAccountNode", "defaultValue"),
     ("instructionNode", "byteDeltas"),
+    ("instructionNode", "extraArguments"),
+    ("instructionArgumentNode", "defaultValue"),
     ("pluginNode", "payload"),
 ];
 
@@ -120,7 +121,7 @@ impl LoadedSrf39Idl {
 
 impl RootNode {
     /// The primary program followed by the additional programs.
-    fn programs(&self) -> impl Iterator<Item = &ProgramNode> {
+    pub(crate) fn programs(&self) -> impl Iterator<Item = &ProgramNode> {
         std::iter::once(&self.program).chain(self.additional_programs.iter())
     }
 
@@ -228,11 +229,19 @@ pub(crate) struct InstructionNode {
     #[serde(default)]
     pub provides: Vec<ProvidedNode>,
     pub display: Option<InstructionDisplayNode>,
+    #[serde(
+        default,
+        rename = "plugins",
+        deserialize_with = "super::flow::schema::plugins"
+    )]
+    pub flow: Option<Box<super::flow::schema::Flow>>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct InstructionAccountNode {
+    #[serde(default)]
+    pub is_optional: bool,
     pub kind: String,
     pub name: String,
     pub account_link: Option<AccountLinkNode>,
@@ -260,6 +269,7 @@ pub(crate) struct InstructionArgumentNode {
     pub name: String,
     #[serde(rename = "type")]
     pub ty: TypeNode,
+    #[serde(default, deserialize_with = "number_default")]
     pub default_value: Option<ValueNode>,
     pub display: Option<StructFieldDisplayNode>,
 }
@@ -314,6 +324,8 @@ pub(crate) enum TypeNode {
         #[serde(default)]
         fixed: bool,
     },
+    #[serde(rename = "zeroableOptionTypeNode")]
+    ZeroableOption { item: Box<TypeNode> },
     #[serde(rename = "publicKeyTypeNode")]
     PublicKey,
     #[serde(rename = "structTypeNode")]
@@ -450,10 +462,7 @@ fn validate_ticks_per_second(
 #[serde(tag = "kind")]
 pub(crate) enum ValueNode {
     #[serde(rename = "argumentValueNode")]
-    Argument {
-        #[serde(rename = "name")]
-        _name: String,
-    },
+    Argument { name: String },
     #[serde(rename = "identityValueNode")]
     Identity,
     #[serde(rename = "numberValueNode")]
@@ -500,10 +509,51 @@ pub(crate) struct InstructionDisplayNode {
     pub metadata: Option<MetadataDisplay>,
 }
 
-#[derive(Debug, Clone, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) struct MetadataDisplay {
+    #[serde(default)]
     pub token_amounts: Vec<TokenAmountBinding>,
+    #[serde(default)]
+    pub warnings: Vec<WarningRule>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub(crate) struct WarningRule {
+    pub code: WarningCode,
+    /// Two named accounts; the warning is dropped when both hold one address.
+    pub unless_same: Option<[String; 2]>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum WarningCode {
+    TokenApproval,
+    UnlimitedApproval,
+    PossibleTransferFee,
+    TransferHook,
+    PermanentDelegate,
+    TokenPaused,
+    NonTransferable,
+    InterestBearing,
+    ScaledAmount,
+    UnknownExtension,
+    MintFrozen,
+    TransferFee,
+    InvalidMint,
+    AuthorityChange,
+    EntireBalance,
+    RecipientNotAuthority,
+    CpiGuardDisabled,
+    PermissionedBurn,
+    AdditionalTransferAccounts,
+    TransferFeeMismatch,
+    SelfTransfer,
+    ZeroRecipientAmount,
+    MissingRequiredAccount,
+    MintStateMayChange,
+    RecipientNotSigner,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -635,6 +685,9 @@ pub(crate) struct PdaCheck {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "source", rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) enum TokenDecimalsReference {
+    /// The argument that already scales the amount; the author states that the
+    /// program rejects a value the mint contradicts.
+    Argument { name: String },
     /// Read `path` from the mint account's bytes, decoded with `account_link`.
     /// `owners` defaults to the linked program.
     MintAccount {
@@ -838,6 +891,9 @@ fn check_type_links(
             check_type_links(root, scope, item, &format!("{path}.item"))
         }
         TypeNode::Number { .. } | TypeNode::PublicKey | TypeNode::String { .. } => Ok(()),
+        TypeNode::ZeroableOption { item } => {
+            check_type_links(root, scope, item, &format!("{path}.item"))
+        }
         TypeNode::Option { item, prefix, .. } => {
             check_type_links(root, scope, item, &format!("{path}.item"))?;
             check_type_links(root, scope, prefix, &format!("{path}.prefix"))
@@ -989,6 +1045,9 @@ impl<'a> Inliner<'a> {
                 size: child(size, "size")?,
                 variants: variants.clone(),
             },
+            TypeNode::ZeroableOption { item } => TypeNode::ZeroableOption {
+                item: child(item, "item")?,
+            },
             TypeNode::Option {
                 item,
                 prefix,
@@ -1124,6 +1183,9 @@ fn validate_instruction(
     path: &str,
 ) -> Result<(), Srf39IdlError> {
     ensure_kind(&instruction.kind, "instructionNode", path)?;
+    if let Some(flow) = &instruction.flow {
+        flow.validate(root, instruction, path)?;
+    }
     ensure_unique(
         instruction.accounts.iter().map(|node| node.name.as_str()),
         "instruction account",
@@ -1173,7 +1235,15 @@ fn validate_instruction(
     for (index, argument) in instruction.arguments.iter().enumerate() {
         let argument_path = format!("{path}.arguments[{index}]");
         ensure_kind(&argument.kind, "instructionArgumentNode", &argument_path)?;
-        let count = validate_type(&argument.ty, &format!("{argument_path}.type"))?;
+        // A terminal UTF-8 argument consumes the remaining instruction data (Memo).
+        let count = match &argument.ty {
+            TypeNode::String { encoding }
+                if encoding == "utf8" && index + 1 == instruction.arguments.len() =>
+            {
+                1
+            }
+            ty => validate_type(ty, &format!("{argument_path}.type"))?,
+        };
         decoded_values = check_decoded_values(
             decoded_values.checked_add(count),
             &format!("{path}.arguments"),
@@ -1218,6 +1288,9 @@ fn validate_instruction(
                 };
                 let maximum = match format.as_str() {
                     "u8" => u64::from(u8::MAX),
+                    "u16" => u64::from(u16::MAX),
+                    "i8" => i8::MAX as u64,
+                    "i16" => i16::MAX as u64,
                     "u32" => u64::from(u32::MAX),
                     "i64" => i64::MAX as u64,
                     _ => u64::MAX,
@@ -1266,6 +1339,13 @@ fn validate_instruction(
             "providedNode",
             &format!("{path}.provides[{index}]"),
         )?;
+        if let ValueNode::Argument { name } = &provided.node {
+            if !instruction.arguments.iter().any(|a| a.name == *name) {
+                return Err(Srf39IdlError::InvalidSchema {
+                    detail: format!("unknown provided argument at {path}"),
+                });
+            }
+        }
         validate_value(&provided.node, &format!("{path}.provides[{index}].node"))?;
     }
     Ok(())
@@ -1280,6 +1360,18 @@ fn validate_token_amounts(
 ) -> Result<(), Srf39IdlError> {
     let mut amounts = HashSet::new();
     let mut account_field_bindings = 0usize;
+    for rule in &metadata.warnings {
+        if let Some(names) = &rule.unless_same {
+            if names
+                .iter()
+                .any(|name| !instruction.accounts.iter().any(|a| a.name == *name))
+            {
+                return Err(Srf39IdlError::InvalidSchema {
+                    detail: format!("warning at {path} names an unknown account"),
+                });
+            }
+        }
+    }
     for binding in &metadata.token_amounts {
         let invalid = |reason: &str| {
             Srf39IdlError::InvalidSchema {
@@ -1304,6 +1396,30 @@ fn validate_token_amounts(
             return Err(invalid(
                 "requires an amount u64/i64 and a public-key argument or named account",
             ));
+        }
+        if let Some(TokenDecimalsReference::Argument { name }) = &binding.decimals {
+            let is_byte = instruction.arguments.iter().any(|a| {
+                a.name == *name && matches!(&a.ty,TypeNode::Number{format,..} if format=="u8")
+            });
+            let uses_scale = instruction.arguments.iter().any(|a| {
+                if a.name != binding.amount {
+                    return false;
+                }
+                let TypeNode::Number {
+                    display: Some(NumberDisplayNode::Amount {
+                        decimals: Some(ValueNode::Injected { key, .. }), ..
+                    }), ..
+                } = display_type(&a.ty) else { return false };
+                let mut providers = instruction.provides.iter().filter(|p| p.name == *key);
+                matches!(providers.next().map(|p| &p.node), Some(ValueNode::Argument {name:n}) if n == name)
+                    && providers.next().is_none()
+            });
+            if !is_byte
+                || !uses_scale
+                || !matches!(binding.mint, TokenMintReference::Account { .. })
+            {
+                return Err(invalid("argument must be the u8 provider scaling this amount with a named mint account"));
+            }
         }
         let has_account = |name: &str| {
             instruction
@@ -1487,8 +1603,10 @@ fn validate_type_tree(node: &TypeNode, path: &str, allow_links: bool) -> Result<
             endian,
             display,
         } => {
-            if !matches!(format.as_str(), "u8" | "u32" | "u64" | "i64")
-                || endian.as_deref().unwrap_or("le") != "le"
+            if !matches!(
+                format.as_str(),
+                "u8" | "u16" | "u32" | "u64" | "i8" | "i16" | "i64"
+            ) || endian.as_deref().unwrap_or("le") != "le"
             {
                 return Err(Srf39IdlError::UnsupportedIdlNode {
                     path: path.to_string(),
@@ -1544,23 +1662,18 @@ fn validate_type_tree(node: &TypeNode, path: &str, allow_links: bool) -> Result<
         } => {
             validate_type_tree(item, &format!("{path}.item"), allow_links)?;
             validate_type_tree(prefix, &format!("{path}.prefix"), allow_links)?;
-            if !*fixed {
-                return Err(Srf39IdlError::UnsupportedIdlNode {
-                    path: path.to_string(),
-                    kind: "optionTypeNode(fixed=false)".to_string(),
-                });
-            }
+            let _ = fixed;
             if !matches!(
                 prefix.as_ref(),
                 TypeNode::Number {
                     format,
                     endian,
                     display: None,
-                } if format == "u32" && endian.as_deref().unwrap_or("le") == "le"
+                } if matches!(format.as_str(), "u8" | "u32") && endian.as_deref().unwrap_or("le") == "le"
             ) {
                 return Err(Srf39IdlError::UnsupportedIdlNode {
                     path: format!("{path}.prefix"),
-                    kind: "optionTypeNode(non-u32 prefix)".to_string(),
+                    kind: "optionTypeNode(unsupported prefix)".to_string(),
                 });
             }
             if !allow_links && fixed_size(item).is_none() {
@@ -1571,6 +1684,15 @@ fn validate_type_tree(node: &TypeNode, path: &str, allow_links: bool) -> Result<
             }
         }
         TypeNode::PublicKey => {}
+        TypeNode::ZeroableOption { item } => {
+            validate_type_tree(item, &format!("{path}.item"), allow_links)?;
+            if !matches!(item.as_ref(), TypeNode::PublicKey) {
+                return Err(Srf39IdlError::UnsupportedIdlNode {
+                    path: path.to_string(),
+                    kind: "zeroableOptionTypeNode(non-public-key item)".to_string(),
+                });
+            }
+        }
         TypeNode::Struct { fields } => {
             ensure_unique(
                 fields.iter().map(|field| field.name.as_str()),
@@ -1735,7 +1857,9 @@ fn decoded_value_count(node: &TypeNode) -> Option<usize> {
                 .checked_add(decoded_value_count(&field.ty)?)?
                 .checked_add(field.name.len() / FIELD_NAME_BYTES_PER_VALUE)
         })?,
-        TypeNode::Option { item, .. } => decoded_value_count(item)?,
+        TypeNode::Option { item, .. } | TypeNode::ZeroableOption { item } => {
+            decoded_value_count(item)?
+        }
         _ => 0,
     };
     children.checked_add(1)
@@ -1745,7 +1869,8 @@ pub(crate) fn fixed_size(node: &TypeNode) -> Option<usize> {
     match node {
         TypeNode::Boolean { size } => fixed_size(size),
         TypeNode::Number { format, .. } => match format.as_str() {
-            "u8" => Some(1),
+            "u8" | "i8" => Some(1),
+            "u16" | "i16" => Some(2),
             "u32" => Some(4),
             "u64" | "i64" => Some(8),
             _ => None,
@@ -1757,6 +1882,7 @@ pub(crate) fn fixed_size(node: &TypeNode) -> Option<usize> {
         } => fixed_size(prefix)?.checked_add(fixed_size(item)?),
         TypeNode::Option { fixed: false, .. } => None,
         TypeNode::PublicKey => Some(32),
+        TypeNode::ZeroableOption { item } => fixed_size(item),
         TypeNode::Struct { fields } => fields.iter().try_fold(0usize, |total, field| {
             total.checked_add(fixed_size(&field.ty)?)
         }),
@@ -1790,12 +1916,6 @@ fn validate_literal_scale(node: &ValueNode, path: &str) -> Result<(), Srf39IdlEr
 
 fn validate_value(node: &ValueNode, path: &str) -> Result<(), Srf39IdlError> {
     match node {
-        ValueNode::Argument { .. } => {
-            return Err(Srf39IdlError::UnsupportedIdlNode {
-                path: path.to_string(),
-                kind: "argumentValueNode(display value)".to_string(),
-            });
-        }
         ValueNode::Identity => {
             return Err(Srf39IdlError::UnsupportedIdlNode {
                 path: path.to_string(),
@@ -1857,7 +1977,7 @@ pub(crate) fn display_type(ty: &TypeNode) -> &TypeNode {
     let mut current = ty;
     loop {
         match current {
-            TypeNode::Option { item, .. } => current = item,
+            TypeNode::Option { item, .. } | TypeNode::ZeroableOption { item } => current = item,
             TypeNode::FixedSize { ty, .. } | TypeNode::SizePrefix { ty, .. } => current = ty,
             _ => return current,
         }
@@ -1872,4 +1992,15 @@ fn ensure_kind(actual: &str, expected: &str, path: &str) -> Result<(), Srf39IdlE
             detail: format!("expected {expected} at {path}, got {actual}"),
         })
     }
+}
+
+fn number_default<'de, D: serde::Deserializer<'de>>(d: D) -> Result<Option<ValueNode>, D::Error> {
+    let value = Option::<Value>::deserialize(d)?;
+    Ok(value
+        .and_then(|v| {
+            (v["kind"] == "numberValueNode")
+                .then(|| v["number"].as_u64())
+                .flatten()
+        })
+        .map(|number| ValueNode::Number { number }))
 }

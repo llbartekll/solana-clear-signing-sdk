@@ -1,0 +1,75 @@
+{
+  "swap": {
+    "accounts": [
+      {
+        "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+        "consumed": false,
+        "fieldIndex": 3,
+        "label": "From",
+        "linkedAccount": null,
+        "name": "source"
+      },
+      {
+        "address": "YMN9Qj5jPNp7j14VPcML1B6xGgcPWVZUGLFU3Mnyfaf",
+        "consumed": false,
+        "fieldIndex": 4,
+        "label": "To",
+        "linkedAccount": null,
+        "name": "destination"
+      },
+      {
+        "address": "So11111111111111111111111111111111111111112",
+        "consumed": false,
+        "fieldIndex": 5,
+        "label": "Input mint",
+        "linkedAccount": null,
+        "name": "inputMint"
+      },
+      {
+        "address": "cGfHiC6Kgg3FpFZvgwGcswsCRtp4aBP2fzuXRQPizuN",
+        "consumed": false,
+        "fieldIndex": 6,
+        "label": "Output mint",
+        "linkedAccount": null,
+        "name": "outputMint"
+      }
+    ],
+    "amounts": [
+      {
+        "argument": "amountIn",
+        "decimals": {
+          "kind": "literal",
+          "value": 9
+        },
+        "degraded": false,
+        "fieldIndex": 0,
+        "member": null,
+        "rawValue": "100000",
+        "unit": {
+          "kind": "none"
+        }
+      },
+      {
+        "argument": "minimumOut",
+        "decimals": {
+          "kind": "literal",
+          "value": 6
+        },
+        "degraded": false,
+        "fieldIndex": 1,
+        "member": null,
+        "rawValue": "7309696",
+        "unit": {
+          "kind": "literal",
+          "value": "DEMO"
+        }
+      }
+    ],
+    "instructionName": "swap",
+    "interpolatedIntentSuppressed": false,
+    "linkedAccountReads": [],
+    "publicKeyArguments": [],
+    "times": []
+  },
+  "truncated": null
+}

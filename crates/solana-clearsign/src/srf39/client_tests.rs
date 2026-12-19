@@ -790,3 +790,297 @@ fn an_answer_requested_before_invalidation_is_not_cached() {
         assert_eq!(source.calls.load(Ordering::SeqCst), 2);
     }
 }
+
+#[test]
+fn transaction_coverage_preserves_instruction_order_and_unknowns() {
+    use super::client::TransactionCoverage;
+    let (json, _) = spl_token_instruction_idl(None);
+    let client = Srf39Client::from_idl_json(&json, None, None).unwrap();
+    let known = InstructionContext {
+        program_id: TOKEN_PROGRAM,
+        instruction_data: &[9],
+        accounts: &[],
+        fee_payer: None,
+    };
+    let unknown = InstructionContext {
+        instruction_data: &[254],
+        ..known
+    };
+    let empty = pollster::block_on(client.preview(&[])).unwrap();
+    assert_eq!(empty.coverage(), TransactionCoverage::Unsupported);
+    let preview = pollster::block_on(client.preview(&[known, unknown, known])).unwrap();
+    assert_eq!(preview.coverage(), TransactionCoverage::Partial);
+    assert!(matches!(
+        preview.instructions[0],
+        RenderOutcome::Rendered(_)
+    ));
+    assert!(matches!(
+        preview.instructions[1],
+        RenderOutcome::Unsupported { .. }
+    ));
+    assert!(matches!(
+        preview.instructions[2],
+        RenderOutcome::Rendered(_)
+    ));
+    assert!(preview.warnings().all(|(i, _)| i == 0 || i == 2));
+    assert_eq!(
+        pollster::block_on(client.preview(&[known]))
+            .unwrap()
+            .coverage(),
+        TransactionCoverage::Complete
+    );
+    assert_eq!(
+        pollster::block_on(client.preview(&[unknown]))
+            .unwrap()
+            .coverage(),
+        TransactionCoverage::Unsupported
+    );
+}
+
+#[test]
+fn transaction_snapshot_caches_missing_reads_but_expires_between_previews() {
+    struct Missing(AtomicUsize);
+    impl Srf39AccountProvider for Missing {
+        fn resolve_account<'a>(
+            &'a self,
+            _: &'a str,
+        ) -> crate::provider::Fut<'a, Option<crate::AccountData>> {
+            self.0.fetch_add(1, Ordering::SeqCst);
+            Box::pin(async { None })
+        }
+    }
+    let (json, _) = spl_token_instruction_idl(None);
+    let provider = Arc::new(Missing(AtomicUsize::new(0)));
+    let client = Srf39Client::from_idl_json(&json, Some(provider.clone()), None).unwrap();
+    let (owned, _) = scenario("spl-token-instructions", "burnChecked-online");
+    let metas = owned.metas();
+    let input = InstructionContext {
+        program_id: &owned.program_id,
+        instruction_data: &owned.data,
+        accounts: &metas,
+        fee_payer: None,
+    };
+    let first = pollster::block_on(client.preview(&[input, input])).unwrap();
+    let reads = provider.0.load(Ordering::SeqCst);
+    assert!(reads > 0);
+    assert_eq!(first.missing_accounts.len(), reads);
+    assert!(first
+        .missing_accounts
+        .iter()
+        .all(|a| first.required_accounts.contains(a)));
+    pollster::block_on(client.preview(&[input])).unwrap();
+    assert_eq!(provider.0.load(Ordering::SeqCst), reads * 2);
+}
+
+#[test]
+fn checked_token_scales_disagreeing_with_host_are_raw_and_suppress_sentences() {
+    let (json, _, _) = load_fixture("token");
+    let (mut owned, _) = scenario("token", "transferChecked");
+    struct Metadata;
+    impl PresentationMetadataProvider for Metadata {
+        fn token_metadata<'a>(&'a self, _: &'a str) -> Fut<'a, Option<TokenMetadata>> {
+            Box::pin(async {
+                Some(TokenMetadata {
+                    symbol: "USDC".into(),
+                    name: None,
+                    decimals: Some(6),
+                    token_program: Some(TOKEN_PROGRAM.into()),
+                })
+            })
+        }
+    }
+    let client = Srf39Client::from_idl_json(&json, None, Some(Arc::new(Metadata))).unwrap();
+    for decimals in [9u8, 20, 255] {
+        *owned.data.last_mut().unwrap() = decimals;
+        let RenderOutcome::Rendered(r) = render(&client, &owned).unwrap() else {
+            panic!("expected render")
+        };
+        assert!(r.reliable_sentence().is_none());
+        assert!(r
+            .presentation
+            .token_amounts
+            .iter()
+            .all(|a| a.decimals.is_none()));
+        assert!(r
+            .diagnostics
+            .iter()
+            .any(|d| d.code == "token_instruction_decimals_mismatch"
+                || d.code == "instruction_decimals_out_of_range"));
+    }
+    *owned.data.last_mut().unwrap() = 6;
+    let RenderOutcome::Rendered(r) = render(&client, &owned).unwrap() else {
+        panic!("expected render")
+    };
+    assert!(r.reliable_sentence().is_some());
+    assert!(r
+        .presentation
+        .token_amounts
+        .iter()
+        .any(|a| a.decimals == Some(6)));
+}
+
+#[test]
+fn sender_chosen_tickers_never_reach_the_presented_amount_or_sentence() {
+    let (json, _, _) = load_fixture("argument-value");
+    for name in ["unbound", "bound"] {
+        let (owned, _) = scenario("argument-value", name);
+        for symbol in [None, Some("USDC"), Some("OTHER")] {
+            let provider = symbol.map(|symbol| {
+                let info = TokenMetadata {
+                    symbol: symbol.into(),
+                    name: None,
+                    decimals: Some(6),
+                    token_program: None,
+                };
+                Arc::new(KnownTokens(BTreeMap::from([(
+                    owned.accounts[0].0.clone(),
+                    info,
+                )]))) as Arc<dyn PresentationMetadataProvider>
+            });
+            let client = Srf39Client::from_idl_json(&json, None, provider).unwrap();
+            let RenderOutcome::Rendered(r) = render(&client, &owned).unwrap() else {
+                panic!("no display")
+            };
+            assert_eq!(r.canonical.fields.len(), 2);
+            assert_eq!(r.canonical.fields[0].value, "1.5 USDC");
+            assert!(r.reliable_sentence().is_none());
+            assert!(r
+                .diagnostics
+                .iter()
+                .any(|d| d.code == "amount_unit_from_instruction"));
+            assert_eq!(r.presentation.token_amounts.len(), 1);
+            let safe = &r.presentation.token_amounts[0];
+            assert_eq!(safe.field_index, 0);
+            assert_eq!(safe.decimals, Some(6));
+            assert_eq!(safe.value, "1.5");
+            for annotation in &r.presentation.annotations {
+                if let super::presentation::AnnotationKind::TokenAmount {
+                    symbol: applied, ..
+                } = &annotation.kind
+                {
+                    assert_eq!(symbol, Some(applied.as_str()));
+                }
+            }
+        }
+    }
+
+    let client = Srf39Client::from_idl_json(&json, None, None).unwrap();
+    let (mut unsafe_unit, _) = scenario("argument-value", "unbound");
+    let last = unsafe_unit.data.len() - 4;
+    unsafe_unit.data[last..].copy_from_slice(b"U\xe2\x80\xae");
+    let RenderOutcome::Rendered(r) = render(&client, &unsafe_unit).unwrap() else {
+        panic!("no display")
+    };
+    assert_eq!(r.presentation.token_amounts[0].value, "1.5");
+    assert!(r.presentation.escaped_texts.is_empty());
+    assert!(r.reliable_sentence().is_none());
+
+    let (owned, _) = scenario("argument-value", "extreme");
+    let RenderOutcome::Rendered(r) = render(&client, &owned).unwrap() else {
+        panic!("no display")
+    };
+    assert_eq!(r.presentation.token_amounts[0].value, "1500000 (raw)");
+    assert!(r.reliable_sentence().is_none());
+    assert!(r
+        .diagnostics
+        .iter()
+        .any(|d| d.code == "instruction_decimals_out_of_range"));
+}
+
+#[test]
+fn checked_amount_requires_registry_program_and_supplied_mint_to_agree() {
+    use super::conformance_tests::FixtureProvider;
+    use super::extensions;
+    use crate::AccountData;
+
+    for fixture in ["token", "token-2022"] {
+        let (json, _, _) = load_fixture(fixture);
+        let (input, _) = scenario(fixture, "transferChecked");
+        let mint = input.accounts[1].0.clone();
+        let decimals = input.data[9];
+        let unrelated = if input.program_id == TOKEN_PROGRAM {
+            extensions::PROGRAM
+        } else {
+            TOKEN_PROGRAM
+        };
+        for problem in [
+            "none",
+            "wrong registry",
+            "wrong owner",
+            "wrong decimals",
+            "extended classic",
+        ] {
+            if fixture != "token" && problem == "extended classic" {
+                continue;
+            }
+            let mut data = vec![0; 82];
+            data[44] = if problem == "wrong decimals" {
+                decimals + 1
+            } else {
+                decimals
+            };
+            data[45] = 1;
+            if problem == "extended classic" {
+                data.resize(166, 0);
+                data[165] = 1;
+            }
+            let account = AccountData {
+                owner: if problem == "wrong owner" {
+                    unrelated.to_owned()
+                } else {
+                    input.program_id.clone()
+                },
+                data,
+            };
+            let mut provider = FixtureProvider::default();
+            provider.accounts.insert(mint.clone(), account);
+            let metadata = TokenMetadata {
+                symbol: "SAMPLE".into(),
+                name: None,
+                decimals: Some(decimals),
+                token_program: Some(if problem == "wrong registry" {
+                    unrelated.to_owned()
+                } else {
+                    input.program_id.clone()
+                }),
+            };
+            let registry = KnownTokens(BTreeMap::from([(mint.clone(), metadata)]));
+            let client = Srf39Client::from_idl_json(
+                &json,
+                Some(Arc::new(provider)),
+                Some(Arc::new(registry)),
+            )
+            .unwrap();
+            let RenderOutcome::Rendered(r) = render(&client, &input).unwrap() else {
+                panic!("no display")
+            };
+            let clean = problem == "none";
+            assert_eq!(
+                r.reliable_sentence().is_some(),
+                clean,
+                "{fixture} {problem}"
+            );
+            assert_eq!(
+                r.presentation.token_amounts[0].decimals,
+                clean.then_some(decimals),
+                "{fixture} {problem}"
+            );
+            assert_eq!(
+                !r.presentation.annotations.is_empty(),
+                clean,
+                "{fixture} {problem}"
+            );
+            if !clean {
+                let reason = if problem == "wrong registry" {
+                    "token_registry_owner_mismatch"
+                } else {
+                    "invalid_mint"
+                };
+                assert!(
+                    r.diagnostics.iter().any(|d| d.code == reason),
+                    "{fixture} {problem}"
+                );
+            }
+        }
+    }
+}
