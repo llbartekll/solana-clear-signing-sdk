@@ -17,7 +17,17 @@ struct InstructionPreview {
         let isRaw: Bool
     }
 
-    var explanation: String? { rendered.canonical.interpolatedIntent }
+    var explanation: String? { rendered.reliableSentence }
+    /// Keep long keys on their own expandable rows. Only keys that have
+    /// such a row may be abbreviated in the prose.
+    var compactExplanation: String? {
+        guard var text = explanation else { return nil }
+        for address in Set(fields.compactMap(\.address)) {
+            text = text.replacingOccurrences(of: address, with: Self.shortAddress(address))
+        }
+        return text
+    }
+
     var diagnostics: [SolanaDiagnostic] { rendered.diagnostics }
 
     var fields: [Field] {
@@ -28,7 +38,8 @@ struct InstructionPreview {
             let account = rendered.hints.accounts.first { $0.fieldIndex == index }
             let address = account?.address
                 ?? rendered.hints.publicKeyArguments.first { $0.fieldIndex == index }?.address
-            let value = presentedAmount?.value ?? address.map(Self.shortAddress) ?? canonical.value
+            let escaped = rendered.presentation.escapedTexts.first { $0.fieldIndex == index }?.value
+            let value = escaped ?? presentedAmount?.value ?? address.map(Self.shortAddress) ?? canonical.value
 
             return Field(id: index, label: canonical.label, value: value, address: address,
                          addressLabel: address == nil ? nil : addressLabel(at: index),

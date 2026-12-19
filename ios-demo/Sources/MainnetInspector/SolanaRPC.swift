@@ -1,4 +1,5 @@
 import Foundation
+import SolanaClearsign
 
 protocol SolanaRPCServing: Sendable {
     func transaction(signature: String) async throws -> RPCTransaction
@@ -14,13 +15,43 @@ enum RPCEndpoint {
     }
 }
 
-actor SolanaRPCClient: SolanaRPCServing {
+struct RecentActivity: Decodable, Sendable {
+    let signature: String
+    let blockTime: Int64?
+    let slot: UInt64
+    let err: JSONValue?
+}
+
+struct AccountSnapshot: Sendable {
+    let slot: UInt64
+    let accounts: [String: SolanaAccountData]
+}
+
+protocol SnapshotReader: Sendable {
+    func snapshot(_ addresses: Set<String>, minSlot: UInt64) async throws -> AccountSnapshot
+}
+
+actor SolanaRPCClient: SolanaRPCServing, SnapshotReader {
     private let endpoint: URL
     private let session: URLSession
 
     init(endpoint: URL, session: URLSession = .shared) {
         self.endpoint = endpoint
         self.session = session
+    }
+
+    func recentSignatures(address: String) async throws -> [RecentActivity] {
+        let response: RPCResponse<[RecentActivity]> = try await request(
+            method: "getSignaturesForAddress",
+            params: [address, ["limit": 10, "commitment": "finalized"]]
+        )
+        guard let rows = response.result else { throw SolanaRPCError.missingResult("getSignaturesForAddress") }
+        return try rows.prefix(10).map {
+            guard TransactionParser.validateSignature($0.signature) == $0.signature else {
+                throw TransactionParserError.invalidSignature
+            }
+            return $0
+        }
     }
 
     func transaction(signature: String) async throws -> RPCTransaction {
@@ -31,7 +62,7 @@ actor SolanaRPCClient: SolanaRPCServing {
                 [
                     "commitment": "finalized",
                     "encoding": "json",
-                    "maxSupportedTransactionVersion": 0,
+                    "maxSupportedTransactionVersion": 1,
                 ],
             ]
         )
@@ -56,6 +87,52 @@ actor SolanaRPCClient: SolanaRPCServing {
                 contextSlot: result.context.slot
             )
         }
+    }
+
+    func snapshot(_ addresses: Set<String>, minSlot: UInt64) async throws -> AccountSnapshot {
+        struct Batch: Decodable {
+            let context: RPCContext
+            let value: [RPCAccountInfo?]
+        }
+        let keys = addresses.sorted()
+        guard (1...100).contains(keys.count), keys.allSatisfy(InspectRequest.validAddress) else {
+            throw SolanaRPCError.missingResult("invalid account request")
+        }
+        let response: RPCResponse<Batch> = try await request(
+            method: "getMultipleAccounts",
+            params: [keys, ["commitment": "finalized", "encoding": "base64", "minContextSlot": minSlot,
+                            "dataSlice": ["offset": 0, "length": 8249]]]
+        )
+        guard let batch = response.result, batch.value.count == keys.count, batch.context.slot >= minSlot else {
+            throw SolanaRPCError.missingResult("getMultipleAccounts")
+        }
+        var values = [String: SolanaAccountData]()
+        for (key, value) in zip(keys, batch.value) {
+            guard let value else { continue }
+            // Full ALTs occupy at most 56 + 256 * 32 bytes. Request one
+            // extra byte so oversized arbitrary accounts cannot look complete.
+            guard value.executable == false, value.data.bytes.count <= 8248,
+                  value.space == nil || value.space == value.data.bytes.count else {
+                throw SolanaRPCError.missingResult("invalid data account")
+            }
+            values[key] = SolanaAccountData(owner: value.owner, data: value.data.bytes)
+        }
+        return AccountSnapshot(slot: batch.context.slot, accounts: values)
+    }
+
+    /// Called only from the confirmation button. The packet has all its
+    /// signature slots cleared before it enters the RPC layer.
+    func simulate(_ packet: SimulationPacket, minSlot: UInt64) async throws -> RPCSimulation {
+        let response: RPCResponse<RPCSimulation> = try await request(
+            method: "simulateTransaction",
+            params: [packet.unsigned.base64EncodedString(),
+                     ["encoding": "base64", "commitment": "confirmed", "minContextSlot": minSlot,
+                      "replaceRecentBlockhash": true, "sigVerify": false]]
+        )
+        guard let result = response.result, result.context.slot >= minSlot else {
+            throw SolanaRPCError.missingResult("simulateTransaction")
+        }
+        return result
     }
 
     private func request<Result: Decodable>(
@@ -126,6 +203,48 @@ struct RPCTransactionMeta: Decodable, Sendable {
     let err: JSONValue?
     let loadedAddresses: RPCLoadedAddresses?
     let innerInstructions: [RPCInnerInstructionGroup]?
+    var preTokenBalances: [RPCTokenBalance]?
+    var postTokenBalances: [RPCTokenBalance]?
+    var preBalances: [UInt64]?
+    var postBalances: [UInt64]?
+    var fee: UInt64?
+}
+
+struct RPCTokenBalance: Decodable, Sendable {
+    struct Amount: Decodable, Sendable {
+        let amount: String
+        let decimals: UInt8
+    }
+    let accountIndex: Int
+    let mint: String
+    let owner: String?
+    let programId: String?
+    let uiTokenAmount: Amount
+}
+
+extension RPCTransactionMeta {
+    private enum Field: CodingKey {
+        case err, loadedAddresses, innerInstructions, preTokenBalances, postTokenBalances
+        case preBalances, postBalances, fee
+    }
+
+    init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: Field.self)
+        // Missing execution status cannot establish success.
+        err = try fields.decodeNil(forKey: .err) ? nil : fields.decode(JSONValue.self, forKey: .err)
+        loadedAddresses = try fields.decodeIfPresent(RPCLoadedAddresses.self, forKey: .loadedAddresses)
+        innerInstructions = try fields.decodeIfPresent([RPCInnerInstructionGroup].self, forKey: .innerInstructions)
+        preTokenBalances = try fields.decodeIfPresent([RPCTokenBalance].self, forKey: .preTokenBalances)
+        postTokenBalances = try fields.decodeIfPresent([RPCTokenBalance].self, forKey: .postTokenBalances)
+        preBalances = try fields.decodeIfPresent([UInt64].self, forKey: .preBalances)
+        postBalances = try fields.decodeIfPresent([UInt64].self, forKey: .postBalances)
+        fee = try fields.decodeIfPresent(UInt64.self, forKey: .fee)
+    }
+}
+
+struct RPCSimulation: Decodable, Sendable {
+    let context: RPCContext
+    let value: RPCTransactionMeta
 }
 
 struct RPCLoadedAddresses: Decodable, Sendable {
@@ -146,6 +265,11 @@ struct RPCMessage: Decodable, Sendable {
     let accountKeys: [String]
     let header: RPCMessageHeader
     let instructions: [RPCCompiledInstruction]
+    var transactionConfig: RPCConfig?
+}
+
+struct RPCConfig: Decodable, Sendable {
+    let priorityFee: UInt64?
 }
 
 struct RPCMessageHeader: Decodable, Sendable {
@@ -167,18 +291,18 @@ enum RPCTransactionVersion: Decodable, Sendable, Equatable {
     init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let number = try? container.decode(Int.self) {
-            guard number == 0 else {
+            guard number == 0 || number == 1 else {
                 throw DecodingError.dataCorruptedError(
                     in: container,
-                    debugDescription: "Only legacy and v0 transactions are supported"
+                    debugDescription: "Only legacy, v0 and v1 transactions are supported"
                 )
             }
-            self = .numbered(0)
+            self = .numbered(number)
         } else {
             guard try container.decode(String.self) == "legacy" else {
                 throw DecodingError.dataCorruptedError(
                     in: container,
-                    debugDescription: "Only legacy and v0 transactions are supported"
+                    debugDescription: "Only legacy, v0 and v1 transactions are supported"
                 )
             }
             self = .legacy
@@ -203,6 +327,8 @@ struct RPCContext: Decodable, Sendable {
 }
 
 struct RPCAccountInfo: Decodable, Sendable {
+    var executable: Bool?
+    var space: Int?
     let data: RPCBase64Data
     let owner: String
 }

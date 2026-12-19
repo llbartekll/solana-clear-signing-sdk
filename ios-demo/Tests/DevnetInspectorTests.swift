@@ -373,14 +373,20 @@ final class DevnetInspectorTests: XCTestCase {
                 provenance: .init(sourceId: "preview-test", origin: .other("test"),
                                   expectedSHA256: pinned ? sha256Hex(Data(json.utf8)) : nil)
             ))
-            let client = SolanaClearSigningClient(idlSource: source)
+            let client = SolanaClearSigningClient(
+                idlSource: source,
+                accountDataProvider: InspectorAccountProvider(rpc: nil, snapshots: repository.accountSnapshots)
+            )
             let outcome = try await client.render(instruction: .init(
                 programId: program, instructionData: original.instructionData, accounts: original.accounts
             ))
             guard case let .rendered(rendered) = outcome else { return XCTFail("Expected a generic display") }
             let preview = InstructionPreview(rendered: rendered)
-            XCTAssertEqual(preview.explanation, rendered.canonical.interpolatedIntent)
-            XCTAssertEqual(preview.explanation, "Description from the display IDL")
+            XCTAssertEqual(rendered.canonical.interpolatedIntent, "Description from the display IDL")
+            XCTAssertEqual(preview.explanation, rendered.reliableSentence)
+            if rendered.diagnostics.contains(where: { $0.code == "amount_scale_unresolved" }) {
+                XCTAssertNil(preview.explanation, "Unresolved amounts must suppress the sentence")
+            }
             XCTAssertTrue(preview.fields.contains { $0.label == "Display-defined cap" })
             XCTAssertEqual(preview.fields.map(\.id), Array(rendered.canonical.fields.indices))
         }

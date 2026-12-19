@@ -154,6 +154,14 @@ struct TransactionInspectorView: View {
                 }
             }
 
+            if inspection.preview.coverage != .complete {
+                CoverageWarning(preview: inspection.preview)
+            }
+            WarningList(preview: inspection.preview)
+            if let summary = inspection.preview.summary,
+               !summary.hiddenIndices.isEmpty || summary.intents.contains(where: { $0.instructionIndices.count > 1 }) {
+                IntentReview(summary: summary, preview: inspection.preview)
+            }
             if inspection.primaryInstructions.isEmpty {
                 Text("No top-level Subscriptions instruction was found. Expand the other instructions to inspect this transaction.")
                     .font(.subheadline)
@@ -203,7 +211,7 @@ struct TransactionInspectorView: View {
     }
 }
 
-private struct InstructionInspectionCard: View {
+struct InstructionInspectionCard: View {
     let item: InspectedInstruction
 
     var body: some View {
@@ -211,7 +219,7 @@ private struct InstructionInspectionCard: View {
             ClearSigningPanel(result: item.result)
             DisclosureGroup("Technical details") {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Instruction #\(item.id)")
+                    Text("Instruction #\(item.id + 1)")
                         .font(.caption.weight(.semibold))
                     if case let .rendered(rendered) = item.result {
                         CanonicalDisplayPanel(display: rendered.canonical)
@@ -240,9 +248,7 @@ private struct CanonicalDisplayPanel: View {
             Text(display.intent)
                 .font(.subheadline)
             if let sentence = display.interpolatedIntent {
-                Text(sentence)
-                    .font(.caption)
-                    .textSelection(.enabled)
+                ReviewText(value: sentence, monospaced: false)
             }
             ForEach(Array(display.fields.enumerated()), id: \.offset) { _, field in
                 ValueRow(label: field.label, value: field.value)
@@ -269,9 +275,7 @@ private struct RawInstructionPanel: View {
                     Text("\(index)")
                         .font(.caption2.monospaced())
                         .foregroundStyle(.secondary)
-                    Text(account.pubkey)
-                        .font(.caption2.monospaced())
-                        .textSelection(.enabled)
+                    ReviewText(value: account.pubkey, style: .caption2)
                     Spacer(minLength: 4)
                     if account.isSigner { Text("S").foregroundStyle(.orange) }
                     if account.isWritable { Text("W").foregroundStyle(.blue) }
@@ -313,10 +317,10 @@ private struct ClearSigningPanel: View {
         let preview = InstructionPreview(rendered: rendered)
         Text(rendered.canonical.intent)
             .font(.title3.weight(.semibold))
-        if let explanation = preview.explanation {
-            Text(explanation)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+        if let transfer = rendered.transfer {
+            TransferReview(transfer: transfer, symbol: nil)
+        } else if let explanation = preview.compactExplanation {
+            ReviewText(value: explanation, style: .subheadline, monospaced: false, secondary: true)
         }
         ForEach(preview.fields) { field in
             let annotations = rendered.presentation.annotations(for: field.id).filter {
@@ -348,7 +352,7 @@ private struct ClearSigningPanel: View {
 
 }
 
-private struct PreviewValueRow: View {
+struct PreviewValueRow: View {
     let field: InstructionPreview.Field
 
     var body: some View {
@@ -393,11 +397,17 @@ private struct PreviewValueRow: View {
         }
     }
 
+    @ViewBuilder
     private func addressText(_ value: String, fullAddress: String) -> some View {
-        Text(value)
-            .font(.subheadline.monospaced())
-            .accessibilityLabel(fullAddress)
-            .accessibilityHint("Touch and hold to copy the full address.")
+        if value == fullAddress {
+            ReviewText(value: fullAddress, style: .subheadline)
+        } else {
+            DisclosureGroup {
+                ReviewText(value: fullAddress, style: .subheadline)
+            } label: {
+                Text(value).font(.subheadline.monospaced()).accessibilityLabel(fullAddress)
+            }
+            .tint(.primary)
             .contextMenu {
                 Button {
                     UIPasteboard.general.string = fullAddress
@@ -405,6 +415,8 @@ private struct PreviewValueRow: View {
                     Label("Copy full address", systemImage: "doc.on.doc")
                 }
             }
+            .id(fullAddress)
+        }
     }
 }
 
@@ -443,10 +455,7 @@ private struct DiagnosticsPanel: View {
                     HStack(alignment: .top, spacing: 6) {
                         Image(systemName: diagnostic.severity == .warning ? "exclamationmark.triangle" : "info.circle")
                             .foregroundStyle(diagnostic.severity == .warning ? .orange : .secondary)
-                        Text(diagnostic.message)
-                            .font(.caption)
-                            .foregroundStyle(diagnostic.severity == .warning ? .orange : .secondary)
-                            .textSelection(.enabled)
+                        ReviewText(value: diagnostic.message, monospaced: false, secondary: true)
                     }
                 }
             }
@@ -476,7 +485,7 @@ private struct AnnotationPill: View {
     }
 }
 
-private struct ValueRow: View {
+struct ValueRow: View {
     let label: String
     let value: String
 
@@ -485,9 +494,7 @@ private struct ValueRow: View {
             Text(label)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
-            Text(value)
-                .font(.caption.monospaced())
-                .textSelection(.enabled)
+            ReviewText(value: value)
         }
     }
 }

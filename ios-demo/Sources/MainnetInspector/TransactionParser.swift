@@ -45,7 +45,7 @@ enum TransactionParserError: Error, LocalizedError, Equatable {
 enum TransactionParser {
     static func validateSignature(_ value: String) -> String? {
         let signature = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard 64 ... 88 ~= signature.count, Base58.decode(signature).count == 64 else {
+        guard 64 ... 88 ~= signature.utf8.count, signature.utf8.allSatisfy({ $0 < 128 }), Base58.decode(signature).count == 64 else {
             return nil
         }
         return signature
@@ -60,6 +60,22 @@ enum TransactionParser {
             throw TransactionParserError.invalidSignature
         }
         guard let feePayer = staticKeys.first else { throw TransactionParserError.missingFeePayer }
+        let instructions = try parseInstructions(message, loaded: transaction.meta.loadedAddresses)
+        return ParsedTransaction(
+            signature: signature,
+            slot: transaction.slot,
+            blockTime: transaction.blockTime,
+            version: transaction.version.displayName,
+            succeeded: transaction.meta.err == nil,
+            feePayer: feePayer,
+            innerInstructionGroupCount: transaction.meta.innerInstructions?.count ?? 0,
+            instructions: instructions
+        )
+    }
+
+    static func parseInstructions(_ message: RPCMessage, loaded addresses: RPCLoadedAddresses? = nil) throws -> [ParsedInstruction] {
+        let staticKeys = message.accountKeys
+        guard let feePayer = staticKeys.first else { throw TransactionParserError.missingFeePayer }
         let header = message.header
         guard header.numRequiredSignatures >= 0,
               header.numReadonlySignedAccounts >= 0,
@@ -71,15 +87,18 @@ enum TransactionParser {
             throw TransactionParserError.invalidHeader
         }
 
-        let loaded = transaction.meta.loadedAddresses ?? RPCLoadedAddresses(writable: [], readonly: [])
+        let loaded = addresses ?? RPCLoadedAddresses(writable: [], readonly: [])
         let allKeys = staticKeys + loaded.writable + loaded.readonly
         let loadedWritableEnd = staticKeys.count + loaded.writable.count
-        let instructions = try message.instructions.enumerated().map { instructionIndex, instruction in
+        return try message.instructions.enumerated().map { instructionIndex, instruction in
             guard allKeys.indices.contains(instruction.programIdIndex) else {
                 throw TransactionParserError.invalidProgramIndex(
                     instruction: instructionIndex,
                     index: instruction.programIdIndex
                 )
+            }
+            guard instruction.data.utf8.count <= 5600, instruction.data.utf8.allSatisfy({ $0 < 128 }) else {
+                throw TransactionParserError.invalidInstructionData(instruction: instructionIndex)
             }
             let decoded = Base58.decode(instruction.data)
             guard instruction.data.isEmpty || !decoded.isEmpty else {
@@ -122,16 +141,5 @@ enum TransactionParser {
                 )
             )
         }
-
-        return ParsedTransaction(
-            signature: signature,
-            slot: transaction.slot,
-            blockTime: transaction.blockTime,
-            version: transaction.version.displayName,
-            succeeded: transaction.meta.err == nil,
-            feePayer: feePayer,
-            innerInstructionGroupCount: transaction.meta.innerInstructions?.count ?? 0,
-            instructions: instructions
-        )
     }
 }

@@ -19,3 +19,5 @@ DerivedData/
 .build/
 /target/ios/
 *.xcodeproj/
+# Generated from ios-demo/project.yml with the demo project
+/ios-demo/Info.plist

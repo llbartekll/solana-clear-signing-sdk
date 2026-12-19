@@ -21,6 +21,7 @@ struct InspectedInstruction: Identifiable, Sendable, Equatable {
 
 struct TransactionInspection: Sendable, Equatable {
     let transaction: ParsedTransaction
+    let preview: SolanaTransactionPreview
     let cluster: String
     let programId: String
     let transactionSource: TransactionDataSource
@@ -190,30 +191,26 @@ final class InspectorViewModel: ObservableObject {
                 accountDataProvider: provider,
                 presentationProvider: resources.registry(for: repository.cluster)
             )
-            var rendered: [InspectedInstruction] = []
-            rendered.reserveCapacity(parsed.instructions.count)
-            for instruction in parsed.instructions {
-                try Task.checkCancellation()
-                do {
-                    let outcome = try await client.render(instruction: instruction.input)
-                    let result: InstructionRenderResult
-                    switch outcome {
-                    case let .rendered(instruction): result = .rendered(instruction)
-                    case let .unsupported(reason): result = .unsupported(reason)
-                    }
-                    rendered.append(InspectedInstruction(instruction: instruction, result: result))
-                } catch {
-                    rendered.append(InspectedInstruction(
-                        instruction: instruction,
-                        result: .failed(error.localizedDescription)
-                    ))
+            // The inspected historical message does not establish a device signer
+            // or pre-balances. Avoid guessing either from the fee payer.
+            let preview = try await client.preview(
+                parsed.instructions.map(\.input),
+                options: .init(unixTimestamp: parsed.blockTime)
+            )
+            let rendered = zip(parsed.instructions, preview.instructions).map { instruction, outcome in
+                let result: InstructionRenderResult
+                switch outcome {
+                case let .rendered(value): result = .rendered(value)
+                case let .unsupported(reason): result = .unsupported(reason)
                 }
+                return InspectedInstruction(instruction: instruction, result: result)
             }
             let accountSource = await provider.sourceSummary()
             try Task.checkCancellation()
             guard requestId == self.requestId else { return }
             inspection = TransactionInspection(
                 transaction: parsed,
+                preview: preview,
                 cluster: repository.cluster,
                 programId: repository.catalog.programId,
                 transactionSource: loaded.source,

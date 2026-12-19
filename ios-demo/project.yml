@@ -12,6 +12,11 @@ packages:
 targets:
   ClearsignDemo:
     type: application
+    info:
+      path: Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [solanaclear]
     platform: iOS
     sources:
       - path: Sources
@@ -20,6 +25,20 @@ targets:
       - path: Resources/Srf39
         buildPhase: resources
       - path: Resources/DevnetExamples
+        type: folder
+        buildPhase: resources
+      - path: ../conformance/captures/token-2022/token-2022-snapshots.json
+        buildPhase: resources
+      - path: Resources/jupiter-unsigned.txt
+        buildPhase: resources
+      - path: ../conformance/captures/mainnet-replays.json
+        buildPhase: resources
+      - path: ../conformance/captures/legacy-messages.json
+        buildPhase: resources
+      - path: ../conformance/fixtures/value-flow-route
+        type: folder
+        buildPhase: resources
+      - path: ../conformance/fixtures/value-flow-swap
         type: folder
         buildPhase: resources
       - path: Resources/Assets.xcassets
@@ -56,7 +75,10 @@ targets:
   ClearsignDemoTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [Tests]
+    sources:
+      - path: Tests
+      - path: ../conformance/captures/jupiter-mainnet.json
+        buildPhase: resources
     dependencies:
       - target: ClearsignDemo
       - package: SolanaSwift

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Sign · Read only</title>
+<style>
+body { max-width: 33rem; margin: 8vh auto; padding: 1.4rem; font: 17px/1.5 system-ui; color: #17273c; }
+button,a { display:block; font:inherit; border:0; border-radius:.8rem; color:white; background:#2455ba; padding:.7rem 1rem; margin:1rem 0; cursor:pointer; }
+code { overflow-wrap:anywhere; }
+</style>
+<h1>Inspect a Solana account</h1>
+<p>Choose a wallet to share your public mainnet address. No signature or transaction will be requested.</p>
+<section id="choices"></section>
+<section id="result" aria-live="polite"></section>
+<p>Open on the same device as Clear Sign, or paste the public address into Inspect on your simulator. RPC requests require a separate tap in the app.</p>
+<script type="module">
+import {discover, connect} from './wallet.mjs';
+const choices = document.querySelector('#choices');
+const result = document.querySelector('#result');
+choices.textContent = 'Waiting for a Solana Wallet Standard extension…';
+let generation = 0;
+discover(window, wallets => {
+    generation++;
+    result.replaceChildren();
+    choices.textContent = wallets.length ? '' : 'No Solana wallet detected.';
+    for (const wallet of wallets) {
+        const button = document.createElement('button');
+        button.textContent = 'Connect ' + wallet.name;
+        button.onclick = async () => {
+            const id = ++generation;
+            result.textContent = 'Waiting for wallet…';
+            try {
+                const addresses = await connect(wallet);
+                if (id !== generation) return;
+                result.textContent = addresses.length ? '' : 'No mainnet accounts shared.';
+                for (const address of addresses) {
+                    const value = document.createElement('code');
+                    value.textContent = address;
+                    const link = document.createElement('a');
+                    link.href = 'solanaclear://account?address=' + address;
+                    link.textContent = 'Open in Clear Sign';
+                    result.append(value, link);
+                }
+            } catch {
+                if (id === generation) result.textContent = 'Connection declined or unavailable.';
+            }
+        };
+        choices.append(button);
+    }
+});
+</script>
+</html>
