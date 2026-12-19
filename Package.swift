@@ -9,7 +9,7 @@
 // and checksum, so SwiftPM consumers of a tag pull the GitHub Release asset.
 import PackageDescription
 
-private let useLocalRustXCFramework = true
+private let useLocalRustXCFramework = false
 
 let package = Package(
     name: "SolanaClearsign",
@@ -25,8 +25,8 @@ let package = Package(
             )
             : .binaryTarget(
                 name: "SolanaClearsignFFI",
-                url: "https://github.com/llbartekll/solana-clear-signing-sdk/releases/download/0.0.0/SolanaClearsignFFI.xcframework.zip",
-                checksum: "0000000000000000000000000000000000000000000000000000000000000000"
+                url: "https://github.com/llbartekll/solana-clear-signing-sdk/releases/download/0.6.0/SolanaClearsignFFI.xcframework.zip",
+                checksum: "2b75f0298c94f6ef04cad4e8a40c66c3c25a68e3abe3f27a528eafd76779a1a9"
             ),
         .target(
             name: "SolanaClearsign",
